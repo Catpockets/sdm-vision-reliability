@@ -56,6 +56,10 @@ Use `python scripts/audit_subset_sdm_regions.py --help` to explain each saved SD
 The calibration-only audit counts class support and lower-tail scores at every candidate
 similarity cutoff and identifies classes that prevent a shared reliability region.
 
+Use `python scripts/evaluate_class_local_sdm.py --help` to compare that shared SDM rule with
+class-specific cutoffs. The script freezes per-class gates on calibration, then reports
+screened held-out precision, coverage, and counts by predicted class.
+
 To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
 see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
 and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively
