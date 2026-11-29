@@ -310,6 +310,18 @@ for all metrics, offline preparation, cache locations, and validation details.
 
 The methodology, experiments, and repository structure will evolve throughout development.
 
+## Regression tests
+
+GitHub Actions runs the CPU regression suite on pull requests and pushes to
+`main`. After installing `requirements-training.txt` in your Python 3.12
+environment, run the same tests from the repository root.
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The suite uses small fixtures and runs without dataset or model downloads.
+
 ## Team
 
 UC Berkeley Master of Information and Data Science (MIDS) Capstone Project
