@@ -150,7 +150,7 @@ def run(subsets, routing_path, screening_path, data_root, corruption_root, outpu
     inputs = {f"{name}.npy" for name, severity in CONDITIONS if severity} | {"labels.npy"}
     corruption_hashes = {name: fingerprint(corruption_root / name) for name in sorted(inputs)}
     data = CIFAR100(data_root, train=False, download=False)
-    rows = []
+    rows, prediction_hashes = [], {}
     for number, draw in enumerate(plan["draws"], 1):
         if [data.classes[i] for i in draw["class_ids"]] != draw["class_names"]:
             raise ValueError(f"Test class map mismatch in draw {number}")
@@ -158,13 +158,16 @@ def run(subsets, routing_path, screening_path, data_root, corruption_root, outpu
             subsets, number, draw, plan, receipt, frozen[str(number)], data, corruption_root, screening, device
         )
         rows.extend(draw_rows)
-        np.savez_compressed(output / f"draw-{number}.npz", **individuals)
+        path = output / f"draw-{number}.npz"
+        np.savez_compressed(path, **individuals)
+        prediction_hashes[path.name] = fingerprint(path)
         print(f"Verified clean replay and scored six corruption conditions for draw {number}.", flush=True)
     write_csv(output / "selective.csv", rows)
     atomic_json(output / "results.json", {
         "frozen_policies_sha256": fingerprint(frozen_path),
         "screening_receipt_sha256": fingerprint(screening_path),
         "corruption_sha256": corruption_hashes,
+        "predictions_sha256": prediction_hashes,
         "rows": rows,
     })
 
