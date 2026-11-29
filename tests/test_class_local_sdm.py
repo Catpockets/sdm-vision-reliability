@@ -11,7 +11,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_subset_sdm_regions import cutoff_candidates
-from evaluate_class_local_sdm import local_admitted, local_gates, run
+from evaluate_class_local_sdm import (
+    local_admitted, local_gates, match_by_predicted_class, matched_temperature_admitted, run,
+)
 from shift_metrics import metric_functions
 
 
@@ -35,6 +37,19 @@ class ClassLocalTests(unittest.TestCase):
         result = local_admitted(np.array([0, 0, 1, 2, 2]), np.array([1., 2., 3., 1., 2.]),
                                 np.array([.96, .95, 1., 1., .99]), gates)
         np.testing.assert_array_equal(result, [True, False, False, False, True])
+
+    def test_temperature_matches_each_class_and_preserves_ties(self):
+        matches = match_by_predicted_class(
+            np.array([0, 0, 0, 1, 1]), np.array([.9, .8, .8, .95, .70]),
+            np.array([True, True, False, False, True]), 3,
+        )
+        self.assertEqual([(m["sdm_admitted"], m["temperature_admitted"]) for m in matches],
+                         [(2, 1), (1, 1), (0, 0)])
+        self.assertEqual([m["threshold"] for m in matches], [.9, .95, None])
+        np.testing.assert_array_equal(
+            matched_temperature_admitted(np.array([0, 0, 1, 2]), np.array([.90, .89, .95, 1.]), matches),
+            [True, False, True, False],
+        )
 
     def test_writes_cutoffs_before_accessing_test_receipt(self):
         with tempfile.TemporaryDirectory() as directory:

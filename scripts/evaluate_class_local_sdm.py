@@ -10,8 +10,8 @@ import torch
 
 from audit_subset_sdm_regions import cutoff_candidates
 from cifar100_subsets import TARGET, summarize_admissions
-from evaluate_subset_cascade import TRACKS, load_calibration_replay, verify_file
-from shift_metrics import fingerprint
+from evaluate_subset_cascade import TRACKS, load_calibration_replay, threshold_at_budget, verify_file
+from shift_metrics import admission_mask, fingerprint
 
 SUPPORT_LEVELS = (1, 20)
 
@@ -37,6 +37,27 @@ def local_admitted(predictions, q_prime, confidence, gates):
     return (q_prime >= q_min[predictions]) & (confidence >= score_min[predictions])
 
 
+def match_by_predicted_class(predictions, confidence, target_admitted, class_count):
+    """Freeze temperature thresholds using the closest attainable count per predicted class."""
+    matches = []
+    for label in range(class_count):
+        members = predictions == label
+        scores = confidence[members]
+        target = int((target_admitted & members).sum())
+        cutoff = threshold_at_budget(scores, target)
+        matches.append({
+            "threshold": cutoff, "sdm_admitted": target,
+            "temperature_admitted": int(admission_mask(scores, cutoff).sum()),
+            "predicted_calibration_count": int(members.sum()),
+        })
+    return matches
+
+
+def matched_temperature_admitted(predictions, confidence, matches):
+    cutoffs = np.array([gate["threshold"] if gate["threshold"] is not None else np.inf for gate in matches])
+    return confidence >= cutoffs[predictions]
+
+
 def freeze(subsets, plan, provenance, routing, device):
     all_gates = {}
     for number, draw in enumerate(plan["draws"], 1):
@@ -45,7 +66,7 @@ def freeze(subsets, plan, provenance, routing, device):
             subsets, provenance, number, draw, device, reference_hash=reference_sha
         )
         labels = calibration["targets"]
-        tracks = {}
+        tracks, matched_temperature = {}, {}
         for track, mask in zip(TRACKS, (calibration["standard_mask"], np.ones(len(labels), dtype=bool)), strict=True):
             signals = policies[track]["calibration_signals"]
             candidates = list(cutoff_candidates(
@@ -56,7 +77,22 @@ def freeze(subsets, plan, provenance, routing, device):
                 f"sdm_local_min{support}": local_gates(candidates, len(draw["class_ids"]), support)
                 for support in SUPPORT_LEVELS
             }
-        all_gates[str(number)] = {"calibration_artifacts_sha256": hashes, "tracks": tracks}
+            predictions = calibration["predictions"][mask]
+            positions = np.arange(len(predictions))
+            scores = signals["probabilities"][positions, predictions]
+            temperature = namespace["temperature_probabilities"](
+                calibration["logits"][mask], policies[track]["temperature"]
+            )[positions, predictions]
+            matched_temperature[track] = {}
+            for support in SUPPORT_LEVELS:
+                local = tracks[track][f"sdm_local_min{support}"]
+                admitted = local_admitted(predictions, signals["q_prime"], scores, local)
+                matched_temperature[track][f"temperature_matched_min{support}"] = match_by_predicted_class(
+                    predictions, temperature, admitted, len(draw["class_ids"])
+                )
+        all_gates[str(number)] = {
+            "calibration_artifacts_sha256": hashes, "tracks": tracks, "matched_temperature": matched_temperature,
+        }
     return all_gates
 
 
@@ -91,6 +127,19 @@ def evaluate(subsets, plan, provenance, screened, frozen):
                 }
                 for name, gates in frozen[str(number)]["tracks"][track].items():
                     routes[name] = local_admitted(predictions, q_prime, confidence, gates)
+                temperature = test[f"{track}_temperature_confidence"]
+                for name, matches in frozen[str(number)]["matched_temperature"][track].items():
+                    routes[name] = matched_temperature_admitted(predictions, temperature, matches)
+                # The retrospective comparison uses eligible test confidence ranks and
+                # the SDM call budget, with no test labels in the matching inputs.
+                for support in SUPPORT_LEVELS:
+                    target = routes[f"sdm_local_min{support}"]
+                    retrospective = match_by_predicted_class(
+                        predictions[~seen], temperature[~seen], target[~seen], len(class_ids)
+                    )
+                    routes[f"temperature_retrospective_min{support}"] = matched_temperature_admitted(
+                        predictions, temperature, retrospective
+                    )
                 for method, admitted in routes.items():
                     if admitted.dtype != bool:
                         raise ValueError(f"Invalid admission mask for draw {number}, {track}/{method}")
@@ -140,6 +189,10 @@ def run(subsets, routing_path, screened_path, output, device):
     (output / "results.json").write_text(json.dumps({
         "frozen_policies_sha256": fingerprint(frozen_path), "screening_receipt_sha256": fingerprint(screened_path),
         "scope": "Exploratory clean CIFAR-100 evaluation using previously inspected test images.",
+        "temperature_controls": {
+            "matched": "Predicted-class confidence cutoffs matched on calibration and frozen before test scoring.",
+            "retrospective": "Predicted-class budget matched on eligible unlabeled test scores as a ranking sensitivity.",
+        },
         "rows": rows, "predicted_class_rows": class_rows,
     }, indent=2, allow_nan=False) + "\n")
     write_csv(output / "selective.csv", rows)

@@ -58,7 +58,10 @@ similarity cutoff and identifies classes that prevent a shared reliability regio
 
 Use `python scripts/evaluate_class_local_sdm.py --help` to compare that shared SDM rule with
 class-specific cutoffs. The script freezes per-class gates on calibration, then reports
-screened held-out precision, coverage, and counts by predicted class.
+screened held-out precision, coverage, and counts by predicted class. Temperature
+controls use thresholds frozen to match each SDM policy's calibration budget
+within the predicted class. A retrospective comparison also matches the eligible
+test call counts within class to check score ranking at equal held-out coverage.
 
 To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
 see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
