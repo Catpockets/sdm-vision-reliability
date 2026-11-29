@@ -63,6 +63,10 @@ from the same checkpoints and routing audit. Timings cover preprocessing, synchr
 routing and fallback from decoded in-memory images through CPU predictions. Set batch sizes to
 measure the crossover and use `--compare-sdm-cache` to time the cached reference calculations.
 
+Use `python scripts/benchmark_streaming_cascade.py --help` to replay single-image arrivals using
+live inference and deadline-based batching. The per-image exports record batch-fill wait,
+worker backlog, inference duration, and total arrival-to-prediction latency.
+
 ## Research Question
 
 Can SDM-based uncertainty estimation improve the reliability of multi-class vision models under distribution shift and out-of-distribution conditions?

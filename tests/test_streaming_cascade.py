@@ -1,0 +1,55 @@
+import sys
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from benchmark_streaming_cascade import arrival_trace, next_dispatch, replay_stream
+
+
+class QueueTests(unittest.TestCase):
+    def test_dispatch_when_full_or_oldest_times_out(self):
+        arrivals = np.array([0, 3, 8, 14, 15])
+        self.assertEqual(next_dispatch(arrivals, 0, 0, 3, 12), 8)
+        self.assertEqual(next_dispatch(arrivals, 0, 0, 3, 7), 7)
+        self.assertEqual(next_dispatch(arrivals, 0, 10, 3, 7), 10)
+        self.assertEqual(next_dispatch(arrivals, 4, 17, 3, 7), 22)
+        self.assertEqual(next_dispatch(arrivals, 3, 17, 1, 0), 17)
+
+    def test_busy_and_fill_wait_reconcile_with_actual_dispatch(self):
+        now = 100
+
+        def clock():
+            return now
+
+        def wait(target):
+            nonlocal now
+            now = max(now, target)
+
+        def infer(selection):
+            nonlocal now
+            now += 10
+            indices = np.arange(selection.start, selection.stop)
+            return indices, indices < 2
+
+        rows = list(replay_stream(np.array([0, 3, 8, 14, 15]), 3, 7, infer, clock=clock, wait=wait))
+        self.assertEqual([row["start_ns"] for row in rows], [7, 7, 17, 17, 17])
+        self.assertEqual([row["busy_ns"] for row in rows], [0, 0, 9, 3, 2])
+        self.assertEqual([row["fill_ns"] for row in rows], [7, 4, 0, 0, 0])
+        self.assertEqual([row["done_ns"] for row in rows], [17, 17, 27, 27, 27])
+        self.assertEqual([row["prediction"] for row in rows], [0, 1, 2, 3, 4])
+        for row in rows:
+            self.assertEqual(row["start_ns"] - row["arrival_ns"], row["busy_ns"] + row["fill_ns"])
+
+    def test_arrival_trace_is_seeded_and_strictly_increasing(self):
+        a = arrival_trace(192, 100, [42, 1, 100])
+        b = arrival_trace(192, 100, [42, 2, 100])
+        np.testing.assert_array_equal(a, arrival_trace(192, 100, [42, 1, 100]))
+        self.assertEqual(a[0], 0)
+        self.assertTrue(np.all(np.diff(a) > 0))
+        self.assertFalse(np.array_equal(a, b))
+
+
+if __name__ == "__main__":
+    unittest.main()
