@@ -1,0 +1,217 @@
+{
+  "scope": "Live serving observations and paired all-expired batch timings on one shared host.",
+  "sources": {
+    "initial": {
+      "file": "streaming.json",
+      "sha256": "20db5c6b86026a8087db6d4841a21321c91b082ae2fede80829813c08a9b4421"
+    },
+    "repeat": {
+      "file": "streaming.json",
+      "sha256": "384caaa24b1980185e0ac108fa54fa267ea8ec6c159b89dc720b28d035b486a2"
+    },
+    "stress": {
+      "file": "streaming.json",
+      "sha256": "5523ff3cfcc5d08d2fdffba9b67ab99034f5e18eff4ac57cf20c7a60a148ef25"
+    },
+    "direct_pairs": {
+      "file": "2026-11-29-forced-expiry-pairs.csv",
+      "sha256": "13fdd25105299f22e7a5dece3772cc070afd4185de99ec09bc4fdcfc77c1fe6b"
+    }
+  },
+  "live": [
+    {
+      "run": "initial",
+      "rate": 180,
+      "arrival_pattern": "poisson",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 452,
+          "correct_on_time": 318,
+          "p95_ms": 169.4442831,
+          "fallback_calls": 240,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 461,
+          "correct_on_time": 405,
+          "p95_ms": 110.98539349999999,
+          "fallback_calls": 272,
+          "requests_skipping_scores": 8
+        }
+      ]
+    },
+    {
+      "run": "initial",
+      "rate": 180,
+      "arrival_pattern": "periodic",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 461,
+          "correct_on_time": 422,
+          "p95_ms": 108.98899929999993,
+          "fallback_calls": 289,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 448,
+          "correct_on_time": 305,
+          "p95_ms": 189.67172699999998,
+          "fallback_calls": 223,
+          "requests_skipping_scores": 101
+        }
+      ]
+    },
+    {
+      "run": "repeat",
+      "rate": 180,
+      "arrival_pattern": "poisson",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 466,
+          "correct_on_time": 454,
+          "p95_ms": 94.33171139999995,
+          "fallback_calls": 315,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 467,
+          "correct_on_time": 459,
+          "p95_ms": 93.33088935,
+          "fallback_calls": 314,
+          "requests_skipping_scores": 0
+        }
+      ]
+    },
+    {
+      "run": "repeat",
+      "rate": 180,
+      "arrival_pattern": "periodic",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 468,
+          "correct_on_time": 468,
+          "p95_ms": 74.46615489999999,
+          "fallback_calls": 327,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 461,
+          "correct_on_time": 437,
+          "p95_ms": 104.5433475,
+          "fallback_calls": 300,
+          "requests_skipping_scores": 0
+        }
+      ]
+    },
+    {
+      "run": "stress",
+      "rate": 360,
+      "arrival_pattern": "poisson",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 443,
+          "correct_on_time": 401,
+          "p95_ms": 104.0968891,
+          "fallback_calls": 183,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 440,
+          "correct_on_time": 419,
+          "p95_ms": 100.2983122,
+          "fallback_calls": 192,
+          "requests_skipping_scores": 31
+        }
+      ]
+    },
+    {
+      "run": "stress",
+      "rate": 360,
+      "arrival_pattern": "periodic",
+      "policies": [
+        {
+          "policy": "sdm_cached_budgeted",
+          "requests": 480,
+          "correct": 449,
+          "correct_on_time": 438,
+          "p95_ms": 97.77361105,
+          "fallback_calls": 192,
+          "requests_skipping_scores": 0
+        },
+        {
+          "policy": "sdm_cached_budgeted_skip_expired",
+          "requests": 480,
+          "correct": 449,
+          "correct_on_time": 439,
+          "p95_ms": 97.6971829,
+          "fallback_calls": 206,
+          "requests_skipping_scores": 11
+        }
+      ]
+    }
+  ],
+  "paired_score_cost": [
+    {
+      "batch_size": 1,
+      "region_present": true,
+      "pairs": 80,
+      "median_paired_saving_ms": 0.670958,
+      "faster_pairs": 79
+    },
+    {
+      "batch_size": 1,
+      "region_present": false,
+      "pairs": 20,
+      "median_paired_saving_ms": -0.197521,
+      "faster_pairs": 8
+    },
+    {
+      "batch_size": 4,
+      "region_present": true,
+      "pairs": 80,
+      "median_paired_saving_ms": 0.8508125,
+      "faster_pairs": 77
+    },
+    {
+      "batch_size": 4,
+      "region_present": false,
+      "pairs": 20,
+      "median_paired_saving_ms": -0.0495,
+      "faster_pairs": 10
+    },
+    {
+      "batch_size": 8,
+      "region_present": true,
+      "pairs": 80,
+      "median_paired_saving_ms": 0.9989795,
+      "faster_pairs": 76
+    },
+    {
+      "batch_size": 8,
+      "region_present": false,
+      "pairs": 20,
+      "median_paired_saving_ms": 0.004041,
+      "faster_pairs": 10
+    }
+  ]
+}
