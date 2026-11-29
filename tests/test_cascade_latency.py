@@ -6,10 +6,14 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark_subset_cascade import cached_sdm_signals, metric_functions, streamed_signals
+from benchmark_subset_cascade import cached_sdm_signals, metric_functions, scatter_admissions, streamed_signals
 
 
 class CachedSDMSignalsTests(unittest.TestCase):
+    def test_partial_admissions_never_delegate_unscored_requests(self):
+        admitted = scatter_admissions(5, np.array([1, 4]), np.array([False, True]))
+        np.testing.assert_array_equal(~admitted, [False, True, False, False, False])
+
     def test_cached_signals_match_the_existing_exact_path(self):
         rng = np.random.default_rng(61)
         raw_support = rng.normal(size=(30, 16)).astype(np.float32)

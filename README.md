@@ -90,6 +90,10 @@ fallback after ResNet inference. If any request still has enough time,
 the worker computes SDM scores and checks the budget again before fallback.
 Use `python scripts/benchmark_expired_score_cost.py --help` to time both paths
 on identical batches with fallback disabled and record the paired durations.
+Add `--compare-score-eligible` to test scoring only requests with remaining
+fallback budget. The worker rechecks that budget before fallback. To measure
+mixed batches directly, use `benchmark_expired_score_cost.py --sizes 8
+--eligible-counts 1 4 7` with the same checkpoint inputs.
 
 ## Research Question
 
