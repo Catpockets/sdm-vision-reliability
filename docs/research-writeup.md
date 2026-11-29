@@ -477,7 +477,8 @@ size 32, cached SDM processed 243.6 images/s and ConvNeXt alone processed
 181.7 images/s. ConvNeXt alone had the lowest single-image median and p95.
 When images arrived individually at 100 or 180 per second, every batching
 configuration lowered arrival-to-prediction p95 relative to immediate ConvNeXt
-in the observed runs. Routing's additional benefit varied with the run.
+in the original high-contention runs. Routing's additional benefit varied
+with the run.
 
 **Table 9. Arrival-to-prediction p95 at 180 images/s with a 10 ms batching
 deadline.** The three batched paths use the same batch cap and arrival trace
@@ -494,6 +495,13 @@ At 40 arrivals/s, immediate ConvNeXt had the lowest p95 in the short repeat.
 Several batches stalled for seconds in the main run on the shared host. The
 ranking among batched alternatives changed across repeats, which limits any
 claim about the fastest routing method under a target serving load.
+
+An AC-powered repeat at lower observed host load used the same images and
+arrival schedules as the main sweep. Immediate ConvNeXt had the lowest p95
+at 40 arrivals/s (28.8 ms). At 100 arrivals/s, p95 for immediate inference and the
+10 ms batching configurations fell within 1.4 ms of each other. At 180 arrivals/s
+with a 10 ms batching deadline, p95 reached 73.0 ms for batched ConvNeXt, 59.3 ms
+for temperature routing and 57.4 ms for cached SDM. [Streaming repeat](https://github.com/Catpockets/sdm-vision-reliability/pull/39)
 
 ## 4. Failure analysis and limitations
 
@@ -523,6 +531,14 @@ predictions among 364 admissions with 25 calibration images per class, and
 59/64 correct. Across draws and budgets, 12 of the 94 predicted-class groups
 with at least 20 admissions fell below 95% observed precision. The class-specific
 rule was assessed on previously inspected test images. [Class-specific cutoff experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/42)
+
+A class-specific temperature comparator also matched all 200 predicted-class
+admission budgets on calibration. On test, its frozen cutoffs produced coverage
+differences of up to 4.6 percentage points. In the separate retrospective
+ranking comparison with exactly equal held-out counts within predicted class,
+temperature precision was higher in ten of the 18 comparisons with admissions,
+SDM was higher in three, and five tied. This exploratory comparison used the
+eligible test confidence rankings to match the admission counts. [Class-specific score comparison](https://github.com/Catpockets/sdm-vision-reliability/pull/42)
 
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
