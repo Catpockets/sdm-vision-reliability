@@ -561,6 +561,16 @@ reached 84.65% accuracy with a 68.5% fallback share, while ConvNeXt alone reache
 85.71%. Which backbone was more accurate depended on the corruption.
 [Paired full-cascade corruption replay](https://github.com/Catpockets/sdm-vision-reliability/pull/44)
 
+An exploratory override used the 99th percentile of a local pixel-variation
+score on clean validation images. When a test image exceeded that cutoff, the
+replay used ResNet's prediction. The class-specific SDM cascade improved from
+49.94% to 65.65% accuracy on severity-five Gaussian noise, routing every input
+to ResNet. Accuracy fell from 83.85% to 83.23% on severity-one noise and from
+96.37% to 96.27% on clean images. No tested motion-blur images exceeded the
+cutoff. The rule was designed after inspecting these corruption families, so
+the replay describes performance on the selected conditions.
+[Noise override experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/45)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
