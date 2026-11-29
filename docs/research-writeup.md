@@ -540,6 +540,17 @@ temperature precision was higher in ten of the 18 comparisons with admissions,
 SDM was higher in three, and five tied. This exploratory comparison used the
 eligible test confidence rankings to match the admission counts. [Class-specific score comparison](https://github.com/Catpockets/sdm-vision-reliability/pull/42)
 
+The same clean-calibration cutoffs were applied to paired CIFAR-100-C Gaussian
+noise and motion blur at severities 1, 3 and 5. With 100 calibration images per
+class and the minimum-one-support gates, class-specific SDM had 97.3% pooled
+precision at 50.1% coverage on clean images. At severity five, precision was 89.2%
+for both corruptions, at 30.3% coverage for noise and 31.5% for blur. The matched
+temperature gates had 91.6% and 90.5% precision, respectively. Class-specific
+SDM reached 95% observed precision in all five clean draws and in one of five
+draws for each severity-five corruption. These summaries describe the sampled
+draws, which overlap in their classes and reuse image IDs across conditions.
+[Frozen cutoff corruption replay](https://github.com/Catpockets/sdm-vision-reliability/pull/43)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
