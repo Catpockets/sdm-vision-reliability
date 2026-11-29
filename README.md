@@ -141,6 +141,10 @@ Add `--compare-score-eligible` to test scoring only requests with remaining
 fallback budget. The worker rechecks that budget before fallback. To measure
 mixed batches directly, use `benchmark_expired_score_cost.py --sizes 8
 --eligible-counts 1 4 7` with the same checkpoint inputs.
+Add `--compare-suffix` to that direct benchmark to test a contiguous slice
+against gathering the same suffix and against full scoring. The live
+`--compare-score-suffix` option uses a slice for contiguous eligible requests
+and gathers rows if the mask is noncontiguous.
 
 ## Research Question
 

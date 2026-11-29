@@ -38,10 +38,11 @@ class RequestDeadlineTests(unittest.TestCase):
 
     def test_deadline_audit_accepts_partial_scoring_as_its_own_policy(self):
         eligible = "sdm_cached_budgeted_eligible_only"
-        methods = POLICIES + GUARDED_POLICIES + (eligible,)
+        suffix = "sdm_cached_budgeted_score_suffix"
+        methods = POLICIES + GUARDED_POLICIES + (eligible, suffix)
         streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
                    for policy in methods}
-        rows = summarize({(1, 180, "poisson"): streams}, 1, [100], budgeted=True, eligible_only=True)
+        rows = summarize({(1, 180, "poisson"): streams}, 1, [100], budgeted=True, eligible_only=True, score_suffix=True)
         self.assertEqual({r["policy"] for r in rows}, set(methods))
 
     def test_deadline_audit_pairs_the_expired_shortcut_with_convnext(self):

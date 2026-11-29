@@ -72,6 +72,13 @@ def scatter_admissions(size, positions, admitted):
     return result
 
 
+def select_score_rows(embeddings, positions, use_slice):
+    if use_slice and positions[-1] - positions[0] + 1 == len(positions):
+        return embeddings[int(positions[0]):int(positions[-1]) + 1]
+    selected = torch.as_tensor(positions, device=embeddings.device)
+    return embeddings.index_select(0, selected)
+
+
 def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compare_cache=False):
     path = folder / "checkpoint.pt"
     verify_file(path, receipt["sha256"][f"draw-{draw}/checkpoint.pt"])
@@ -106,7 +113,7 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         batch = torch.stack([transform(Image.fromarray(image)) for image in pixels]).to(device)
         return fallback(batch).index_select(1, class_ids).argmax(1)
 
-    def route(pixels, method, allow_fallback=None, should_skip_scores=None, score_candidates=None):
+    def route(pixels, method, allow_fallback=None, should_skip_scores=None, score_candidates=None, *, use_score_slice=False):
         always_fallback = (method == "temperature" and cutoff is None) or (
             method in ("sdm", "sdm_cached") and not region["found"]
         )
@@ -133,8 +140,7 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
                     positions = np.flatnonzero(candidates)
             score_logits, score_predictions = logits, predictions
             if positions is not None:
-                selected = torch.as_tensor(positions, device=embeddings.device)
-                embeddings = embeddings.index_select(0, selected)
+                embeddings = select_score_rows(embeddings, positions, use_score_slice)
                 score_logits, score_predictions = logits[positions], predictions[positions]
             if method == "sdm_cached":
                 distances, q = cached_signals(embeddings, score_predictions)
