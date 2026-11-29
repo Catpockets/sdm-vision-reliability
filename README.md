@@ -84,6 +84,10 @@ interleave several reserves in one replay. Add `--include-resnet-only` to
 compare a route that returns the ResNet prediction without scoring or
 fallback. The deadline audit reports which configurations are on the
 observed tradeoff between overall accuracy and correct on-time responses.
+Add `--compare-skip-expired` to compare each guarded cached SDM route
+with a variant that skips SDM score computation when no request can use
+fallback after ResNet inference. If any request still has enough time,
+the worker computes SDM scores and checks the budget again before fallback.
 
 ## Research Question
 
