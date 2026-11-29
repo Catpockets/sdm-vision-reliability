@@ -590,6 +590,17 @@ model predictions' correctness would reach 69.24%. That retrospective ceiling
 quantifies the headroom available at the measured call budget.
 [Fallback allocation audit](https://github.com/Catpockets/sdm-vision-reliability/pull/47)
 
+
+![A comparison of fallback allocation and the noise override on clean inputs and five severe corruptions](assets/cifar-corruption-evidence.png)
+
+**Figure 5.** The left panel compares class-specific SDM to random assignment and
+a label-aware upper bound at the same ConvNeXt call count in each draw. The right
+panel shows the change after applying the noise override to SDM and matched
+temperature routing. Both use 100 calibration images per class and the
+minimum-one-support policies. The panels show clean inputs and severity-five
+corruptions. The [companion data](assets/cifar-corruption-evidence.json) include
+all 13 conditions and the five draw-level rows for each policy.
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
@@ -673,6 +684,21 @@ and accepted input receipts are recorded in the linked PRs.
 [Cascade accuracy](https://github.com/Catpockets/sdm-vision-reliability/pull/37) ·
 [Prefilled latency](https://github.com/Catpockets/sdm-vision-reliability/pull/38) ·
 [Streaming latency](https://github.com/Catpockets/sdm-vision-reliability/pull/39)
+
+The [corruption evidence](assets/cifar-corruption-evidence.json) records source
+receipt hashes, the frozen noise cutoff, and draw-level and pooled counts. The
+[collector](../scripts/collect_corruption_paper_evidence.py) reconciles the
+unguarded accuracy and call counts across the allocation and guard reports,
+then rebuilds the companion data and Figure 5.
+
+```bash
+python scripts/collect_corruption_paper_evidence.py \
+  --allocation /path/to/combined-allocation/audit.json \
+  --frozen-guard /path/to/original-guard/frozen-guard.json \
+  --guards /path/to/original-guard/guard.json /path/to/transfer-guard/guard.json \
+  --output /path/to/cifar-corruption-evidence.json \
+  --figure /path/to/cifar-corruption-evidence.png
+```
 
 The [evidence snapshot](assets/clean-results-2026-10-20.json) records the UTC cutoff,
 completed/pending inventory, exact checkpoint hashes, metric-definition version,
