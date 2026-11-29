@@ -16,6 +16,10 @@ COUNTS = ("requests", "on_time", "baseline_on_time", "only_policy_on_time",
           "only_baseline_on_time", "correct_on_time", "correct", "fallback_calls")
 
 
+def guarded_policy_label(method, reserve, multiple):
+    return f"{method}_budgeted_{reserve}ms" if multiple else f"{method}_budgeted"
+
+
 def compare(requests, baseline, deadline_ms):
     """Count on-time outcomes for a fixed deadline relative to equally batched ConvNeXt."""
     deadline_ns = deadline_ms * 1_000_000
@@ -62,8 +66,13 @@ def load_groups(content, samples):
     return groups
 
 
-def summarize(groups, samples, deadlines, *, budgeted=False):
-    policies = POLICIES + GUARDED_POLICIES if budgeted else POLICIES
+def summarize(groups, samples, deadlines, *, budgeted=False, reserves=(), resnet=False):
+    policies = POLICIES + (("resnet",) if resnet else ())
+    if budgeted:
+        policies += GUARDED_POLICIES
+    if reserves:
+        policies += tuple(guarded_policy_label(method, reserve, True)
+                          for reserve in reserves for method in ("temperature", "sdm_cached"))
     rows = []
     for (draw, rate, pattern), streams in sorted(groups.items()):
         reference_trace = None
@@ -107,6 +116,28 @@ def pool(rows):
     ]
 
 
+def accuracy_frontiers(pooled):
+    """Find the observed tradeoff between total and on-time correct predictions."""
+    dimensions = ("rate", "arrival_pattern", "batch_wait_ms", "response_deadline_ms")
+    by_configuration = defaultdict(list)
+    for row in pooled:
+        by_configuration[tuple(row[field] for field in dimensions)].append(row)
+
+    frontiers = []
+    for configuration, rows in by_configuration.items():
+        if len({row["requests"] for row in rows}) != 1:
+            raise ValueError("Accuracy frontiers require identical request counts")
+        frontier = [
+            row["policy"] for row in rows
+            if not any(other["correct"] >= row["correct"]
+                       and other["correct_on_time"] >= row["correct_on_time"]
+                       and (other["correct"], other["correct_on_time"]) != (row["correct"], row["correct_on_time"])
+                       for other in rows)
+        ]
+        frontiers.append(dict(zip(dimensions, configuration, strict=True)) | {"policies": frontier})
+    return frontiers
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
@@ -127,14 +158,21 @@ def main():
     if (not actual_streams or actual_streams != reported_streams
             or len(reported_streams) != len(report["streams"])):
         raise ValueError("Request exports do not match the reported stream count")
-    rows = summarize(groups, report["samples"], args.deadlines_ms, budgeted="response_deadline_ms" in report)
-    args.output.write_text(json.dumps({
+    rows = summarize(groups, report["samples"], args.deadlines_ms,
+                     budgeted="fallback_reserve_ms" in report,
+                     reserves=report.get("fallback_reserves_ms", ()),
+                     resnet=report.get("include_resnet_only", False))
+    pooled = pool(rows)
+    result = {
         "report_sha256": sha256(report_content).hexdigest(),
         "requests_sha256": sha256(content).hexdigest(),
         "scope": "Paired observational replay. Response deadlines include queueing and inference.",
-        "pooled": pool(rows),
+        "pooled": pooled,
         "by_draw": rows,
-    }, indent=2, allow_nan=False) + "\n")
+    }
+    if "fallback_reserves_ms" in report:
+        result["accuracy_frontiers"] = accuracy_frontiers(pooled)
+    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
