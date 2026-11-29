@@ -733,6 +733,12 @@ distribution shift.
 
 ## Reproducibility appendix
 
+The published evidence can be checked from a repository checkout using
+`python -m unittest discover -s tests -p test_published_sdm_evidence.py`.
+This reconciles published counts and tradeoffs and checks the format of the
+recorded source hashes. Rebuilding the outputs from their original inputs
+uses the receipt-specific commands below.
+
 The [November 29 cascade evidence](assets/cifar-cascade-2026-11-29.json) binds
 the aggregate rows to six source receipt hashes. The
 [collector](../scripts/collect_cascade_paper_evidence.py) rebuilds the JSON and
