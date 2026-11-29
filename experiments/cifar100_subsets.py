@@ -119,7 +119,11 @@ def fit_policies(namespace, reference, calibration, standard_mask, device):
                                                     number_of_classes=track_logits.shape[1])
         probabilities, q_prime = sdm_values(namespace, track_logits, distance[mask], similarity[mask], cdfs)
         region = namespace["fit_high_reliability_region"](probabilities, q_prime, labels, alpha=TARGET)
-        tracks[name] = {"temperature": temperature, "thresholds": thresholds, "cdfs": cdfs, "region": region}
+        tracks[name] = {
+            "temperature": temperature, "thresholds": thresholds, "cdfs": cdfs, "region": region,
+            "calibration_signals": {"distance": distance[mask], "q": similarity[mask],
+                                    "probabilities": probabilities, "q_prime": q_prime},
+        }
     return tracks
 
 

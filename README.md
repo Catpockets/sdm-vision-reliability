@@ -52,6 +52,53 @@ images whose pixels exactly match any image in that draw’s training or calibra
 Those predictions and their exclusion flags remain in the export. The results are
 exploratory evidence for the sampled classes. See [issue #35](https://github.com/Catpockets/sdm-vision-reliability/issues/35).
 
+Use `python scripts/audit_subset_sdm_regions.py --help` to explain each saved SDM region.
+The calibration-only audit counts class support and lower-tail scores at every candidate
+similarity cutoff and identifies classes that prevent a shared reliability region.
+
+Use `python scripts/evaluate_class_local_sdm.py --help` to compare that shared SDM rule with
+class-specific cutoffs. The script freezes per-class gates on calibration, then reports
+screened held-out precision, coverage, and counts by predicted class. Temperature
+controls use thresholds frozen to match each SDM policy's calibration budget
+within the predicted class. A retrospective comparison also matches the eligible
+test call counts within class to check score ranking at equal held-out coverage.
+
+Use `python scripts/evaluate_class_local_corruption.py --help` to replay the same
+frozen policies on CIFAR-100-C Gaussian noise and motion blur at severities 1, 3,
+and 5. Supply the subset benchmark, the routing receipt with calibration
+budgets, the screening receipt, and the clean and corrupted dataset roots. The script checks the
+clean checkpoint replay and scores the same image IDs and clean-derived
+exclusions in every condition. It writes per-draw, per-policy precision and
+coverage plus per-image predictions and admission masks.
+
+Use `python scripts/evaluate_corruption_cascade.py --help` to measure the
+full-coverage cascades on the same clean and corrupted inputs. Regenerate the
+primary corruption export with the current script to include the per-draw
+file digests. Pass the ConvNeXt benchmark checkpoint and clean test export
+and the same routing receipt. The evaluator verifies the clean ConvNeXt replay,
+restricts its logits to the known ten-class set for each draw, and measures
+fallback calls and paired correctness gains and losses against ConvNeXt alone.
+
+Use `python scripts/evaluate_noise_guard.py --help` to replay a pixel-based
+override for the ConvNeXt fallback. It freezes the 99th-percentile score from
+the clean validation split and switches flagged inputs to ResNet. Supply the
+saved primary and full-cascade corruption outputs, their routing receipt, and
+the matching ConvNeXt split export. Results include the number of overrides,
+the resulting fallback calls, and paired gains and losses for each policy.
+
+For the transfer experiment, pass `--panel transfer` to
+`evaluate_class_local_corruption.py` to select clean inputs and shot noise,
+impulse noise and JPEG compression at severities 3 and 5. The cascade and
+override evaluators read the panel from the saved receipt. Pass the original
+`frozen-guard.json` via `--frozen-guard` to require the exact same cutoff and
+validation split.
+
+Use `python scripts/audit_fallback_allocation.py --help` to compare each
+cascade policy against uniform random assignment at the same ConvNeXt call
+count. The audit also computes the best assignment with access to both
+models' correctness labels, an upper bound for retrospective analysis.
+Pass one or more `cascade.json` receipts from the same routing replay.
+
 To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
 see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
 and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively

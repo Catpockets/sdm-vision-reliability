@@ -77,51 +77,66 @@ def verify_file(path, expected):
     return actual
 
 
+def load_calibration_replay(subsets, provenance, number, draw, device, *, training_targets=None, reference_hash=None):
+    """Bind the development splits and reproduce the saved calibration policies."""
+    from cifar100_subsets import fit_policies
+
+    folder = subsets / f"draw-{number}"
+    classes = np.asarray(draw["class_ids"])
+    hashes = {}
+    for name in ("training_splits.npz", "calibration.npz", "frozen_policies.json"):
+        path = folder / name
+        hashes[name] = verify_file(path, provenance["sha256"][str(path.relative_to(subsets))])
+    reference_path = folder / "reference.npz"
+    hashes["reference.npz"] = (verify_file(reference_path, reference_hash) if reference_hash is not None
+                               else fingerprint(reference_path))
+    original = json.loads((folder / "frozen_policies.json").read_text())
+
+    with np.load(folder / "training_splits.npz") as split, np.load(folder / "reference.npz") as reference, \
+         np.load(folder / "calibration.npz") as calibration:
+        if (not np.array_equal(reference["dataset_indices"], split["train"])
+                or not np.array_equal(calibration["dataset_indices"], split["enlarged"])
+                or not np.array_equal(calibration["dataset_indices"][calibration["standard_mask"]], split["standard"])
+                or np.intersect1d(split["train"], split["enlarged"]).size):
+            raise ValueError(f"Development split mismatch in draw {number}")
+        saved_targets = split["fine_labels"]
+        if training_targets is not None and not np.array_equal(saved_targets, training_targets):
+            raise ValueError(f"Training labels mismatch in draw {number}")
+        reference = {key: reference[key] for key in reference.files}
+        calibration = {key: calibration[key] for key in calibration.files}
+    for arrays in (reference, calibration):
+        if (not np.array_equal(classes[arrays["targets"]], saved_targets[arrays["dataset_indices"]])
+                or not np.array_equal(arrays["predictions"], arrays["logits"].argmax(1))):
+            raise ValueError(f"Development labels or predictions mismatch in draw {number}")
+
+    namespace = metric_functions()
+    replayed = fit_policies(namespace, reference, calibration, calibration["standard_mask"], device)
+    for track, gate in replayed.items():
+        expected = original[track]
+        recorded_region = expected["sdm_region"]
+        region = gate["region"]
+        if (gate["temperature"] != expected["temperature"] or gate["thresholds"] != expected["thresholds"]
+                or region["found"] != recorded_region["found"]):
+            raise ValueError(f"Calibration replay mismatch in draw {number}, {track}")
+        if region["found"]:
+            np.testing.assert_allclose(region["thresholds"], recorded_region["thresholds"], rtol=1e-5, atol=1e-7)
+            np.testing.assert_allclose(region["q_prime_min"], recorded_region["q_prime_min"], rtol=1e-5, atol=1e-7)
+            gate["region"] = {**recorded_region, "thresholds": np.asarray(recorded_region["thresholds"], dtype=np.float32)}
+    return namespace, replayed, calibration, hashes
+
+
 def freeze_calibration_budgets(subsets, provenance, plan, training, device_name):
     """Recover calibration admissions and freeze confidence cutoffs without reading test rows."""
     import torch
-    from cifar100_subsets import fit_policies, score_policies
+    from cifar100_subsets import score_policies
 
     device = torch.device(device_name)
     training_targets = np.asarray(training.targets)
     budgets = {}
     for number, draw in enumerate(plan["draws"], 1):
-        folder = subsets / f"draw-{number}"
-        classes = np.asarray(draw["class_ids"])
-        hashes = {}
-        for name in ("training_splits.npz", "calibration.npz", "frozen_policies.json"):
-            path = folder / name
-            hashes[name] = verify_file(path, provenance["sha256"][str(path.relative_to(subsets))])
-        hashes["reference.npz"] = fingerprint(folder / "reference.npz")
-        original = json.loads((folder / "frozen_policies.json").read_text())
-
-        with np.load(folder / "training_splits.npz") as split, np.load(folder / "reference.npz") as reference, \
-             np.load(folder / "calibration.npz") as calibration:
-            if (not np.array_equal(reference["dataset_indices"], split["train"])
-                    or not np.array_equal(calibration["dataset_indices"], split["enlarged"])
-                    or not np.array_equal(calibration["dataset_indices"][calibration["standard_mask"]], split["standard"])
-                    or np.intersect1d(split["train"], split["enlarged"]).size):
-                raise ValueError(f"Development split mismatch in draw {number}")
-            reference = {key: reference[key] for key in reference.files}
-            calibration = {key: calibration[key] for key in calibration.files}
-        for arrays in (reference, calibration):
-            if (not np.array_equal(classes[arrays["targets"]], training_targets[arrays["dataset_indices"]])
-                    or not np.array_equal(arrays["predictions"], arrays["logits"].argmax(1))):
-                raise ValueError(f"Development labels or predictions mismatch in draw {number}")
-
-        namespace = metric_functions()
-        replayed = fit_policies(namespace, reference, calibration, calibration["standard_mask"], device)
-        for track, gate in replayed.items():
-            expected = original[track]
-            recorded_region = expected["sdm_region"]
-            region = gate["region"]
-            if (gate["temperature"] != expected["temperature"] or gate["thresholds"] != expected["thresholds"]
-                    or region["found"] != recorded_region["found"]):
-                raise ValueError(f"Calibration replay mismatch in draw {number}, {track}")
-            if region["found"]:
-                np.testing.assert_allclose(region["thresholds"], recorded_region["thresholds"], rtol=1e-5, atol=1e-7)
-                np.testing.assert_allclose(region["q_prime_min"], recorded_region["q_prime_min"], rtol=1e-5, atol=1e-7)
-                gate["region"] = {**recorded_region, "thresholds": np.asarray(recorded_region["thresholds"], dtype=np.float32)}
+        namespace, replayed, calibration, hashes = load_calibration_replay(
+            subsets, provenance, number, draw, device, training_targets=training_targets
+        )
         _, signals = score_policies(namespace, replayed, calibration, np.zeros(len(calibration["targets"]), dtype=bool))
 
         tracks = {}
