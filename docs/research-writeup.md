@@ -511,6 +511,23 @@ includes p50 and p95 for end-to-end latency, batch-fill wait, worker backlog
 and service time, plus exact fallback counts. These percentiles summarize
 each component separately.
 
+The paired replay also illustrates the difference between optimizing p95 and
+serving correct predictions by a fixed response deadline. In the repeated
+Poisson sweep at 180 arrivals/s, cached SDM had a pooled p95 of 236.6 ms and
+batched ConvNeXt had a p95 of 284.7 ms. At a 100 ms response deadline cached
+SDM returned 334 correct predictions, while batched ConvNeXt returned 380
+out of 640 requests. [Response deadline audit](https://github.com/Catpockets/sdm-vision-reliability/pull/54)
+
+A live follow-up withheld ConvNeXt fallback when less than 30 ms remained
+after scoring a request with a 100 ms response budget. On Poisson arrivals at
+180/s, the guard increased cached SDM's correct on-time predictions from 342
+to 502 out of 640 in the first sweep and from 101 to 333 in the repeat.
+Overall accuracy went from 97.0% to 93.4% and 91.2%, respectively. The
+temperature cascade also delivered more correct predictions on time in
+both high-rate sweeps, while at 100 Poisson arrivals/s its correct on-time
+count dropped from 465 to 402. These are observations from one shared host
+and one fixed fallback reserve. [Live fallback budget experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/55)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
