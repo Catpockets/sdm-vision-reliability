@@ -1,0 +1,186 @@
+"""Replay open-loop single-image arrivals through one synchronous cascade worker."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import platform
+import subprocess
+from time import perf_counter_ns, sleep
+
+import numpy as np
+import torch
+
+from benchmark_subset_cascade import (
+    ROOT, TRACKS, load_benchmark_inputs, load_draw_sample, prepare_routes, synchronize,
+)
+
+BATCHED = ("convnext", "temperature", "sdm_cached")
+
+
+def next_dispatch(arrivals, cursor, previous_completion, batch_cap, timeout_ns):
+    """Start on the oldest request's deadline or when the batch fills, once the worker is free."""
+    oldest = arrivals[cursor]
+    last = cursor + batch_cap - 1
+    deadline = oldest + timeout_ns
+    target = min(deadline, arrivals[last]) if last < len(arrivals) else deadline
+    return max(previous_completion, target)
+
+
+def sleep_until(target_ns):
+    remaining = target_ns - perf_counter_ns()
+    while remaining > 0:
+        sleep(remaining / 1e9)
+        remaining = target_ns - perf_counter_ns()
+
+
+def replay_stream(offsets, batch_cap, timeout_ns, infer, clock=perf_counter_ns, wait=sleep_until):
+    """Use wall-clock inference and an open-loop schedule independent of worker progress."""
+    epoch = clock()
+    arrivals = offsets + epoch
+    cursor = 0
+    previous_completion = epoch
+    while cursor < len(arrivals):
+        target = next_dispatch(arrivals, cursor, previous_completion, batch_cap, timeout_ns)
+        wait(target)
+        start = clock()
+        stop = min(cursor + batch_cap, np.searchsorted(arrivals, start, side="right"))
+        predictions, delegated = infer(slice(cursor, stop))
+        end = clock()
+        for index, prediction, fallback in zip(range(cursor, stop), predictions, delegated, strict=True):
+            arrival = arrivals[index]
+            yield {
+                "index": index, "arrival_ns": int(arrival - epoch), "start_ns": start - epoch,
+                "done_ns": end - epoch, "batch_size": stop - cursor,
+                "busy_ns": max(0, int(previous_completion - arrival)),
+                "fill_ns": start - max(int(arrival), previous_completion),
+                "prediction": int(prediction), "fallback": int(fallback),
+            }
+        cursor, previous_completion = stop, end
+
+
+def arrival_trace(count, rate, seed):
+    rng = np.random.default_rng(seed)
+    offsets = np.r_[0, np.cumsum(rng.exponential(1e9 / rate, size=count - 1)).astype(np.int64)]
+    # Nanosecond rounding must preserve one arrival per timestamp.
+    return np.maximum.accumulate(offsets - np.arange(count)) + np.arange(count)
+
+
+def summarize(rows):
+    arrivals = np.array([row["arrival_ns"] for row in rows])
+    starts = np.array([row["start_ns"] for row in rows])
+    completions = np.array([row["done_ns"] for row in rows])
+    latency = (completions - arrivals) / 1e6
+    late = np.array([row["index"] >= row["stream_requests"] * .75 for row in rows])
+    batch_sizes = [row["batch_size"] for row in rows]
+    p50, p95 = np.percentile(latency, [50, 95])
+    return {
+        "requests": len(rows), "p50_ms": float(p50), "p95_ms": float(p95),
+        "p95_queue_ms": float(np.percentile(starts - arrivals, 95) / 1e6),
+        "p95_busy_ms": float(np.percentile([row["busy_ns"] for row in rows], 95) / 1e6),
+        "p95_fill_ms": float(np.percentile([row["fill_ns"] for row in rows], 95) / 1e6),
+        "p95_last_quarter_ms": float(np.percentile(latency[late], 95)),
+        "effective_batch_size": float(len(rows) / sum(1 / size for size in batch_sizes)),
+        "fraction_in_full_batches": float(np.mean([row["batch_size"] == row["batch_cap"] for row in rows])),
+        "fallback_fraction": float(sum(row["fallback"] for row in rows) / len(rows)),
+        "accuracy": float(sum(row["correct"] for row in rows) / len(rows)),
+        "prediction_disagreements": sum(row["prediction_disagreement"] for row in rows),
+        "routing_disagreements": sum(row["routing_disagreement"] for row in rows),
+    }
+
+
+@torch.inference_mode()
+def benchmark(args):
+    device = torch.device(args.device)
+    torch.set_num_threads(args.threads)
+    args.compare_sdm_cache = True
+    receipt, evidence, fallback, dataset, routing_hash = load_benchmark_inputs(args, device)
+    records, streams = [], []
+    configs = [("convnext_immediate", "convnext", 1, 0)]
+    configs.extend((method, method, args.batch_cap, wait) for wait in args.wait_ms for method in BATCHED)
+
+    for draw in range(1, 6):
+        budget = evidence["calibration_budgets"][str(draw)]
+        route = prepare_routes(args.subsets / f"draw-{draw}", draw, budget, args.track, receipt, fallback, device, True)
+        pixels, ids, labels, masks, predictions = load_draw_sample(args, dataset, draw)
+        # Warm all supported batch sizes and all inference paths.
+        for size in range(1, args.batch_cap + 1):
+            for method in BATCHED:
+                route(pixels[:size], method)
+        synchronize(device)
+
+        for rate in args.rates:
+            offsets = arrival_trace(len(ids), rate, [args.seed, draw, rate])
+            order = np.random.default_rng([args.seed, rate, draw]).permutation(len(configs))
+            for index in order:
+                label, method, cap, wait_ms = configs[index]
+
+                def infer(selection):
+                    result = route(pixels[selection], method)
+                    synchronize(device)
+                    return result
+
+                stream = {"draw": draw, "rate": rate, "policy": label, "timeout_ms": wait_ms}
+                for row in replay_stream(offsets, cap, wait_ms * 1_000_000, infer):
+                    item = row["index"]
+                    records.append(stream | row | {"batch_cap": cap, "test_id": int(ids[item]),
+                                                   "stream_requests": len(ids),
+                                                   "correct": int(row["prediction"] == labels[item]),
+                                                   "prediction_disagreement": int(row["prediction"] != predictions[method][item]),
+                                                   "routing_disagreement": int(row["fallback"] != masks[method][item])})
+                last = records[-1]
+                streams.append(stream | {"drain_ms": (last["done_ns"] - last["arrival_ns"]) / 1e6,
+                                         "realized_arrivals_per_second": float((len(ids) - 1) * 1e9 / offsets[-1])})
+            print(f"Draw {draw}, {rate} arrivals/s complete", flush=True)
+
+    summary = []
+    for rate in args.rates:
+        for label, _, _, wait in configs:
+            selected = [r for r in records if r["rate"] == rate and r["policy"] == label and r["timeout_ms"] == wait]
+            summary.append({"rate": rate, "policy": label, "timeout_ms": wait, **summarize(selected)})
+    cpu = platform.processor()
+    if platform.system() == "Darwin":
+        cpu = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+    report = {
+        "source_revision": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+        "device": str(device), "host_cpu": cpu, "platform": platform.platform(), "torch": str(torch.__version__),
+        "threads": args.threads, "samples": args.samples, "seed": args.seed, "track": args.track,
+        "batch_cap": args.batch_cap, "input_routing_sha256": routing_hash,
+        "arrival_model": "Seeded Poisson arrival deadlines with open-loop wall-clock replay.",
+        "scope": "One warmed inference worker from scheduled arrival of decoded pixels to CPU prediction.",
+        "streams": streams, "summary": summary,
+    }
+    return report, records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("subsets", "routing", "convnext-checkpoint", "data", "output"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--routing-sha256", required=True)
+    parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
+    parser.add_argument("--track", choices=TRACKS, default="enlarged")
+    parser.add_argument("--samples", type=int, default=192)
+    parser.add_argument("--batch-cap", type=int, default=8)
+    parser.add_argument("--rates", type=int, nargs="+", default=[40, 100, 180])
+    parser.add_argument("--wait-ms", type=int, nargs="+", default=[10, 30])
+    parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    if (args.samples < max(4, args.batch_cap) or min(args.batch_cap, args.threads, args.seed + 1) < 1
+            or any(min(values) < 1 or len(set(values)) != len(values) for values in (args.rates, args.wait_ms))):
+        parser.error("Use at least four samples, positive distinct rates and waits, a positive batch cap and a nonnegative seed")
+    args.output.mkdir(parents=True, exist_ok=False)
+    report, records = benchmark(args)
+    (args.output / "streaming.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    with (args.output / "requests.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+        writer.writeheader()
+        writer.writerows(records)
+    print(f"Wrote {len(records):,} arrivals across {len(report['streams'])} streams.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
