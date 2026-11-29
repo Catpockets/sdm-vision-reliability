@@ -1,0 +1,80 @@
+"""Measure cached SDM score cost on matched batches where no request can fall back."""
+
+import argparse
+import csv
+from pathlib import Path
+from time import perf_counter_ns
+
+import numpy as np
+import torch
+
+from benchmark_subset_cascade import TRACKS, load_benchmark_inputs, load_draw_sample, prepare_routes, synchronize
+
+
+@torch.inference_mode()
+def run(args):
+    device = torch.device(args.device)
+    torch.set_num_threads(args.threads)
+    args.compare_sdm_cache = True
+    receipt, evidence, fallback, dataset, _ = load_benchmark_inputs(args, device)
+    for draw in range(1, 6):
+        route = prepare_routes(args.subsets / f"draw-{draw}", draw, evidence["calibration_budgets"][str(draw)],
+                               args.track, receipt, fallback, device, compare_cache=True)
+        pixels, ids, _, _, expected = load_draw_sample(args, dataset, draw)
+        rng = np.random.default_rng([args.seed, draw])
+        for size in args.sizes:
+            expired = np.zeros(size, dtype=bool)
+
+            def exclude_fallback():
+                return expired
+
+            def skip_scores():
+                return not exclude_fallback().any()
+
+            modes = {False: None, True: skip_scores}
+            for _ in range(3):
+                for shortcut in modes.values():
+                    route(pixels[:size], "sdm_cached", exclude_fallback, shortcut)
+            synchronize(device)
+            for pair in range(args.pairs_per_size):
+                first = int(rng.integers(len(ids) - size + 1))
+                members = slice(first, first + size)
+                elapsed = {}
+                for shortcut in rng.permutation(tuple(modes)):
+                    start = perf_counter_ns()
+                    predictions, delegated = route(pixels[members], "sdm_cached", exclude_fallback, modes[shortcut])
+                    synchronize(device)
+                    elapsed[shortcut] = perf_counter_ns() - start
+                    if delegated.any() or not np.array_equal(predictions, expected["resnet"][members]):
+                        raise ValueError(f"Expired batch failed saved ResNet replay in draw {draw}")
+                yield {
+                    "draw": draw, "batch_size": size, "pair": pair,
+                    "scored_ns": elapsed[False], "shortcut_ns": elapsed[True],
+                }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("subsets", "routing", "convnext-checkpoint", "data", "output"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--routing-sha256", required=True)
+    parser.add_argument("--sizes", type=int, nargs="+", default=[1, 4, 8])
+    parser.add_argument("--pairs-per-size", type=int, default=20)
+    parser.add_argument("--samples", type=int, default=96)
+    parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--track", choices=TRACKS, default="enlarged")
+    parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
+    args = parser.parse_args()
+    if (not 1 <= min(args.sizes) <= max(args.sizes) <= args.samples or len(set(args.sizes)) != len(args.sizes)
+            or min(args.threads, args.pairs_per_size, args.seed + 1) < 1):
+        parser.error("Use distinct positive sizes within the cohort, positive pairs and threads, and a nonnegative seed")
+    rows = list(run(args))
+    with args.output.open("x", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()
