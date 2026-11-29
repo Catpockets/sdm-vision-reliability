@@ -1,0 +1,141 @@
+"""Compare paired live request outcomes at end-to-end response deadlines."""
+
+import argparse
+from collections import defaultdict
+import csv
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+
+BASELINE = "convnext"
+POLICIES = ("convnext_immediate", BASELINE, "temperature", "sdm_cached")
+GUARDED_POLICIES = ("temperature_budgeted", "sdm_cached_budgeted")
+CONFIG = ("rate", "arrival_pattern", "batch_wait_ms", "policy", "response_deadline_ms")
+COUNTS = ("requests", "on_time", "baseline_on_time", "only_policy_on_time",
+          "only_baseline_on_time", "correct_on_time", "correct", "fallback_calls")
+
+
+def compare(requests, baseline, deadline_ms):
+    """Count on-time outcomes for a fixed deadline relative to equally batched ConvNeXt."""
+    deadline_ns = deadline_ms * 1_000_000
+    on_time = baseline_on_time = gained = lost = correct_on_time = 0
+    correct = calls = 0
+    for request, reference in zip(requests, baseline, strict=True):
+        met = request["latency_ns"] <= deadline_ns
+        baseline_met = reference["latency_ns"] <= deadline_ns
+        on_time += met
+        baseline_on_time += baseline_met
+        gained += met and not baseline_met
+        lost += baseline_met and not met
+        correct_on_time += met and request["correct"]
+        correct += request["correct"]
+        calls += request["fallback"]
+    return {
+        "requests": len(requests), "on_time": on_time, "baseline_on_time": baseline_on_time,
+        "only_policy_on_time": gained, "only_baseline_on_time": lost,
+        "correct_on_time": correct_on_time, "correct": correct, "fallback_calls": calls,
+    }
+
+
+def load_groups(content, samples):
+    groups = defaultdict(lambda: defaultdict(dict))
+    for row in csv.DictReader(StringIO(content.decode())):
+        arrival, start, done, fill, busy = (
+            int(row[k]) for k in ("arrival_ns", "start_ns", "done_ns", "fill_ns", "busy_ns")
+        )
+        correct, fallback = int(row["correct"]), int(row["fallback"])
+        if (min(arrival, fill, busy) < 0 or start >= done or start - arrival != fill + busy
+                or correct not in (0, 1) or fallback not in (0, 1)
+                or any(int(row[k]) for k in ("prediction_disagreement", "routing_disagreement"))):
+            raise ValueError("Invalid request timings or routing decisions")
+        key = (int(row["draw"]), int(row["rate"]), row.get("arrival_pattern", "poisson"))
+        policy, wait = row["policy"], int(row["timeout_ms"])
+        index = int(row["index"])
+        stream = groups[key][policy, wait]
+        if index in stream or int(row["stream_requests"]) != samples:
+            raise ValueError(f"Invalid request index in {key}/{policy}/{wait}")
+        stream[index] = {
+            "test_id": int(row["test_id"]), "arrival_ns": arrival, "latency_ns": done - arrival,
+            "correct": correct, "fallback": fallback,
+        }
+    return groups
+
+
+def summarize(groups, samples, deadlines, *, budgeted=False):
+    policies = POLICIES + GUARDED_POLICIES if budgeted else POLICIES
+    rows = []
+    for (draw, rate, pattern), streams in sorted(groups.items()):
+        reference_trace = None
+        ordered = {}
+        for (policy, wait), stream in streams.items():
+            if sorted(stream) != list(range(samples)):
+                raise ValueError(f"Incomplete stream in draw {draw}/{rate}/{pattern}/{policy}/{wait}")
+            requests = [stream[i] for i in range(samples)]
+            trace = [(r["test_id"], r["arrival_ns"]) for r in requests]
+            if reference_trace is not None and trace != reference_trace:
+                raise ValueError(f"Request alignment mismatch in draw {draw}/{rate}/{pattern}")
+            reference_trace = trace
+            ordered[policy, wait] = requests
+
+        waits = sorted(wait for policy, wait in ordered if policy == BASELINE)
+        expected = {("convnext_immediate", 0)} | {(policy, wait) for policy in policies[1:] for wait in waits}
+        if not waits or expected != ordered.keys():
+            raise ValueError(f"Missing comparable policies in draw {draw}/{rate}/{pattern}")
+        for wait in waits:
+            baseline = ordered[BASELINE, wait]
+            for policy in policies:
+                requests = ordered[policy, 0 if policy == "convnext_immediate" else wait]
+                for deadline in deadlines:
+                    rows.append({
+                        "draw": draw, "rate": rate, "arrival_pattern": pattern, "batch_wait_ms": wait,
+                        "policy": policy, "response_deadline_ms": deadline,
+                        **compare(requests, baseline, deadline),
+                    })
+    return rows
+
+
+def pool(rows):
+    tables = defaultdict(list)
+    for row in rows:
+        tables[tuple(row[field] for field in CONFIG)].append(row)
+    return [
+        dict(zip(CONFIG, config, strict=True))
+        | {"draws": len(values)}
+        | {field: sum(row[field] for row in values) for field in COUNTS}
+        for config, values in tables.items()
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--deadlines-ms", nargs="+", type=int, default=[50, 100])
+    args = parser.parse_args()
+    if min(args.deadlines_ms) < 1 or len(set(args.deadlines_ms)) != len(args.deadlines_ms):
+        parser.error("Response deadlines must be positive and distinct")
+    report_content = (args.run / "streaming.json").read_bytes()
+    report = json.loads(report_content)
+    content = (args.run / "requests.csv").read_bytes()
+    groups = load_groups(content, report["samples"])
+    actual_streams = {(*group, *stream) for group, streams in groups.items() for stream in streams}
+    reported_streams = {
+        (row["draw"], row["rate"], row.get("arrival_pattern", "poisson"), row["policy"], row["timeout_ms"])
+        for row in report["streams"]
+    }
+    if (not actual_streams or actual_streams != reported_streams
+            or len(reported_streams) != len(report["streams"])):
+        raise ValueError("Request exports do not match the reported stream count")
+    rows = summarize(groups, report["samples"], args.deadlines_ms, budgeted="response_deadline_ms" in report)
+    args.output.write_text(json.dumps({
+        "report_sha256": sha256(report_content).hexdigest(),
+        "requests_sha256": sha256(content).hexdigest(),
+        "scope": "Paired observational replay. Response deadlines include queueing and inference.",
+        "pooled": pool(rows),
+        "by_draw": rows,
+    }, indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -113,6 +113,19 @@ measure the crossover and use `--compare-sdm-cache` to time the cached reference
 Use `python scripts/benchmark_streaming_cascade.py --help` to replay single-image arrivals using
 live inference and deadline-based batching. The per-image exports record batch-fill wait,
 worker backlog, inference duration, and total arrival-to-prediction latency.
+Add `--compare-periodic-arrivals` to interleave Poisson and evenly spaced
+streams with the same images, request count and trace duration. The report
+adds an arrival-pattern field to each stream and aggregate.
+Use `python scripts/audit_queue_deadlines.py --help` to pair requests from a
+saved replay and count how often each route meets a response deadline. The
+audit compares all routes with equally batched ConvNeXt and reports correct
+predictions delivered by the deadline.
+Pass `--response-deadline-ms 100 --fallback-reserve-ms 30` to compare the
+normal cascades with deadline-aware variants. After ResNet and routing score
+computation, the variants keep the ResNet prediction when an otherwise
+delegated request has less than 30 ms left in its response budget. The
+batch still returns together. The report includes withheld fallback calls
+and correct predictions delivered by the response deadline.
 
 ## Research Question
 
