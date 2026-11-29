@@ -3,7 +3,9 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_queue_deadlines import GUARDED_POLICIES, POLICIES, compare, pool, summarize
+from audit_queue_deadlines import (
+    GUARDED_POLICIES, POLICIES, accuracy_frontiers, compare, guarded_policy_label, pool, summarize,
+)
 
 
 def request(milliseconds, test_id=1, correct=True, fallback=True):
@@ -21,6 +23,18 @@ class RequestDeadlineTests(unittest.TestCase):
             "only_policy_on_time": 1, "only_baseline_on_time": 1,
             "correct_on_time": 1, "correct": 2, "fallback_calls": 2,
         })
+
+    def test_multi_reserve_report_includes_resnet_and_checks_the_frontier(self):
+        methods = ("resnet",) + tuple(guarded_policy_label(method, reserve, True)
+                                      for reserve in (10, 30) for method in ("temperature", "sdm_cached"))
+        streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
+                   for policy in POLICIES + methods}
+        rows = pool(summarize({(1, 180, "poisson"): streams}, 1, [100], reserves=(10, 30), resnet=True))
+        self.assertEqual({r["policy"] for r in rows}, set(POLICIES + methods))
+        by_policy = {r["policy"]: r for r in rows}
+        by_policy["resnet"]["correct"] = 0
+        by_policy["resnet"]["correct_on_time"] = 0
+        self.assertEqual(set(accuracy_frontiers(rows)[0]["policies"]), set(POLICIES + methods) - {"resnet"})
 
     def test_budgeted_report_requires_and_includes_both_variants(self):
         streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}

@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from benchmark_streaming_cascade import (
-    arrival_trace, next_dispatch, paired_arrival_traces, remaining_budget, replay_stream,
+    arrival_trace, next_dispatch, paired_arrival_traces, remaining_budget, replay_stream, stream_configs,
 )
 
 
@@ -43,6 +43,14 @@ class QueueTests(unittest.TestCase):
         self.assertEqual([row["prediction"] for row in rows], [0, 1, 2, 3, 4])
         for row in rows:
             self.assertEqual(row["start_ns"] - row["arrival_ns"], row["busy_ns"] + row["fill_ns"])
+
+    def test_reserve_sweep_configs_preserve_single_reserve_labels(self):
+        legacy = stream_configs(8, [10], [30], False)
+        self.assertIn(("sdm_cached_budgeted", "sdm_cached", 8, 10, 30), legacy)
+        sweep = stream_configs(8, [10], [10, 30, 50], True)
+        self.assertEqual(len(sweep), 11)
+        self.assertIn(("resnet", "resnet", 8, 10, None), sweep)
+        self.assertIn(("sdm_cached_budgeted_50ms", "sdm_cached", 8, 10, 50), sweep)
 
     def test_budget_uses_each_requests_arrival_and_includes_the_boundary(self):
         decision = 100_000_000

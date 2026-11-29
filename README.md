@@ -126,6 +126,11 @@ computation, the variants keep the ResNet prediction when an otherwise
 delegated request has less than 30 ms left in its response budget. The
 batch still returns together. The report includes withheld fallback calls
 and correct predictions delivered by the response deadline.
+Supply multiple values, such as `--fallback-reserve-ms 10 30 50`, to
+interleave several reserves in one replay. Add `--include-resnet-only` to
+compare a route that returns the ResNet prediction without scoring or
+fallback. The deadline audit reports which configurations are on the
+observed tradeoff between overall accuracy and correct on-time responses.
 
 ## Research Question
 

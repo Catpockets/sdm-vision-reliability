@@ -13,6 +13,7 @@ from time import perf_counter_ns, sleep
 import numpy as np
 import torch
 
+from audit_queue_deadlines import guarded_policy_label
 from benchmark_subset_cascade import (
     ROOT, TRACKS, load_benchmark_inputs, load_draw_sample, prepare_routes, synchronize,
 )
@@ -107,6 +108,15 @@ def summarize(rows):
     }
 
 
+def stream_configs(batch_cap, waits, reserves, resnet):
+    configs = [("convnext_immediate", "convnext", 1, 0, None)]
+    methods = BATCHED + (("resnet",) if resnet else ())
+    configs.extend((method, method, batch_cap, wait, None) for wait in waits for method in methods)
+    configs.extend((guarded_policy_label(method, reserve, len(reserves) > 1), method, batch_cap, wait, reserve)
+                   for wait in waits for reserve in reserves for method in ("temperature", "sdm_cached"))
+    return configs
+
+
 @torch.inference_mode()
 def benchmark(args):
     device = torch.device(args.device)
@@ -114,12 +124,10 @@ def benchmark(args):
     args.compare_sdm_cache = True
     receipt, evidence, fallback, dataset, routing_hash = load_benchmark_inputs(args, device)
     records, streams = [], []
-    configs = [("convnext_immediate", "convnext", 1, 0)]
-    configs.extend((method, method, args.batch_cap, wait) for wait in args.wait_ms for method in BATCHED)
     compare_deadline = args.response_deadline_ms is not None
-    if compare_deadline:
-        configs.extend((f"{method}_budgeted", method, args.batch_cap, wait)
-                       for wait in args.wait_ms for method in ("temperature", "sdm_cached"))
+    reserves = args.fallback_reserve_ms if compare_deadline else []
+    multiple_reserves = len(reserves) > 1
+    configs = stream_configs(args.batch_cap, args.wait_ms, reserves, args.include_resnet_only)
     compare_spacing = args.compare_periodic_arrivals
     patterns = ("poisson", "periodic") if compare_spacing else ("poisson",)
     experiments = [(pattern, *config) for pattern in patterns for config in configs]
@@ -128,9 +136,11 @@ def benchmark(args):
         budget = evidence["calibration_budgets"][str(draw)]
         route = prepare_routes(args.subsets / f"draw-{draw}", draw, budget, args.track, receipt, fallback, device, True)
         pixels, ids, labels, masks, predictions = load_draw_sample(args, dataset, draw)
+        if args.include_resnet_only:
+            masks["resnet"] = np.zeros(len(ids), dtype=bool)
         # Warm all supported batch sizes and all inference paths.
         for size in range(1, args.batch_cap + 1):
-            for method in BATCHED:
+            for method in dict.fromkeys(config[1] for config in configs):
                 route(pixels[:size], method)
         synchronize(device)
 
@@ -140,10 +150,10 @@ def benchmark(args):
                       else {"poisson": arrival_trace(len(ids), rate, seed)})
             order = np.random.default_rng([args.seed, rate, draw]).permutation(len(experiments))
             for index in order:
-                pattern, label, method, cap, wait_ms = experiments[index]
+                pattern, label, method, cap, wait_ms, reserve = experiments[index]
                 offsets = traces[pattern]
 
-                budgeted = label.endswith("_budgeted")
+                budgeted = reserve is not None
                 decision_age = None
                 batch_start = 0
 
@@ -155,7 +165,7 @@ def benchmark(args):
                         nonlocal decision_age
                         now = perf_counter_ns()
                         decision_age = now - arrivals
-                        return remaining_budget(now, arrivals, args.response_deadline_ms, args.fallback_reserve_ms)
+                        return remaining_budget(now, arrivals, args.response_deadline_ms, reserve)
 
                     result = route(pixels[selection], method, allow_fallback if budgeted else None)
                     synchronize(device)
@@ -164,12 +174,14 @@ def benchmark(args):
                 stream = {"draw": draw, "rate": rate, "policy": label, "timeout_ms": wait_ms}
                 if compare_spacing:
                     stream["arrival_pattern"] = pattern
+                if multiple_reserves:
+                    stream["fallback_reserve_ms"] = reserve or 0
                 for row in replay_stream(offsets, cap, wait_ms * 1_000_000, infer, with_arrivals=budgeted):
                     item = row["index"]
                     wanted = masks[method][item]
                     age = int(decision_age[item - batch_start]) if budgeted else -1
                     withheld = budgeted and wanted and not remaining_budget(
-                        age, 0, args.response_deadline_ms, args.fallback_reserve_ms
+                        age, 0, args.response_deadline_ms, reserve
                     )
                     expected_prediction = predictions["resnet" if withheld else method][item]
                     record = stream | row | {
@@ -189,12 +201,14 @@ def benchmark(args):
 
     summary = []
     for rate in args.rates:
-        for pattern, label, _, _, wait in experiments:
+        for pattern, label, _, _, wait, reserve in experiments:
             selected = [r for r in records if r["rate"] == rate and r["policy"] == label and r["timeout_ms"] == wait
                         and r.get("arrival_pattern", "poisson") == pattern]
             row = {"rate": rate, "policy": label, "timeout_ms": wait, **summarize(selected)}
             if compare_spacing:
                 row["arrival_pattern"] = pattern
+            if multiple_reserves:
+                row["fallback_reserve_ms"] = reserve or 0
             if compare_deadline:
                 on_time = [r for r in selected if r["done_ns"] - r["arrival_ns"] <= args.response_deadline_ms * 1_000_000]
                 row.update(on_time=len(on_time), correct_on_time=sum(r["correct"] for r in on_time),
@@ -215,7 +229,13 @@ def benchmark(args):
     if compare_spacing:
         report["arrival_model"] = "Seeded Poisson and evenly spaced open-loop arrivals at equal trace duration."
     if compare_deadline:
-        report.update(response_deadline_ms=args.response_deadline_ms, fallback_reserve_ms=args.fallback_reserve_ms)
+        report["response_deadline_ms"] = args.response_deadline_ms
+        if multiple_reserves:
+            report["fallback_reserves_ms"] = reserves
+        else:
+            report["fallback_reserve_ms"] = reserves[0]
+    if args.include_resnet_only:
+        report["include_resnet_only"] = True
     return report, records
 
 
@@ -236,10 +256,15 @@ def main():
                         help="Interleave Poisson and evenly spaced traces of equal duration")
     parser.add_argument("--response-deadline-ms", type=int,
                         help="Add cascades that skip fallback when less than the reserve remains")
-    parser.add_argument("--fallback-reserve-ms", type=int, default=30)
+    parser.add_argument("--fallback-reserve-ms", type=int, nargs="+", default=[30])
+    parser.add_argument("--include-resnet-only", action="store_true",
+                        help="Include ResNet without confidence scoring or fallback")
     args = parser.parse_args()
-    if args.response_deadline_ms is not None and not 0 < args.fallback_reserve_ms < args.response_deadline_ms:
-        parser.error("The fallback reserve must be positive and smaller than the response deadline")
+    reserves = args.fallback_reserve_ms
+    if args.response_deadline_ms is not None and (
+        not 0 < min(reserves) <= max(reserves) < args.response_deadline_ms or len(set(reserves)) != len(reserves)
+    ):
+        parser.error("Fallback reserves must be distinct, positive and smaller than the response deadline")
     if (args.samples < max(4, args.batch_cap) or min(args.batch_cap, args.threads, args.seed + 1) < 1
             or any(min(values) < 1 or len(set(values)) != len(values) for values in (args.rates, args.wait_ms))):
         parser.error("Use at least four samples, positive distinct rates and waits, a positive batch cap and a nonnegative seed")
