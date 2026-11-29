@@ -1,0 +1,38 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from audit_queue_deadlines import POLICIES, compare, pool, summarize
+
+
+def request(milliseconds, test_id=1, correct=True, fallback=True):
+    return {"test_id": test_id, "arrival_ns": 0, "latency_ns": milliseconds * 1_000_000,
+            "correct": correct, "fallback": fallback}
+
+
+class RequestDeadlineTests(unittest.TestCase):
+    def test_boundary_and_paired_outcomes(self):
+        actual = [request(50), request(51), request(30, correct=False, fallback=False)]
+        baseline = [request(51), request(50), request(30)]
+        counts = compare(actual, baseline, 50)
+        self.assertEqual(counts, {
+            "requests": 3, "on_time": 2, "baseline_on_time": 2,
+            "only_policy_on_time": 1, "only_baseline_on_time": 1,
+            "correct_on_time": 1, "correct": 2, "fallback_calls": 2,
+        })
+
+    def test_aligned_comparison_pools_draws_and_rejects_mismatched_ids(self):
+        streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
+                   for policy in POLICIES}
+        groups = {(1, 100, "poisson"): streams, (2, 100, "poisson"): streams}
+        rows = summarize(groups, 1, [50])
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all(r["on_time"] == r["correct_on_time"] == r["draws"] == 2 for r in pool(rows)))
+        streams["sdm_cached", 10][0]["test_id"] = 2
+        with self.assertRaisesRegex(ValueError, "Request alignment mismatch"):
+            summarize(groups, 1, [50])
+
+
+if __name__ == "__main__":
+    unittest.main()

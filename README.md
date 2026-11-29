@@ -69,6 +69,10 @@ worker backlog, inference duration, and total arrival-to-prediction latency.
 Add `--compare-periodic-arrivals` to interleave Poisson and evenly spaced
 streams with the same images, request count and trace duration. The report
 adds an arrival-pattern field to each stream and aggregate.
+Use `python scripts/audit_queue_deadlines.py --help` to pair requests from a
+saved replay and count how often each route meets a response deadline. The
+audit compares all routes with equally batched ConvNeXt and reports correct
+predictions delivered by the deadline.
 
 ## Research Question
 
