@@ -504,6 +504,16 @@ larger calibration track reduces coverage despite perfect observed admitted
 accuracy. These are findings to explain, not reasons to select a favorable metric
 and suppress the rest.
 
+The fifth random class draw illustrates the constraint imposed by a single
+shared similarity cutoff. Every class reached alpha .95 at some calibration
+cutoff. At most nine classes passed together. With 25 calibration images per
+class, one of eight retained mouse images at the strongest all-class cutoff
+fell below the score target even though all eight were classified correctly.
+With 100 images per class, two of 32 retained bridge images fell below the target
+and were classified as mountain and train. Tightening the cutoff eventually
+removed all turtle examples. This audit used calibration data and the original
+fixed SDM rule. [Classwise cutoff audit](https://github.com/Catpockets/sdm-vision-reliability/pull/41)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
