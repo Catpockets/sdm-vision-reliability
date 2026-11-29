@@ -1,13 +1,11 @@
 # SDM vision reliability research write-up draft
 
-**Preliminary clean-data analysis — updated October 29, 2026.** This draft now
-covers six completed classifiers. The original October 20 tables retain their
-[dated evidence snapshot](assets/clean-results-2026-10-20.json); EMNIST Balanced
-is added from a [separate October 29 verification](assets/clean-results-2026-10-29.json)
-of previously completed, saved artifacts. No training, model inference or SDM
-refitting was performed for this update. CIFAR-10, in-distribution SVHN and full
-corruption/OOD evaluation remain unfinished, and the experiment campaign stays
-paused. The [analysis plan](experiment-design.md) governs the final comparison.
+**Preliminary clean-data analysis, November 29, 2026.** The original six-classifier
+analysis is documented in the [October 20 snapshot](assets/clean-results-2026-10-20.json)
+and [October 29 verification](assets/clean-results-2026-10-29.json). Section 3.7
+adds five randomized CIFAR-100 class-subset experiments and tests whether selective
+prediction can reduce inference cost in a two-stage cascade. The
+[analysis plan](experiment-design.md) records the evidence boundaries for each result.
 
 ## Abstract
 
@@ -22,9 +20,13 @@ log-likelihood and expected calibration error without changing top-1 predictions
 For CIFAR-100 ConvNeXt, larger SDM calibration support improves risk ranking but
 neither calibration budget yields a qualifying 95% reliability region. The same
 identity-adaptor implementation admits high-accuracy subsets on MNIST and KMNIST,
-while Fashion-MNIST and EMNIST Balanced yield no qualifying region. These observations motivate
-separate analysis of ranking, calibration and admission feasibility. They do not
-yet establish behavior under corruption or far-OOD inputs.
+while Fashion-MNIST and EMNIST Balanced yield no qualifying region. In five randomized
+ten-class CIFAR-100 tasks, SDM reached 98.5–100% precision at 23.4–52.8% coverage
+when it admitted predictions, and abstained on every image in one draw. At the same
+fallback-call budget, a temperature-softmax cascade performed at least as well in
+every retrospective comparison. Live inference showed a batched-throughput benefit,
+while streaming latency depended on worker backlog and batching. These clean results
+leave reliability under corruption and far-OOD inputs open.
 
 ## 1. Introduction
 
@@ -130,8 +132,8 @@ count; accepted accuracy is correct admitted count divided by admitted count.
 Accepted accuracy is undefined with no admissions. We calculate 95% Wilson
 intervals from saved per-image correctness and admission masks. These intervals
 condition on the fitted rule and do not capture training-seed variability or
-provide guarantees under shift. All results in this snapshot use one backbone
-seed; no significance test for a method difference is claimed.
+provide guarantees under shift. The original comparisons use one backbone seed
+per dataset. The subset follow-up pairs each class draw with one training seed.
 
 ### 2.4 Remaining shift evaluation
 
@@ -144,6 +146,37 @@ SVHN far-OOD is evaluated using false-admission rates and ID-versus-OOD AUROC,
 not CIFAR classification accuracy. ResNet validation and ConvNeXt official test
 are their respective ID references. No shifted result or conclusion is supplied
 in this draft.
+
+### 2.5 Random class subsets and two-stage inference
+
+Five draws with seeds 0–4 each choose ten distinct CIFAR-100 fine classes, with
+overlap allowed between draws. Each draw trains a new ResNet-18 for 40 epochs
+with the same fixed recipe and has 3,750 training images and nested calibration
+sets of 250 and 1,000 images. The classifier and both confidence rules freeze
+before official test scoring. Identity-adaptor SDM uses the frozen ResNet logits
+and reference embeddings to construct its region at alpha .95. The temperature baseline chooses the largest whole-confidence-group
+admission set reaching 95% empirical calibration precision with at least 100
+admissions. Exact pixel matches to training or calibration images are screened
+from the official test metrics.
+
+The cascade answers with the ResNet prediction when its first-stage rule admits
+an image and otherwise calls a separately trained 100-class ConvNeXt-Tiny. The
+fallback ranks its logits within the known ten classes of that draw. Both cascades
+and the ConvNeXt-only baseline use this same class restriction. The comparison
+screens against the entire development population of both models and uses the
+same 4,990 eligible draw-image observations for all routes. For a retrospective
+equal-budget comparison, temperature confidence ranks the unlabeled test images
+and admits the closest attainable count to SDM, keeping tied scores together.
+A second comparison freezes the confidence cutoffs at the same admission budget
+on calibration and reports the call counts they actually achieve on test.
+
+For runtime, we use warmed live inference from decoded pixels to CPU predictions
+on an Apple M5 Max with PyTorch MPS. Prefilled requests measure processing time.
+A separate open-loop replay sends images one at a time at nominal rates of 40,
+100 and 180 per second. One worker runs immediate ConvNeXt or dispatches batches
+of up to eight at a 10 or 30 ms deadline. This timing also includes batch-fill
+and worker-backlog wait. The streaming SDM path caches the exact reference
+calculations and preserves the verified routing decisions.
 
 ## 3. Preliminary clean results
 
@@ -399,6 +432,69 @@ and [examples](assets/clean-analysis-2026-10-29/fashion_mnist-errors.png),
 [examples](assets/clean-analysis-2026-10-29/kmnist-errors.png), and
 [EMNIST confusions](assets/clean-analysis-2026-10-29/emnist_balanced-confusions.png).
 
+### 3.7 Random class subsets, fallback routing and serving latency
+
+SDM admitted images in four of the five random class draws at both calibration
+budgets. With 100 calibration images per class, its held-out precision ranged from
+98.5% to 100% across those four draws, at 23.4–52.8% coverage. It abstained on all
+1,000 eligible images in the fifth draw. Temperature softmax admitted 60.5–82.0%
+of eligible images at 93.7–96.6% precision across the five draws.
+
+**Table 8. Selective prediction on the ten-class CIFAR-100 draws with 100
+calibration images per class.** Precision is conditional on admission. Coverage
+uses all eligible images in the draw.
+
+| Draw | Eligible | SDM correct / admitted | SDM coverage | Temperature correct / admitted | Temperature coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,000 | 520 / 528 | 52.8% | 768 / 820 | 82.0% |
+| 2 | 1,000 | 487 / 494 | 49.4% | 679 / 703 | 70.3% |
+| 3 | 1,000 | 273 / 276 | 27.6% | 719 / 762 | 76.2% |
+| 4 | 996 | 233 / 233 | 23.4% | 632 / 671 | 67.4% |
+| 5 | 1,000 | 0 admitted | 0.0% | 573 / 605 | 60.5% |
+
+
+In the retrospective cascade comparison, temperature confidence matched SDM's
+fallback-call count exactly in all ten draw-by-budget comparisons. It produced
+more correct predictions in five comparisons and tied in five. At the
+calibration-frozen operating points, temperature produced more correct predictions
+in five comparisons, tied in four, and got one fewer right in one comparison.
+Held-out fallback rates differed by up to 3.7 percentage points. The absolute
+changes in correct predictions were small, so the result supports a narrow
+comparison of the tested routes.
+
+![Coverage and selective precision by routing method, with matched-budget differences in correct predictions](assets/cifar-cascade-2026-11-29.png)
+
+**Figure 4. Selectivity and cascade accuracy on the same five class draws.**
+The left panel shows held-out precision and coverage at the 100-per-class
+calibration budget. The fifth SDM draw has zero admissions and undefined precision,
+so it has no point in that panel. The right panel shows the difference in correct
+final predictions when both cascades made the same number of ConvNeXt calls.
+It includes both calibration budgets.
+
+With requests ready to process, temperature routing and both SDM scoring paths first surpassed
+ConvNeXt-only throughput at batch size eight among the sizes tested. At batch
+size 32, cached SDM processed 243.6 images/s and ConvNeXt alone processed
+181.7 images/s. ConvNeXt alone had the lowest single-image median and p95.
+When images arrived individually at 100 or 180 per second, every batching
+configuration lowered arrival-to-prediction p95 relative to immediate ConvNeXt
+in the observed runs. Routing's additional benefit varied with the run.
+
+**Table 9. Arrival-to-prediction p95 at 180 images/s with a 10 ms batching
+deadline.** The three batched paths use the same batch cap and arrival trace
+within each run. Immediate ConvNeXt handles one image at a time.
+
+| Run | Immediate ConvNeXt | Batched ConvNeXt | Temperature routing | Cached SDM |
+| --- | ---: | ---: | ---: | ---: |
+| Main sweep | 6,213.1 ms | 713.8 ms | 2,902.7 ms | 899.9 ms |
+| Short repeat | 871.9 ms | 144.5 ms | 556.8 ms | 107.7 ms |
+| High-load repeat | 2,277.4 ms | 1,004.3 ms | 145.4 ms | 1,405.8 ms |
+
+
+At 40 arrivals/s, immediate ConvNeXt had the lowest p95 in the short repeat.
+Several batches stalled for seconds in the main run on the shared host. The
+ranking among batched alternatives changed across repeats, which limits any
+claim about the fastest routing method under a target serving load.
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -414,13 +510,19 @@ controlled ablation in this snapshot identifies one of these as the mechanism.
 The learned ResNet adaptor and ConvNeXt identity adaptor also differ in predictions
 and fitting, so their behavior cannot isolate an architecture effect.
 
-There is one backbone seed per dataset, and the five completed ConvNeXt tasks are
+The original experiments use one backbone seed per dataset, and the five completed ConvNeXt tasks are
 only a subset of the planned seven. The protocols use different architectures,
 pretraining, training supports, transforms and checkpoint-selection rules.
 ResNet validation is not the ConvNeXt final-test population. Historical project
 test exploration and preparation of the analysis plan after viewing some results
 also prevent presenting this work as a fully blind preregistered evaluation.
-CIFAR/SVHN experiments do not establish deployed inspection or safety performance.
+The five random subset tasks are exploratory clean-data experiments. Draws can
+share test images, and their seeds vary class membership and model training
+together. The ten-class shortlist and local workload define the scope of the
+cascade results. Streaming measurements use finite, scheduled arrivals from
+decoded pixels on one shared machine. They cover preprocessing and compute,
+queue wait and fallback. Networking and external request preparation sit
+outside the measurement.
 
 The October 29 source audit reproduced tied-confidence threshold defects in
 legacy ResNet notebooks 04–10 and validation-dependent coverage matching in
@@ -466,12 +568,25 @@ coverage, confidently wrong rates and separate far-OOD admissions. The remaining
 corruption/OOD displays and final results gate are specified in the
 [analysis plan](experiment-design.md#results-tables-and-figure-plan).
 
-The current evidence supports a narrow conclusion: temperature scaling lowers ECE
-and NLL on the completed clean tasks; SDM's ranking and admission-region outcomes
-are mixed and must be reported separately. Whether these methods preserve useful
-reliability under distribution shift remains unanswered by this snapshot.
+Temperature scaling lowers ECE and NLL on the completed clean tasks. Identity
+SDM can select high-precision predictions on some ten-class CIFAR-100 subsets,
+with limited coverage. The cascade comparison found small accuracy differences
+and no consistent streaming latency advantage over equally batched ConvNeXt.
+The corruption and far-OOD evaluations are still needed to assess behavior under
+distribution shift.
 
 ## Reproducibility appendix
+
+The [November 29 cascade evidence](assets/cifar-cascade-2026-11-29.json) binds
+the aggregate rows to six source receipt hashes. The
+[collector](../scripts/collect_cascade_paper_evidence.py) rebuilds the JSON and
+Figure 4 from the screened subset receipt, the calibration-frozen routing audit,
+the prefilled latency sweep and the three streaming runs. The methods, commands
+and accepted input receipts are recorded in the linked PRs.
+[Subset experiments](https://github.com/Catpockets/sdm-vision-reliability/pull/36) ·
+[Cascade accuracy](https://github.com/Catpockets/sdm-vision-reliability/pull/37) ·
+[Prefilled latency](https://github.com/Catpockets/sdm-vision-reliability/pull/38) ·
+[Streaming latency](https://github.com/Catpockets/sdm-vision-reliability/pull/39)
 
 The [evidence snapshot](assets/clean-results-2026-10-20.json) records the UTC cutoff,
 completed/pending inventory, exact checkpoint hashes, metric-definition version,

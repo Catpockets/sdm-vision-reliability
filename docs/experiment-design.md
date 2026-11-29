@@ -245,6 +245,18 @@ by this analysis plan.
 | Do teammate Imagenette/selected-class/class-count results survive the audit? | Source defects reproduced and repaired in #33 | Matching saved artifacts absent from searched local caches, GitHub releases/Actions and the relevant Drive search |
 | Does reliability persist under corruption or far-OOD? | Evaluator and bounded pipeline checks only | Full matched 75-condition and SVHN runs remain paused/uncompleted |
 
+### November 29 CIFAR-100 follow-up evidence
+
+| Question | Available evidence | Remaining limit |
+| --- | --- | --- |
+| Does identity SDM make selective predictions on random ten-class subsets? | Five predefined draws, both calibration budgets, per-image screened test evidence | Draws share images and vary class composition and training seed together |
+| Does SDM improve full-coverage cascade accuracy at a matched cost? | Same-image comparison with ConvNeXt, including exact retrospective budgets and calibration-frozen rules | ConvNeXt receives the known ten-class shortlist, and held-out call counts drift with frozen rules |
+| Does routing save time when images arrive individually? | Prefilled and open-loop live MPS benchmarks, including batch-fill and worker wait | Shared-host stalls and changing rankings across repeats limit a production conclusion |
+
+The [manuscript results](research-writeup.md#37-random-class-subsets-fallback-routing-and-serving-latency)
+and [source-bound evidence packet](assets/cifar-cascade-2026-11-29.json) record the
+sample populations, acceptance counts, routing budgets and timing results.
+
 ### Artifact requirements for offline teammate reconciliation
 
 Do not restart a training job just to fill a missing artifact cell. The following
