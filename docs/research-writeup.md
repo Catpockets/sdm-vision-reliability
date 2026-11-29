@@ -580,6 +580,16 @@ These results show that the pixel score can detect strong variation in both
 noise families while the accuracy effect of switching backbones depends on
 the corruption. [Frozen override transfer experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/46)
 
+An allocation audit compared frozen routing to uniform random selection at the
+same number of ConvNeXt calls within each draw. Class-specific SDM exceeded
+random allocation in 64 of 65 draw and condition comparisons. On severe shot
+noise, it reached 51.48% accuracy versus 48.02% expected under random selection.
+On the inputs sent to ConvNeXt, fallback corrected 388 ResNet predictions and
+introduced 1,218 errors. Assigning the same calls with knowledge of both
+model predictions' correctness would reach 69.24%. That retrospective ceiling
+quantifies the headroom available at the measured call budget.
+[Fallback allocation audit](https://github.com/Catpockets/sdm-vision-reliability/pull/47)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
