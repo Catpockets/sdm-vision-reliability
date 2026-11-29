@@ -99,6 +99,12 @@ override evaluators read the panel from the saved receipt. Pass the original
 `frozen-guard.json` via `--frozen-guard` to require the exact same cutoff and
 validation split.
 
+Use `python scripts/audit_fallback_allocation.py --help` to compare each
+cascade policy against uniform random assignment at the same ConvNeXt call
+count. The audit also computes the best assignment with access to both
+models' correctness labels, an upper bound for retrospective analysis.
+Pass one or more `cascade.json` receipts from the same routing replay.
+
 ## Research Question
 
 Can SDM-based uncertainty estimation improve the reliability of multi-class vision models under distribution shift and out-of-distribution conditions?
