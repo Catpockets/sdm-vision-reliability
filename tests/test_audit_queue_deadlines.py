@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_queue_deadlines import POLICIES, compare, pool, summarize
+from audit_queue_deadlines import GUARDED_POLICIES, POLICIES, compare, pool, summarize
 
 
 def request(milliseconds, test_id=1, correct=True, fallback=True):
@@ -21,6 +21,15 @@ class RequestDeadlineTests(unittest.TestCase):
             "only_policy_on_time": 1, "only_baseline_on_time": 1,
             "correct_on_time": 1, "correct": 2, "fallback_calls": 2,
         })
+
+    def test_budgeted_report_requires_and_includes_both_variants(self):
+        streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
+                   for policy in POLICIES + GUARDED_POLICIES}
+        groups = {(1, 180, "poisson"): streams}
+        rows = summarize(groups, 1, [100], budgeted=True)
+        self.assertEqual({r["policy"] for r in rows}, set(POLICIES + GUARDED_POLICIES))
+        with self.assertRaisesRegex(ValueError, "Missing comparable policies"):
+            summarize(groups, 1, [100])
 
     def test_aligned_comparison_pools_draws_and_rejects_mismatched_ids(self):
         streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
