@@ -44,6 +44,14 @@ class QueueTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["start_ns"] - row["arrival_ns"], row["busy_ns"] + row["fill_ns"])
 
+    def test_eligible_only_adds_one_config_per_guarded_cached_sdm_reserve(self):
+        configs = stream_configs(8, [10], [30, 50], True, skip_expired=True, eligible_only=True)
+        variants = [spec for spec in configs if spec[0].endswith("_eligible_only")]
+        self.assertEqual(variants, [
+            ("sdm_cached_budgeted_30ms_eligible_only", "sdm_cached", 8, 10, 30),
+            ("sdm_cached_budgeted_50ms_eligible_only", "sdm_cached", 8, 10, 50),
+        ])
+
     def test_expired_shortcut_compares_only_the_guarded_cached_sdm_path(self):
         normal = stream_configs(8, [10], [30], True)
         expanded = stream_configs(8, [10], [30], True, skip_expired=True)

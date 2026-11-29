@@ -1,4 +1,4 @@
-"""Measure cached SDM score cost on matched batches where no request can fall back."""
+"""Measure cached SDM score cost on matched expired or partially eligible batches."""
 
 import argparse
 import csv
@@ -20,37 +20,52 @@ def run(args):
     for draw in range(1, 6):
         route = prepare_routes(args.subsets / f"draw-{draw}", draw, evidence["calibration_budgets"][str(draw)],
                                args.track, receipt, fallback, device, compare_cache=True)
-        pixels, ids, _, _, expected = load_draw_sample(args, dataset, draw)
+        pixels, ids, _, masks, expected = load_draw_sample(args, dataset, draw)
         rng = np.random.default_rng([args.seed, draw])
         for size in args.sizes:
-            expired = np.zeros(size, dtype=bool)
+            for count in args.eligible_counts or [0]:
+                yield from measure_pairs(route, pixels, ids, masks, expected, draw, size, count, args, rng, device)
 
-            def exclude_fallback():
-                return expired
 
-            def skip_scores():
-                return not exclude_fallback().any()
+def measure_pairs(route, pixels, ids, masks, expected, draw, size, count, args, rng, device):
+    expired = np.zeros(size, dtype=bool)
+    eligible = expired.copy()
+    modes = {False: (None, None), True: (None, lambda: eligible) if count else (lambda: True, None)}
 
-            modes = {False: None, True: skip_scores}
-            for _ in range(3):
-                for shortcut in modes.values():
-                    route(pixels[:size], "sdm_cached", exclude_fallback, shortcut)
+    def exclude_fallback():
+        return expired
+
+    for _ in range(3):
+        eligible[:count] = True
+        for options in modes.values():
+            route(pixels[:size], "sdm_cached", exclude_fallback, *options)
+    synchronize(device)
+    for pair in range(args.pairs_per_size):
+        first = int(rng.integers(len(ids) - size + 1))
+        members = slice(first, first + size)
+        eligible.fill(False)
+        if count:
+            eligible[rng.permutation(size)[:count]] = True
+        elapsed = {}
+        for shortcut in rng.permutation(tuple(modes)):
+            start = perf_counter_ns()
+            predictions, delegated = route(pixels[members], "sdm_cached", exclude_fallback, *modes[shortcut])
             synchronize(device)
-            for pair in range(args.pairs_per_size):
-                first = int(rng.integers(len(ids) - size + 1))
-                members = slice(first, first + size)
-                elapsed = {}
-                for shortcut in rng.permutation(tuple(modes)):
-                    start = perf_counter_ns()
-                    predictions, delegated = route(pixels[members], "sdm_cached", exclude_fallback, modes[shortcut])
-                    synchronize(device)
-                    elapsed[shortcut] = perf_counter_ns() - start
-                    if delegated.any() or not np.array_equal(predictions, expected["resnet"][members]):
-                        raise ValueError(f"Expired batch failed saved ResNet replay in draw {draw}")
-                yield {
-                    "draw": draw, "batch_size": size, "pair": pair,
-                    "scored_ns": elapsed[False], "shortcut_ns": elapsed[True],
-                }
+            elapsed[shortcut] = perf_counter_ns() - start
+            if delegated.any() or not np.array_equal(predictions, expected["resnet"][members]):
+                raise ValueError(f"Expired scoring pass failed saved ResNet replay in draw {draw}")
+        if count:
+            targets = np.where(eligible, expected["sdm_cached"][members], expected["resnet"][members])
+            predictions, delegated = route(pixels[members], "sdm_cached", lambda: eligible, None, lambda: eligible)
+            if not np.array_equal(predictions, targets) or not np.array_equal(delegated, eligible & masks["sdm_cached"][members]):
+                raise ValueError(f"Eligible-only pass failed saved route replay in draw {draw}")
+        row = {
+            "draw": draw, "batch_size": size, "pair": pair,
+            "scored_ns": elapsed[False], "shortcut_ns": elapsed[True],
+        }
+        if args.eligible_counts:
+            row["eligible_count"] = count
+        yield row
 
 
 def main():
@@ -60,6 +75,8 @@ def main():
     parser.add_argument("--routing-sha256", required=True)
     parser.add_argument("--sizes", type=int, nargs="+", default=[1, 4, 8])
     parser.add_argument("--pairs-per-size", type=int, default=20)
+    parser.add_argument("--eligible-counts", type=int, nargs="+",
+                        help="Benchmark selected rows in each batch size and verify the masked fallback predictions")
     parser.add_argument("--samples", type=int, default=96)
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--seed", type=int, default=42)
@@ -69,6 +86,11 @@ def main():
     if (not 1 <= min(args.sizes) <= max(args.sizes) <= args.samples or len(set(args.sizes)) != len(args.sizes)
             or min(args.threads, args.pairs_per_size, args.seed + 1) < 1):
         parser.error("Use distinct positive sizes within the cohort, positive pairs and threads, and a nonnegative seed")
+    if args.eligible_counts and (
+        not 0 < min(args.eligible_counts) <= max(args.eligible_counts) < min(args.sizes)
+        or len(set(args.eligible_counts)) != len(args.eligible_counts)
+    ):
+        parser.error("Eligible counts must be distinct and strictly between zero and every batch size")
     rows = list(run(args))
     with args.output.open("x", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
