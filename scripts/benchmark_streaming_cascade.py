@@ -108,12 +108,16 @@ def summarize(rows):
     }
 
 
-def stream_configs(batch_cap, waits, reserves, resnet):
+def stream_configs(batch_cap, waits, reserves, resnet, skip_expired=False):
     configs = [("convnext_immediate", "convnext", 1, 0, None)]
     methods = BATCHED + (("resnet",) if resnet else ())
     configs.extend((method, method, batch_cap, wait, None) for wait in waits for method in methods)
     configs.extend((guarded_policy_label(method, reserve, len(reserves) > 1), method, batch_cap, wait, reserve)
                    for wait in waits for reserve in reserves for method in ("temperature", "sdm_cached"))
+    if skip_expired:
+        configs.extend((f"{label}_skip_expired", method, cap, wait, reserve)
+                       for label, method, cap, wait, reserve in list(configs)
+                       if method == "sdm_cached" and reserve is not None)
     return configs
 
 
@@ -127,7 +131,7 @@ def benchmark(args):
     compare_deadline = args.response_deadline_ms is not None
     reserves = args.fallback_reserve_ms if compare_deadline else []
     multiple_reserves = len(reserves) > 1
-    configs = stream_configs(args.batch_cap, args.wait_ms, reserves, args.include_resnet_only)
+    configs = stream_configs(args.batch_cap, args.wait_ms, reserves, args.include_resnet_only, args.compare_skip_expired)
     compare_spacing = args.compare_periodic_arrivals
     patterns = ("poisson", "periodic") if compare_spacing else ("poisson",)
     experiments = [(pattern, *config) for pattern in patterns for config in configs]
@@ -156,10 +160,12 @@ def benchmark(args):
                 budgeted = reserve is not None
                 decision_age = None
                 batch_start = 0
+                score_skipped = False
 
                 def infer(selection, arrivals=None):
-                    nonlocal batch_start
+                    nonlocal batch_start, score_skipped
                     batch_start = selection.start
+                    score_skipped = False
 
                     def allow_fallback():
                         nonlocal decision_age
@@ -167,7 +173,13 @@ def benchmark(args):
                         decision_age = now - arrivals
                         return remaining_budget(now, arrivals, args.response_deadline_ms, reserve)
 
-                    result = route(pixels[selection], method, allow_fallback if budgeted else None)
+                    def skip_before_scoring():
+                        nonlocal score_skipped
+                        score_skipped = not allow_fallback().any()
+                        return score_skipped
+
+                    shortcut = skip_before_scoring if label.endswith("_skip_expired") else None
+                    result = route(pixels[selection], method, allow_fallback if budgeted else None, shortcut)
                     synchronize(device)
                     return result
 
@@ -193,6 +205,8 @@ def benchmark(args):
                     if compare_deadline:
                         record.update(unguarded_fallback=int(wanted), withheld_fallback=int(withheld),
                                       fallback_decision_age_ns=age)
+                    if args.compare_skip_expired:
+                        record["routing_score_skipped"] = int(score_skipped)
                     records.append(record)
                 last = records[-1]
                 streams.append(stream | {"drain_ms": (last["done_ns"] - last["arrival_ns"]) / 1e6,
@@ -213,6 +227,8 @@ def benchmark(args):
                 on_time = [r for r in selected if r["done_ns"] - r["arrival_ns"] <= args.response_deadline_ms * 1_000_000]
                 row.update(on_time=len(on_time), correct_on_time=sum(r["correct"] for r in on_time),
                            withheld_fallback=sum(r["withheld_fallback"] for r in selected))
+            if args.compare_skip_expired:
+                row["routing_scores_skipped"] = sum(r["routing_score_skipped"] for r in selected)
             summary.append(row)
     cpu = platform.processor()
     if platform.system() == "Darwin":
@@ -236,6 +252,8 @@ def benchmark(args):
             report["fallback_reserve_ms"] = reserves[0]
     if args.include_resnet_only:
         report["include_resnet_only"] = True
+    if args.compare_skip_expired:
+        report["compare_skip_expired"] = True
     return report, records
 
 
@@ -259,7 +277,11 @@ def main():
     parser.add_argument("--fallback-reserve-ms", type=int, nargs="+", default=[30])
     parser.add_argument("--include-resnet-only", action="store_true",
                         help="Include ResNet without confidence scoring or fallback")
+    parser.add_argument("--compare-skip-expired", action="store_true",
+                        help="Compare guarded SDM to skipping SDM scores when no request can use fallback")
     args = parser.parse_args()
+    if args.compare_skip_expired and args.response_deadline_ms is None:
+        parser.error("Comparing expired batches requires a response deadline")
     reserves = args.fallback_reserve_ms
     if args.response_deadline_ms is not None and (
         not 0 < min(reserves) <= max(reserves) < args.response_deadline_ms or len(set(reserves)) != len(reserves)
