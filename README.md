@@ -71,12 +71,6 @@ clean checkpoint replay and scores the same image IDs and clean-derived
 exclusions in every condition. It writes per-draw, per-policy precision and
 coverage plus per-image predictions and admission masks.
 
-To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
-see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
-and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively
-matched budgets, and each standalone classifier. It binds the inputs to the existing benchmark evidence and screens
-test images against the development population of both classifiers.
-
 Use `python scripts/evaluate_corruption_cascade.py --help` to measure the
 full-coverage cascades on the same clean and corrupted inputs. Regenerate the
 primary corruption export with the current script to include the per-draw
@@ -104,6 +98,12 @@ cascade policy against uniform random assignment at the same ConvNeXt call
 count. The audit also computes the best assignment with access to both
 models' correctness labels, an upper bound for retrospective analysis.
 Pass one or more `cascade.json` receipts from the same routing replay.
+
+To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
+see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
+and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively
+matched budgets, and each standalone classifier. It binds the inputs to the existing benchmark evidence and screens
+test images against the development population of both classifiers.
 
 ## Research Question
 
