@@ -193,6 +193,18 @@ the tables and plots. Clear outputs before committing notebook edits.
 For project context, read the [project brief](docs/project-brief.md) and
 [research reference](docs/allen-schmaltz-sdm.md).
 
+## Regression tests
+
+GitHub Actions runs the CPU regression suite on pull requests and pushes to
+`main`. After installing `requirements-training.txt` in your Python 3.12
+environment, run the same tests from the repository root.
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The suite uses small fixtures and runs without dataset or model downloads.
+
 ## Status
 
 🚧 **Active Research Project**
