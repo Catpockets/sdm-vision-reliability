@@ -33,10 +33,14 @@ class PublishedEvidenceTests(unittest.TestCase):
 
     def test_paired_queue_summaries_reconcile_with_draws_and_share_model_outcomes(self):
         report = self.read_evidence("paired-queue")
+        self.assertEqual(set(report["runs"]), {"original", "lower_load"})
         outcomes = {}
         for name, run in report["runs"].items():
             with self.subTest(run=name):
                 draws = self.index(run["draws"], "draw", *QUEUE_KEY)
+                outcomes[name] = {
+                    key: (row["requests"], row["correct"], row["fallback_calls"]) for key, row in draws.items()
+                }
                 pooled = self.index(run["pooled"], *QUEUE_KEY)
                 self.assertEqual(len(draws), report["matched_streams"])
                 self.assertEqual(sum(row["requests"] for row in draws.values()), report["matched_requests_per_run"])
@@ -53,10 +57,8 @@ class PublishedEvidenceTests(unittest.TestCase):
                         self.assertTrue(0 <= row[f"p50_{phase}_ms"] <= row[f"p95_{phase}_ms"] < math.inf)
                     for phase in ("queue", "busy", "fill", "service"):
                         self.assertLessEqual(row[f"p95_{phase}_ms"], row["p95_latency_ms"])
-                outcomes[name] = {
-                    key: (row["requests"], row["correct"], row["fallback_calls"]) for key, row in draws.items()
-                }
-        self.assertEqual(outcomes["original"], outcomes["lower_load"])
+        if outcomes.keys() == report["runs"].keys():
+            self.assertEqual(outcomes["original"], outcomes["lower_load"])
 
     def test_corruption_counts_and_budgets_reconcile(self):
         report = self.read_evidence("corruption")
@@ -67,7 +69,11 @@ class PublishedEvidenceTests(unittest.TestCase):
                 draws = self.index(result["draws"], "draw")
                 self.assertEqual(set(draws), {(draw,) for draw in range(1, 6)})
                 pooled = result["pooled"]
-                self.assertEqual(pooled, {field: sum(row[field] for row in draws.values()) for field in pooled})
+                for field, value in pooled.items():
+                    if field == "expected_random_correct":
+                        self.assertAlmostEqual(value, math.fsum(row[field] for row in draws.values()), places=9)
+                    else:
+                        self.assertEqual(value, sum(row[field] for row in draws.values()), field)
                 for row in (*draws.values(), pooled):
                     self.assertTrue(0 <= row["correct"] <= row["label_aware_ceiling_correct"] <= row["examples"])
                     self.assertTrue(0 <= row["expected_random_correct"] <= row["label_aware_ceiling_correct"])
