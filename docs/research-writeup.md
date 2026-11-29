@@ -514,6 +514,16 @@ and were classified as mountain and train. Tightening the cutoff eventually
 removed all turtle examples. This audit used calibration data and the original
 fixed SDM rule. [Classwise cutoff audit](https://github.com/Catpockets/sdm-vision-reliability/pull/41)
 
+An exploratory follow-up gave each class its own cutoff under the same SDM
+calibration score rule. With a minimum of one retained true-class calibration
+image, coverage increased in all ten draw-by-budget comparisons and observed
+aggregate precision stayed above 95%. On draw five the rule recovered 355 correct
+predictions among 364 admissions with 25 calibration images per class, and
+441 among 452 with 100. At the larger budget the predicted-dolphin group was
+59/64 correct. Across draws and budgets, 12 of the 94 predicted-class groups
+with at least 20 admissions fell below 95% observed precision. The class-specific
+rule was assessed on previously inspected test images. [Class-specific cutoff experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/42)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
