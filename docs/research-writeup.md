@@ -551,6 +551,16 @@ draws for each severity-five corruption. These summaries describe the sampled
 draws, which overlap in their classes and reuse image IDs across conditions.
 [Frozen cutoff corruption replay](https://github.com/Catpockets/sdm-vision-reliability/pull/43)
 
+The full cascade replay used the same frozen admissions and a ConvNeXt fallback
+restricted to each draw's ten classes. On clean inputs, the class-specific SDM
+cascade achieved 96.37% accuracy and used ConvNeXt on 49.9% of inputs. ConvNeXt
+alone achieved 97.43%. At severity-five Gaussian noise, the cascade reached
+49.94% accuracy with a 69.7% fallback share, while ConvNeXt alone reached 37.56%
+and ResNet alone reached 65.65%. At severity-five motion blur, the cascade
+reached 84.65% accuracy with a 68.5% fallback share, while ConvNeXt alone reached
+85.71%. Which backbone was more accurate depended on the corruption.
+[Paired full-cascade corruption replay](https://github.com/Catpockets/sdm-vision-reliability/pull/44)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
