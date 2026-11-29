@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from torchvision.datasets import CIFAR100
 
-from evaluate_class_local_corruption import CONDITIONS, corruption_images, write_csv
+from evaluate_class_local_corruption import corruption_images, write_csv
 from evaluate_corruption_cascade import load_primary
 from evaluate_matched_shift import read_arrays
 from evaluate_subset_cascade import indexes_for_ids, summarize, verify_file
@@ -66,13 +66,19 @@ def run(args):
     training = CIFAR100(args.data_root, train=True, download=False)
     split_hash = routing["fallback_artifact_sha256"]["split_indices.npz"]
     cutoff, n, flagged = validation_cutoff(training, args.fallback_splits, split_hash)
-    args.output.mkdir(parents=True, exist_ok=False)
-    frozen_path = args.output / "frozen-guard.json"
-    atomic_json(frozen_path, {
+    guard = {
         "score": "Mean absolute 2x2 diagonal pixel difference over RGB",
         "clean_validation_quantile": QUANTILE, "score_cutoff": cutoff, "strictly_above": True,
         "validation_examples": n, "validation_flagged": flagged, "validation_split_sha256": split_hash,
-    })
+    }
+    if args.frozen_guard is not None:
+        recorded = json.loads(args.frozen_guard.read_text())
+        if guard != recorded:
+            raise ValueError("Supplied guard does not reproduce on the verified clean validation split")
+        guard = recorded
+    args.output.mkdir(parents=True, exist_ok=False)
+    frozen_path = args.output / "frozen-guard.json"
+    atomic_json(frozen_path, guard)
 
     # The cutoff is frozen before opening either the test images or model outputs.
     for name, digest in primary["corruption_sha256"].items():
@@ -82,7 +88,7 @@ def run(args):
     logits = read_arrays(logits_path)
     test = CIFAR100(args.data_root, train=False, download=False)
     targets = np.asarray(test.targets)
-    draws = load_primary(args.primary, primary, routing, targets)
+    draws, conditions = load_primary(args.primary, primary, routing, targets)
     union = logits["dataset_indices"]
     expected = np.unique(np.concatenate([ids for _, _, ids, _ in draws]))
     if (len(union) != len(expected) or not np.array_equal(union, expected)
@@ -92,7 +98,7 @@ def run(args):
     all_rows = []
     scores_by_condition = {"dataset_indices": union}
     existing = {(r["draw"], r["corruption"], r["severity"], r["track"], r["method"]): r for r in cascade["rows"]}
-    for corruption, severity in CONDITIONS:
+    for corruption, severity in conditions:
         prefix = f"{corruption}_{severity}"
         images = (corruption_images(args.corruption_root, corruption, severity, union, targets)
                   if severity else test.data[union])
@@ -132,6 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("primary", "cascade", "routing-evidence", "fallback-splits", "data-root", "corruption-root", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--frozen-guard", type=Path, help="Require an exact replay of this clean guard receipt")
     run(parser.parse_args())
 
 

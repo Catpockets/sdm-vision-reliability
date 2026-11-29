@@ -10,7 +10,7 @@ import torch
 from torchvision.datasets import CIFAR100
 from torchvision.models import convnext_tiny
 
-from evaluate_class_local_corruption import CONDITIONS, SUPPORT_LEVELS, corruption_images, write_csv
+from evaluate_class_local_corruption import SUPPORT_LEVELS, corruption_images, frozen_conditions, write_csv
 from evaluate_matched_shift import convnext_transform, read_arrays
 from evaluate_subset_cascade import TRACKS, indexes_for_ids, summarize, verify_file
 from cifar100_subsets import atomic_json
@@ -30,8 +30,8 @@ def load_primary(primary, result, routing, test_labels):
     frozen_path = primary / "frozen-policies.json"
     verify_file(frozen_path, result["frozen_policies_sha256"])
     frozen = json.loads(frozen_path.read_text())
+    conditions = frozen_conditions(frozen)
     if (frozen["subset_plan_sha256"] != routing["primary_plan_sha256"]
-            or frozen["conditions"] != [list(condition) for condition in CONDITIONS]
             or len(routing["draws"]) != 5):
         raise ValueError("Primary scores do not match the five clean cascade draws")
     draws = []
@@ -50,7 +50,7 @@ def load_primary(primary, result, routing, test_labels):
         if np.any(arrays["excluded"] & keep) or (~keep).sum() != len(draw["excluded_exact_pixel_ids"]):
             raise ValueError(f"Cascade exclusions do not cover the primary exclusions in draw {number}")
         draws.append((number, classes, ids[keep], {name: values[keep] for name, values in arrays.items()}))
-    return draws
+    return draws, conditions
 
 
 def join_draw(number, classes, arrays, condition, fallback):
@@ -93,7 +93,7 @@ def run(args):
 
     test = CIFAR100(args.data_root, train=False, download=False)
     labels = np.asarray(test.targets)
-    draws = load_primary(args.primary, result, routing, labels)
+    draws, conditions = load_primary(args.primary, result, routing, labels)
     union = np.unique(np.concatenate([ids for _, _, ids, _ in draws]))
     clean = read_arrays(args.clean_fallback)
     order = indexes_for_ids(clean["dataset_indices"], union)
@@ -109,7 +109,7 @@ def run(args):
 
     args.output.mkdir(parents=True, exist_ok=False)
     rows, logits_by_condition = [], {"dataset_indices": union, "fine_labels": labels[union]}
-    for condition in CONDITIONS:
+    for condition in conditions:
         corruption, severity = condition
         images = (corruption_images(args.corruption_root, corruption, severity, union, labels)
                   if severity else test.data[union])
