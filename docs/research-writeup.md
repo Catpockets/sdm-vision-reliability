@@ -528,6 +528,17 @@ both high-rate sweeps, while at 100 Poisson arrivals/s its correct on-time
 count dropped from 465 to 402. These are observations from one shared host
 and one fixed fallback reserve. [Live fallback budget experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/55)
 
+A separate reserve sweep compared 10, 30 and 50 ms reserves with a
+ResNet-only control at 180 arrivals/s. Across two sweeps with Poisson and
+periodic arrivals, ResNet alone delivered the most correct predictions within
+100 ms in three of four comparisons. In the repeated Poisson condition,
+temperature routing with a 50 ms reserve delivered 178 correct predictions
+on time and 416 overall, compared with 125 and 402 for ResNet alone, out of
+480 requests. Overall accuracy across guarded configurations peaked at
+422/480 (87.9%). Both sweeps ran with substantial background load on one
+host. [Reserve sweep](https://github.com/Catpockets/sdm-vision-reliability/pull/57) ·
+[Counts and observed tradeoffs](assets/cifar-reserve-sweep-evidence.json)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -719,6 +730,19 @@ The [paired queue evidence](assets/cifar-paired-queue-evidence.json) audits
 python scripts/collect_paired_queue_evidence.py \
   --runs /path/to/original-run /path/to/lower-load-repeat \
   --output /path/to/cifar-paired-queue-evidence.json
+```
+
+The [reserve-sweep evidence](assets/cifar-reserve-sweep-evidence.json) publishes
+accuracy and deadline counts from two live sweeps. To regenerate it, run the
+deadline audit on each saved benchmark directory, then pass both audit
+receipts to the [collector](../scripts/collect_reserve_paper_evidence.py).
+
+```bash
+python scripts/audit_queue_deadlines.py --run /path/to/initial --output /path/to/initial-audit.json
+python scripts/audit_queue_deadlines.py --run /path/to/repeat --output /path/to/repeat-audit.json
+python scripts/collect_reserve_paper_evidence.py \
+  --audits /path/to/initial-audit.json /path/to/repeat-audit.json \
+  --output /path/to/cifar-reserve-sweep-evidence.json
 ```
 
 The [corruption evidence](assets/cifar-corruption-evidence.json) records source
