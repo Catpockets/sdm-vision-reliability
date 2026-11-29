@@ -503,6 +503,14 @@ at 40 arrivals/s (28.8 ms). At 100 arrivals/s, p95 for immediate inference and t
 with a 10 ms batching deadline, p95 reached 73.0 ms for batched ConvNeXt, 59.3 ms
 for temperature routing and 57.4 ms for cached SDM. [Streaming repeat](https://github.com/Catpockets/sdm-vision-reliability/pull/39)
 
+At 180 arrivals/s and a 10 ms deadline, cached SDM was faster than batched
+ConvNeXt in three of five draws in the lower-load repeat and in one of five
+draws in the original run. At that setting, cached SDM used ConvNeXt on 655
+of 960 requests in each run. The [paired queue evidence](assets/cifar-paired-queue-evidence.json)
+includes p50 and p95 for end-to-end latency, batch-fill wait, worker backlog
+and service time, plus exact fallback counts. These percentiles summarize
+each component separately.
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -684,6 +692,17 @@ and accepted input receipts are recorded in the linked PRs.
 [Cascade accuracy](https://github.com/Catpockets/sdm-vision-reliability/pull/37) ·
 [Prefilled latency](https://github.com/Catpockets/sdm-vision-reliability/pull/38) ·
 [Streaming latency](https://github.com/Catpockets/sdm-vision-reliability/pull/39)
+
+The [paired queue evidence](assets/cifar-paired-queue-evidence.json) audits
+20,160 aligned requests per run and records per-draw and pooled timings. The
+[collector](../scripts/collect_paired_queue_evidence.py) verifies the two
+`streaming.json` reports against their `requests.csv` exports.
+
+```bash
+python scripts/collect_paired_queue_evidence.py \
+  --runs /path/to/original-run /path/to/lower-load-repeat \
+  --output /path/to/cifar-paired-queue-evidence.json
+```
 
 The [corruption evidence](assets/cifar-corruption-evidence.json) records source
 receipt hashes, the frozen noise cutoff, and draw-level and pooled counts. The
