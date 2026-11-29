@@ -145,6 +145,9 @@ Add `--compare-suffix` to that direct benchmark to test a contiguous slice
 against gathering the same suffix and against full scoring. The live
 `--compare-score-suffix` option uses a slice for contiguous eligible requests
 and gathers rows if the mask is noncontiguous.
+To test the replay output and deadline audit with a simulated clock and
+models, run `python -m unittest discover -s tests -p test_streaming_cli.py`.
+The fixture uses no saved checkpoints or datasets.
 
 ## Research Question
 
