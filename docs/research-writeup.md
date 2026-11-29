@@ -551,6 +551,17 @@ computation. End-to-end deadline outcomes varied with the queue.
 [Expired-batch experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/59) ·
 [Live and matched-batch evidence](assets/cifar-expired-score-evidence.json)
 
+A mixed-batch follow-up restricted scoring to requests with remaining
+fallback budget. On matched eight-image batches, gathering arbitrary
+eligible rows saved a median 0.12 ms with one eligible request and added
+1.21 ms with four eligible requests. Treating a contiguous eligible suffix
+as a view saved 0.89 ms with one eligible request and added 1.16 ms with
+seven. Routing and prediction checks matched the saved outcomes across all
+three live sweeps. Correct on-time counts varied across arrival patterns and
+replays. The batch shortcut and partial scoring remain separate benchmark
+options. [Partial scoring experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/61) ·
+[Mixed-batch and live evidence](assets/cifar-eligible-score-evidence.json)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -768,6 +779,20 @@ benchmark on identical batches with fallback disabled. Use the
 python scripts/collect_expired_score_paper_evidence.py \
   --runs /path/to/initial/streaming.json /path/to/repeat/streaming.json /path/to/stress/streaming.json \
   --direct-pairs /path/to/forced-expiry-pairs.csv --output /path/to/cifar-expired-score-evidence.json
+```
+
+The [eligible-only scoring evidence](assets/cifar-eligible-score-evidence.json)
+records the mixed-batch timings and the live sweeps. Generate the
+paired CSV from `scripts/benchmark_expired_score_cost.py` using
+`--sizes 8 --eligible-counts 1 4 7`. Repeat with `--compare-suffix` for the
+contiguous cases. The [collector](../scripts/collect_eligible_score_paper_evidence.py)
+reads both CSV files and the three live reports.
+
+```bash
+python scripts/collect_eligible_score_paper_evidence.py \
+  --runs /path/to/initial/streaming.json /path/to/repeat/streaming.json /path/to/suffix/streaming.json \
+  --direct-pairs /path/to/mixed-expiry-pairs.csv --suffix-pairs /path/to/suffix-pairs.csv \
+  --output /path/to/cifar-eligible-score-evidence.json
 ```
 
 The [corruption evidence](assets/cifar-corruption-evidence.json) records source
