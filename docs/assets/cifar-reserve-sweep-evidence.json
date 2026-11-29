@@ -1,0 +1,436 @@
+{
+  "scope": "Observed response-deadline and accuracy counts from two matched live sweeps on one shared host.",
+  "sources": {
+    "initial": {
+      "file": "reserve-sweep-initial.json",
+      "sha256": "f4f0362d2a78ae2654a28aba11f34a9e8a4f08fe3994bb83b51de7ba65c2738b"
+    },
+    "repeat": {
+      "file": "reserve-sweep-repeat.json",
+      "sha256": "dc7086fdf2ca6e01d5ed93cb60cb73755187950eeb8b8cc9438396e5aba64b9a"
+    }
+  },
+  "runs": {
+    "initial": {
+      "report_sha256": "af170f9db73e93426cac0d347dcf8bb4f0cc727dbe03048ee732fac56fe4c9b3",
+      "requests_sha256": "cc0e2e2e81d97b9ea41e55ff28258df9658ce2c55a2ab9aeb00de0152931b22b",
+      "conditions": [
+        {
+          "rate": 180,
+          "arrival_pattern": "periodic",
+          "batch_wait_ms": 10,
+          "response_deadline_ms": 100,
+          "frontier": [
+            "convnext",
+            "resnet",
+            "sdm_cached_budgeted_10ms",
+            "sdm_cached_budgeted_50ms"
+          ],
+          "policies": [
+            {
+              "policy": "convnext",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 26,
+              "on_time": 26,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "convnext_immediate",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 5,
+              "on_time": 5,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "resnet",
+              "requests": 480,
+              "correct": 402,
+              "correct_on_time": 269,
+              "on_time": 318,
+              "fallback_calls": 0
+            },
+            {
+              "policy": "sdm_cached",
+              "requests": 480,
+              "correct": 468,
+              "correct_on_time": 8,
+              "on_time": 8,
+              "fallback_calls": 327
+            },
+            {
+              "policy": "sdm_cached_budgeted_10ms",
+              "requests": 480,
+              "correct": 417,
+              "correct_on_time": 30,
+              "on_time": 32,
+              "fallback_calls": 37
+            },
+            {
+              "policy": "sdm_cached_budgeted_30ms",
+              "requests": 480,
+              "correct": 408,
+              "correct_on_time": 36,
+              "on_time": 37,
+              "fallback_calls": 22
+            },
+            {
+              "policy": "sdm_cached_budgeted_50ms",
+              "requests": 480,
+              "correct": 408,
+              "correct_on_time": 127,
+              "on_time": 146,
+              "fallback_calls": 21
+            },
+            {
+              "policy": "temperature",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 10,
+              "on_time": 11,
+              "fallback_calls": 331
+            },
+            {
+              "policy": "temperature_budgeted_10ms",
+              "requests": 480,
+              "correct": 404,
+              "correct_on_time": 4,
+              "on_time": 5,
+              "fallback_calls": 10
+            },
+            {
+              "policy": "temperature_budgeted_30ms",
+              "requests": 480,
+              "correct": 406,
+              "correct_on_time": 29,
+              "on_time": 34,
+              "fallback_calls": 17
+            },
+            {
+              "policy": "temperature_budgeted_50ms",
+              "requests": 480,
+              "correct": 405,
+              "correct_on_time": 55,
+              "on_time": 65,
+              "fallback_calls": 19
+            }
+          ]
+        },
+        {
+          "rate": 180,
+          "arrival_pattern": "poisson",
+          "batch_wait_ms": 10,
+          "response_deadline_ms": 100,
+          "frontier": [
+            "convnext",
+            "sdm_cached",
+            "resnet",
+            "temperature_budgeted_50ms",
+            "sdm_cached_budgeted_50ms"
+          ],
+          "policies": [
+            {
+              "policy": "convnext",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 16,
+              "on_time": 16,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "convnext_immediate",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 8,
+              "on_time": 8,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "resnet",
+              "requests": 480,
+              "correct": 402,
+              "correct_on_time": 182,
+              "on_time": 215,
+              "fallback_calls": 0
+            },
+            {
+              "policy": "sdm_cached",
+              "requests": 480,
+              "correct": 468,
+              "correct_on_time": 18,
+              "on_time": 19,
+              "fallback_calls": 327
+            },
+            {
+              "policy": "sdm_cached_budgeted_10ms",
+              "requests": 480,
+              "correct": 412,
+              "correct_on_time": 29,
+              "on_time": 29,
+              "fallback_calls": 46
+            },
+            {
+              "policy": "sdm_cached_budgeted_30ms",
+              "requests": 480,
+              "correct": 410,
+              "correct_on_time": 39,
+              "on_time": 40,
+              "fallback_calls": 17
+            },
+            {
+              "policy": "sdm_cached_budgeted_50ms",
+              "requests": 480,
+              "correct": 409,
+              "correct_on_time": 135,
+              "on_time": 150,
+              "fallback_calls": 35
+            },
+            {
+              "policy": "temperature",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 14,
+              "on_time": 14,
+              "fallback_calls": 331
+            },
+            {
+              "policy": "temperature_budgeted_10ms",
+              "requests": 480,
+              "correct": 411,
+              "correct_on_time": 17,
+              "on_time": 20,
+              "fallback_calls": 39
+            },
+            {
+              "policy": "temperature_budgeted_30ms",
+              "requests": 480,
+              "correct": 414,
+              "correct_on_time": 46,
+              "on_time": 47,
+              "fallback_calls": 37
+            },
+            {
+              "policy": "temperature_budgeted_50ms",
+              "requests": 480,
+              "correct": 417,
+              "correct_on_time": 129,
+              "on_time": 136,
+              "fallback_calls": 44
+            }
+          ]
+        }
+      ]
+    },
+    "repeat": {
+      "report_sha256": "b6224f48967f5a53ccf35a39f5e1aca4ca3b84fd064daa133e043dc4f0b4057b",
+      "requests_sha256": "75138d195b559c4979b034109b40702bd3d8b6120ddeafaf908b01813bf8167d",
+      "conditions": [
+        {
+          "rate": 180,
+          "arrival_pattern": "periodic",
+          "batch_wait_ms": 10,
+          "response_deadline_ms": 100,
+          "frontier": [
+            "convnext_immediate",
+            "convnext",
+            "resnet",
+            "temperature_budgeted_30ms",
+            "sdm_cached_budgeted_50ms"
+          ],
+          "policies": [
+            {
+              "policy": "convnext",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 9,
+              "on_time": 9,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "convnext_immediate",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 9,
+              "on_time": 9,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "resnet",
+              "requests": 480,
+              "correct": 402,
+              "correct_on_time": 183,
+              "on_time": 226,
+              "fallback_calls": 0
+            },
+            {
+              "policy": "sdm_cached",
+              "requests": 480,
+              "correct": 468,
+              "correct_on_time": 0,
+              "on_time": 0,
+              "fallback_calls": 327
+            },
+            {
+              "policy": "sdm_cached_budgeted_10ms",
+              "requests": 480,
+              "correct": 411,
+              "correct_on_time": 20,
+              "on_time": 23,
+              "fallback_calls": 53
+            },
+            {
+              "policy": "sdm_cached_budgeted_30ms",
+              "requests": 480,
+              "correct": 405,
+              "correct_on_time": 12,
+              "on_time": 13,
+              "fallback_calls": 20
+            },
+            {
+              "policy": "sdm_cached_budgeted_50ms",
+              "requests": 480,
+              "correct": 414,
+              "correct_on_time": 150,
+              "on_time": 172,
+              "fallback_calls": 67
+            },
+            {
+              "policy": "temperature",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 4,
+              "on_time": 4,
+              "fallback_calls": 331
+            },
+            {
+              "policy": "temperature_budgeted_10ms",
+              "requests": 480,
+              "correct": 408,
+              "correct_on_time": 10,
+              "on_time": 10,
+              "fallback_calls": 33
+            },
+            {
+              "policy": "temperature_budgeted_30ms",
+              "requests": 480,
+              "correct": 415,
+              "correct_on_time": 39,
+              "on_time": 46,
+              "fallback_calls": 45
+            },
+            {
+              "policy": "temperature_budgeted_50ms",
+              "requests": 480,
+              "correct": 412,
+              "correct_on_time": 135,
+              "on_time": 159,
+              "fallback_calls": 56
+            }
+          ]
+        },
+        {
+          "rate": 180,
+          "arrival_pattern": "poisson",
+          "batch_wait_ms": 10,
+          "response_deadline_ms": 100,
+          "frontier": [
+            "convnext",
+            "temperature_budgeted_30ms",
+            "temperature_budgeted_50ms"
+          ],
+          "policies": [
+            {
+              "policy": "convnext",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 26,
+              "on_time": 26,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "convnext_immediate",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 9,
+              "on_time": 9,
+              "fallback_calls": 480
+            },
+            {
+              "policy": "resnet",
+              "requests": 480,
+              "correct": 402,
+              "correct_on_time": 125,
+              "on_time": 158,
+              "fallback_calls": 0
+            },
+            {
+              "policy": "sdm_cached",
+              "requests": 480,
+              "correct": 468,
+              "correct_on_time": 8,
+              "on_time": 8,
+              "fallback_calls": 327
+            },
+            {
+              "policy": "sdm_cached_budgeted_10ms",
+              "requests": 480,
+              "correct": 413,
+              "correct_on_time": 18,
+              "on_time": 19,
+              "fallback_calls": 41
+            },
+            {
+              "policy": "sdm_cached_budgeted_30ms",
+              "requests": 480,
+              "correct": 412,
+              "correct_on_time": 66,
+              "on_time": 74,
+              "fallback_calls": 44
+            },
+            {
+              "policy": "sdm_cached_budgeted_50ms",
+              "requests": 480,
+              "correct": 410,
+              "correct_on_time": 121,
+              "on_time": 142,
+              "fallback_calls": 36
+            },
+            {
+              "policy": "temperature",
+              "requests": 480,
+              "correct": 469,
+              "correct_on_time": 10,
+              "on_time": 11,
+              "fallback_calls": 331
+            },
+            {
+              "policy": "temperature_budgeted_10ms",
+              "requests": 480,
+              "correct": 415,
+              "correct_on_time": 24,
+              "on_time": 25,
+              "fallback_calls": 67
+            },
+            {
+              "policy": "temperature_budgeted_30ms",
+              "requests": 480,
+              "correct": 422,
+              "correct_on_time": 138,
+              "on_time": 154,
+              "fallback_calls": 97
+            },
+            {
+              "policy": "temperature_budgeted_50ms",
+              "requests": 480,
+              "correct": 416,
+              "correct_on_time": 178,
+              "on_time": 201,
+              "fallback_calls": 62
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
