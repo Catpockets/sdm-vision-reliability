@@ -6,10 +6,17 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark_subset_cascade import cached_sdm_signals, metric_functions, scatter_admissions, streamed_signals
+from benchmark_subset_cascade import cached_sdm_signals, metric_functions, scatter_admissions, select_score_rows, streamed_signals
 
 
 class CachedSDMSignalsTests(unittest.TestCase):
+    def test_contiguous_score_rows_use_a_view_and_noncontiguous_rows_still_gather(self):
+        embedding = torch.arange(18).reshape(6, 3)
+        suffix = select_score_rows(embedding, np.array([3, 4, 5]), True)
+        self.assertEqual(suffix.data_ptr(), embedding[3:].data_ptr())
+        torch.testing.assert_close(suffix, embedding[3:])
+        torch.testing.assert_close(select_score_rows(embedding, np.array([1, 4]), True), embedding[[1, 4]])
+
     def test_partial_admissions_never_delegate_unscored_requests(self):
         admitted = scatter_admissions(5, np.array([1, 4]), np.array([False, True]))
         np.testing.assert_array_equal(~admitted, [False, True, False, False, False])

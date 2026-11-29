@@ -66,7 +66,7 @@ def load_groups(content, samples):
     return groups
 
 
-def summarize(groups, samples, deadlines, *, budgeted=False, reserves=(), resnet=False, skip_expired=False, eligible_only=False):
+def summarize(groups, samples, deadlines, *, budgeted=False, reserves=(), resnet=False, skip_expired=False, eligible_only=False, score_suffix=False):
     policies = POLICIES + (("resnet",) if resnet else ())
     if budgeted:
         policies += GUARDED_POLICIES
@@ -78,6 +78,8 @@ def summarize(groups, samples, deadlines, *, budgeted=False, reserves=(), resnet
         policies += tuple(f"{policy}_skip_expired" for policy in guarded_sdm)
     if eligible_only:
         policies += tuple(f"{policy}_eligible_only" for policy in guarded_sdm)
+    if score_suffix:
+        policies += tuple(f"{policy}_score_suffix" for policy in guarded_sdm)
     rows = []
     for (draw, rate, pattern), streams in sorted(groups.items()):
         reference_trace = None
@@ -168,7 +170,8 @@ def main():
                      reserves=report.get("fallback_reserves_ms", ()),
                      resnet=report.get("include_resnet_only", False),
                      skip_expired=report.get("compare_skip_expired", False),
-                     eligible_only=report.get("compare_score_eligible", False))
+                     eligible_only=report.get("compare_score_eligible", False),
+                     score_suffix=report.get("compare_score_suffix", False))
     pooled = pool(rows)
     result = {
         "report_sha256": sha256(report_content).hexdigest(),

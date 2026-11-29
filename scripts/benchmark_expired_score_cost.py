@@ -30,38 +30,45 @@ def run(args):
 def measure_pairs(route, pixels, ids, masks, expected, draw, size, count, args, rng, device):
     expired = np.zeros(size, dtype=bool)
     eligible = expired.copy()
-    modes = {False: (None, None), True: (None, lambda: eligible) if count else (lambda: True, None)}
+    modes = {"scored_ns": (None, None), "shortcut_ns": (None, lambda: eligible) if count else (lambda: True, None)}
+    if args.compare_suffix:
+        modes["slice_ns"] = (None, lambda: eligible)
 
     def exclude_fallback():
         return expired
 
     for _ in range(3):
         eligible[:count] = True
-        for options in modes.values():
-            route(pixels[:size], "sdm_cached", exclude_fallback, *options)
+        for name, options in modes.items():
+            route(pixels[:size], "sdm_cached", exclude_fallback, *options, use_score_slice=name == "slice_ns")
     synchronize(device)
     for pair in range(args.pairs_per_size):
         first = int(rng.integers(len(ids) - size + 1))
         members = slice(first, first + size)
         eligible.fill(False)
-        if count:
+        if args.compare_suffix:
+            eligible[-count:] = True
+        elif count:
             eligible[rng.permutation(size)[:count]] = True
         elapsed = {}
-        for shortcut in rng.permutation(tuple(modes)):
+        for name in rng.permutation(tuple(modes)):
             start = perf_counter_ns()
-            predictions, delegated = route(pixels[members], "sdm_cached", exclude_fallback, *modes[shortcut])
+            predictions, delegated = route(pixels[members], "sdm_cached", exclude_fallback, *modes[name],
+                                           use_score_slice=name == "slice_ns")
             synchronize(device)
-            elapsed[shortcut] = perf_counter_ns() - start
+            elapsed[name] = perf_counter_ns() - start
             if delegated.any() or not np.array_equal(predictions, expected["resnet"][members]):
                 raise ValueError(f"Expired scoring pass failed saved ResNet replay in draw {draw}")
         if count:
             targets = np.where(eligible, expected["sdm_cached"][members], expected["resnet"][members])
-            predictions, delegated = route(pixels[members], "sdm_cached", lambda: eligible, None, lambda: eligible)
-            if not np.array_equal(predictions, targets) or not np.array_equal(delegated, eligible & masks["sdm_cached"][members]):
-                raise ValueError(f"Eligible-only pass failed saved route replay in draw {draw}")
+            for use_slice in (False, True) if args.compare_suffix else (False,):
+                predictions, delegated = route(pixels[members], "sdm_cached", lambda: eligible, None, lambda: eligible,
+                                               use_score_slice=use_slice)
+                if not np.array_equal(predictions, targets) or not np.array_equal(delegated, eligible & masks["sdm_cached"][members]):
+                    raise ValueError(f"Eligible-only pass failed saved route replay in draw {draw}")
         row = {
             "draw": draw, "batch_size": size, "pair": pair,
-            "scored_ns": elapsed[False], "shortcut_ns": elapsed[True],
+            **{name: elapsed[name] for name in modes},
         }
         if args.eligible_counts:
             row["eligible_count"] = count
@@ -82,7 +89,11 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--track", choices=TRACKS, default="enlarged")
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
+    parser.add_argument("--compare-suffix", action="store_true",
+                        help="Compare full, gathered and sliced scoring on the same eligible suffix")
     args = parser.parse_args()
+    if args.compare_suffix and not args.eligible_counts:
+        parser.error("Comparing a contiguous suffix requires eligible counts")
     if (not 1 <= min(args.sizes) <= max(args.sizes) <= args.samples or len(set(args.sizes)) != len(args.sizes)
             or min(args.threads, args.pairs_per_size, args.seed + 1) < 1):
         parser.error("Use distinct positive sizes within the cohort, positive pairs and threads, and a nonnegative seed")
