@@ -571,6 +571,15 @@ cutoff. The rule was designed after inspecting these corruption families, so
 the replay describes performance on the selected conditions.
 [Noise override experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/45)
 
+A second replay held the override cutoff fixed and tested shot noise, impulse
+noise and JPEG compression. At severity five, the override raised SDM cascade
+accuracy from 51.48% to 68.12% under shot noise and reduced it from 57.05% to
+49.36% under impulse noise, where every input switched to ResNet. SDM cascade
+accuracy changed by at most 0.08 percentage points on the two JPEG slices.
+These results show that the pixel score can detect strong variation in both
+noise families while the accuracy effect of switching backbones depends on
+the corruption. [Frozen override transfer experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/46)
+
 Possible explanations include class-conditional support, tied confidence groups,
 distance/similarity distributions and differences in region construction. No
 controlled ablation in this snapshot identifies one of these as the mechanism.
