@@ -109,3 +109,7 @@ restarts disabled; this is a batch dependency chain, not an agent schedule.
 
 For comparison rules, planned tables/figures, uncertainty limits and the report
 outline, use the [experiment design and analysis plan](experiment-design.md).
+
+The [full SVHN results](cifar-far-ood-results.md) compare the two completed
+CIFAR checkpoints and report both frozen false admissions and diagnostic
+cutoffs at matched clean coverage.
