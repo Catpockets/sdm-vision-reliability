@@ -67,3 +67,5 @@ per-patch decisions, frozen policies, and a split manifest for independent check
 | Official 28-pixel archive | `81823f52dc622e69db2db4c72f8e8e617938dd6864d3c1f23d4e49724a28ea72` |
 | Final checkpoint | `a661f4699e527b7321a979698b22cd820a65d7e552b7f348ee7d89c7347b8a64` |
 | Split manifest | `439bb00df969fd71c0a9deb01db83d82c4f42baca9f6ab77b9b3f5225519d443` |
+
+The [training sensitivity follow-up](pathmnist-backbone-sensitivity.md) repeats this protocol across three training seeds and two training budgets.

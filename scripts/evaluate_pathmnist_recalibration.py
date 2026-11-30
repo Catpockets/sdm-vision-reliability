@@ -24,6 +24,7 @@ POOL_PER_CLASS = 75
 CAL_SEEDS = (110, 111, 112)
 STANDARD, ENLARGED = 25, 50
 TRAIN_SEED = 42
+TRAIN_SPLIT_SEED = 42
 EPOCHS = 16
 LOCAL_MIN_SUPPORT = 10
 
@@ -37,6 +38,20 @@ def balanced_ids(labels, count, seed):
             raise ValueError(f"Class {label} has fewer than {count} examples")
         choices.append(rng.choice(candidates, size=count, replace=False))
     return np.concatenate(choices)
+
+
+def training_ids(labels, per_class):
+    """Use the baseline training patches as the reference for every training budget."""
+    if per_class < TRAIN_PER_CLASS:
+        raise ValueError(f"Training requires at least {TRAIN_PER_CLASS} examples per class")
+    reference = balanced_ids(labels, TRAIN_PER_CLASS, TRAIN_SPLIT_SEED)
+    if per_class == TRAIN_PER_CLASS:
+        return reference, reference
+    unused = np.ones(len(labels), dtype=bool)
+    unused[reference] = False
+    available = np.flatnonzero(unused)
+    additions = available[balanced_ids(labels[available], per_class - TRAIN_PER_CLASS, TRAIN_SPLIT_SEED + 1)]
+    return np.concatenate((reference, additions)), reference
 
 
 def model_pixels(images):
@@ -117,7 +132,7 @@ def load_split(archive, key, size):
     return images, labels
 
 
-def run(data, output, device):
+def run(data, output, device, *, train_seed=TRAIN_SEED, train_per_class=TRAIN_PER_CLASS):
     with data.open("rb") as stream:
         if hashlib.file_digest(stream, "md5").hexdigest() != DATASET_MD5:
             raise ValueError("Expected the official 28px PathMNIST archive")
@@ -125,16 +140,17 @@ def run(data, output, device):
     torch.set_num_threads(4)
     with np.load(data, allow_pickle=False) as archive:
         train_images, train_labels = load_split(archive, "train", 89996)
-        train_ids = balanced_ids(train_labels, TRAIN_PER_CLASS, TRAIN_SEED)
+        train_ids, reference_ids = training_ids(train_labels, train_per_class)
         images, labels = train_images[train_ids], train_labels[train_ids]
         del train_images, train_labels
         print(f"Training from scratch on {len(labels)} source patches for {EPOCHS} epochs.", flush=True)
         model, normalization = train_resnet(model_pixels(images), labels, CLASS_COUNT, device,
-                                            epochs=EPOCHS, seed=TRAIN_SEED, batch_size=128)
+                                            epochs=EPOCHS, seed=train_seed, batch_size=128)
         checkpoint = output / "checkpoint.pt"
         torch.save({"model": model.state_dict(), "mean": normalization.mean.cpu(), "std": normalization.std.cpu()},
                    checkpoint)
-        reference = infer(model, normalization, images, labels)
+        reference_size = len(reference_ids)
+        reference = infer(model, normalization, images[:reference_size], labels[:reference_size])
         validation_images, validation_labels = load_split(archive, "val", 10004)
         source_ids = balanced_ids(validation_labels, POOL_PER_CLASS, 104)
         source_images = validation_images[source_ids]
@@ -149,7 +165,7 @@ def run(data, output, device):
     target = infer(model, normalization, target_pool_images, target_labels[target_ids])
     evaluation = infer(model, normalization, evaluation_images, target_labels[evaluation_ids])
     predictions = evaluation["predictions"]
-    np.savez_compressed(output / "splits.npz", train=train_ids, source_pool=source_ids,
+    np.savez_compressed(output / "splits.npz", train=train_ids, reference=reference_ids, source_pool=source_ids,
                         target_pool=target_ids, evaluation=evaluation_ids, excluded=excluded)
     namespace = metric_functions()
     rows, by_class = [], []
@@ -179,7 +195,8 @@ def run(data, output, device):
     atomic_json(output / "results.json", {
         "data_sha256": fingerprint(data), "checkpoint_sha256": fingerprint(checkpoint),
         "splits_sha256": fingerprint(output / "splits.npz"), "device": str(device),
-        "train_seed": TRAIN_SEED, "epochs": EPOCHS, "train_per_class": TRAIN_PER_CLASS,
+        "train_seed": train_seed, "epochs": EPOCHS, "train_per_class": train_per_class,
+        "train_split_seed": TRAIN_SPLIT_SEED, "reference_per_class": TRAIN_PER_CLASS,
         "pool_per_class": POOL_PER_CLASS, "calibration_per_class": {"standard": STANDARD, "enlarged": ENLARGED},
         "evaluation": summarize_admissions(predictions, evaluation["targets"], np.ones(len(predictions), dtype=bool), excluded),
         "target_accepted_accuracy": TARGET, "local_minimum_support": LOCAL_MIN_SUPPORT,
@@ -192,8 +209,12 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
+    parser.add_argument("--train-seed", type=int, default=TRAIN_SEED, help="Seed for model training")
+    parser.add_argument("--train-per-class", type=int, default=TRAIN_PER_CLASS,
+                        help=f"Source training patches per class, at least {TRAIN_PER_CLASS}")
     args = parser.parse_args()
-    run(args.data, args.output, torch.device(args.device))
+    run(args.data, args.output, torch.device(args.device),
+        train_seed=args.train_seed, train_per_class=args.train_per_class)
 
 
 if __name__ == "__main__":
