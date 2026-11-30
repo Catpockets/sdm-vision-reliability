@@ -151,3 +151,6 @@ The audit requires each supplied backbone to cover all 75 slices exactly
 once and checks the frozen policies, source manifests, and clean/SVHN
 anchors across its receipts. A single-backbone audit also works. Supply
 both backbones and `--plot /path/to/new-figure.png` for the comparison figure.
+
+The [complete ResNet report](cifar-resnet-complete-grid.md) covers every
+corruption family and severity for both label spaces.
