@@ -116,3 +116,38 @@ cutoffs at matched clean coverage.
 
 The [full-label corruption results](cifar-full-label-corruption-results.md) cover
 Gaussian noise, contrast, and JPEG compression at all five severities.
+
+### Resume an interrupted corruption sweep
+
+After the original worker has exited, resume in the same output directory
+using the same checkpoint, data root, and device. The clean CIFAR and SVHN
+anchors must already be complete.
+
+```bash
+python scripts/resume_cifar_corruption_run.py \
+  --backbone convnext --run-dir /path/to/benchmark --data-root /path/to/data \
+  --output-dir /path/to/interrupted-evaluation --device mps --batch-size 128
+```
+
+Recovery recreates the original frozen fit and compares its identities and
+thresholds. It reuses a corruption slice only when its metrics and per-image
+export reconcile against the official test population. Missing or damaged
+slices are recomputed, with atomic replacement of the score and metrics
+files. The completion receipt is written after every requested slice passes.
+
+### Reconcile a full grid from multiple receipts
+
+Separate runs can cover disjoint members of the canonical 75-slice grid.
+Pass every completed folder for a backbone to the grid audit.
+
+```bash
+python scripts/audit_cifar_corruption_grid.py \
+  --resnet /path/to/resnet-first /path/to/resnet-remainder \
+  --convnext /path/to/convnext-first /path/to/convnext-remainder \
+  --cifar-test /path/to/cifar-100-python/test --output /path/to/new-report.json
+```
+
+The audit requires each supplied backbone to cover all 75 slices exactly
+once and checks the frozen policies, source manifests, and clean/SVHN
+anchors across its receipts. A single-backbone audit also works. Supply
+both backbones and `--plot /path/to/new-figure.png` for the comparison figure.

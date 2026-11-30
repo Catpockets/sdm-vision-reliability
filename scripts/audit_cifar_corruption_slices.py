@@ -16,7 +16,6 @@ N_TEST = 10000
 CIFAR_TEST_MD5 = "f0ef6b0ae62326f3e7ffdfab6717acfc"
 FAMILIES = ("gaussian_noise", "contrast", "jpeg_compression")
 SEVERITIES = (1, 2, 3, 4, 5)
-CONDITIONS = tuple(f"{name}_s{severity}" for name in FAMILIES for severity in SEVERITIES)
 
 
 def validate_population(arrays, fine):
@@ -64,27 +63,35 @@ def audited_policy(arrays, key, labels, recorded):
     }
 
 
-def audit(folder, backbone, fine, coarse):
+def completed_receipt(folder, backbone, families, severities):
     frozen_path = folder / "frozen_fit.json"
     completed_path = folder / "experiment_metadata.json"
     frozen, completed = (json.loads(path.read_text()) for path in (frozen_path, completed_path))
     id_split = ID_SPLITS[backbone][0]
     if ({**frozen, "status": "complete_benchmark"} != completed or frozen.get("status") != "running"
             or completed["mode"] != "benchmark" or completed["eval_split"] != id_split
-            or completed["corruptions"] != list(FAMILIES) or completed["severities"] != list(SEVERITIES)
+            or completed["corruptions"] != list(families) or completed["severities"] != list(severities)
             or completed["corruption_source"]["archive_md5"] != "11f0ed0f1191edbf9fa23466ae6021d3"):
         raise ValueError(f"Unexpected corruption campaign receipt for {backbone}")
+    return completed
+
+
+def audit(folder, backbone, fine, coarse, *, families=FAMILIES, severities=SEVERITIES):
+    completed = completed_receipt(folder, backbone, families, severities)
+    id_split = ID_SPLITS[backbone][0]
+    grid = tuple(f"{name}_s{severity}" for name in families for severity in severities)
     csv_path = folder / "matched_shift_metrics.csv"
     with csv_path.open(newline="") as stream:
         records = index_metrics(list(csv.DictReader(stream)))
-    expected_keys = {(condition, *policy) for condition in ("clean", "svhn_ood", *CONDITIONS)
+    expected_keys = {(condition, *policy) for condition in ("clean", "svhn_ood", *grid)
                      for policy in METHODS[backbone]}
     if records.keys() != expected_keys:
         raise ValueError(f"Incomplete corruption matrix for {backbone}")
 
     results = []
-    verified = {path.name: fingerprint(path) for path in (frozen_path, completed_path, csv_path)}
-    conditions = ("clean", *CONDITIONS) if backbone == "convnext" else CONDITIONS
+    verified = {name: fingerprint(folder / name)
+                for name in ("frozen_fit.json", "experiment_metadata.json", "matched_shift_metrics.csv")}
+    conditions = ("clean", *grid) if backbone == "convnext" else grid
     for condition in conditions:
         path = folder / f"{condition}_outputs.npz"
         with np.load(path, allow_pickle=False) as arrays:
@@ -136,6 +143,18 @@ def plot(report, output):
     plt.close(fig)
 
 
+def official_test_labels(path):
+    with path.open("rb") as stream:
+        if file_digest(stream, "md5").hexdigest() != CIFAR_TEST_MD5:
+            raise ValueError("Expected the test file from the official CIFAR-100 archive")
+        stream.seek(0)
+        data = pickle.load(stream, encoding="latin1")
+    fine, coarse = (np.asarray(data[name]) for name in ("fine_labels", "coarse_labels"))
+    if fine.shape != (N_TEST,) or coarse.shape != (N_TEST,):
+        raise ValueError("Unexpected official test label population")
+    return fine, coarse
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resnet", type=Path, required=True)
@@ -144,14 +163,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--plot", type=Path)
     args = parser.parse_args()
-    with args.cifar_test.open("rb") as stream:
-        if file_digest(stream, "md5").hexdigest() != CIFAR_TEST_MD5:
-            raise ValueError("Expected the test file from the official CIFAR-100 archive")
-        stream.seek(0)
-        data = pickle.load(stream, encoding="latin1")
-    fine, coarse = (np.asarray(data[name]) for name in ("fine_labels", "coarse_labels"))
-    if fine.shape != (N_TEST,) or coarse.shape != (N_TEST,):
-        raise ValueError("Unexpected official test label population")
+    fine, coarse = official_test_labels(args.cifar_test)
     report = {
         "test_file_sha256": fingerprint(args.cifar_test),
         "families": list(FAMILIES), "severities": list(SEVERITIES),
