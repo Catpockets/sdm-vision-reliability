@@ -31,6 +31,8 @@ held-out test sets, the frozen temperature thresholds admitted 148–940 more
 predictions than SDM. Matching calibration budgets therefore produced
 operating points with different realized test coverage.
 
+The [archived 20-epoch comparisons](archived-matched-coverage.md) apply the same protocol to MNIST, Fashion-MNIST, KMNIST, and EMNIST Balanced.
+
 ## Reproduce
 
 Run the [one-epoch audit](cifar10-svhn-one-epoch.md#reproduce) with

@@ -16,13 +16,14 @@ from build_dataset_notebooks import CATALOG, ROOT
 from evaluate_class_local_sdm import match_by_predicted_class, matched_temperature_admitted
 from shift_metrics import admission_mask, fingerprint, metric_functions, notebook_definitions, threshold_for_target
 
-COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032)}
+COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032), "mnist": (60000, 10000),
+          "fashion_mnist": (60000, 10000), "kmnist": (60000, 10000), "emnist_balanced": (112800, 18800)}
 TRACKS = ("standard_25", "enlarged_100")
 NOTEBOOKS = {key: ROOT / "notebooks" / f"{number}_{key}_sdm_calibration_comparison.ipynb"
              for number, key, *_ in CATALOG if key in COUNTS}
 
 
-def verify_splits(splits, labels):
+def verify_splits(splits, labels, classes=10):
     for key in ("train", "validation", "standard", "enlarged"):
         ids = splits[key]
         if ids.ndim != 1 or not np.issubdtype(ids.dtype, np.integer) or len(np.unique(ids)) != len(ids):
@@ -31,7 +32,7 @@ def verify_splits(splits, labels):
     if not np.array_equal(np.sort(partition), np.arange(len(labels))) or not np.isin(splits["standard"], splits["enlarged"]).all():
         raise ValueError("Expected a complete train partition with nested calibration")
     for key, budget in (("validation", 25), ("standard", 25), ("enlarged", 100)):
-        if not np.array_equal(np.bincount(labels[splits[key]], minlength=10), np.full(10, budget)):
+        if not np.array_equal(np.bincount(labels[splits[key]], minlength=classes), np.full(classes, budget)):
             raise ValueError(f"Unexpected per-class label budget in {key}")
 
 
@@ -57,10 +58,10 @@ def accepted_counts(mask, correct):
     return {"admitted": int(mask.sum()), "correct_admitted": int((mask & correct).sum())}
 
 
-def checkpoint_policy(archive, ids, targets, key, *, embeddings=False):
+def checkpoint_policy(archive, ids, targets, key, *, classes=10, embeddings=False):
     if (not np.array_equal(archive["dataset_indices"], ids)
             or not np.array_equal(archive["targets"], targets)
-            or archive["logits"].shape != (len(ids), 10)
+            or archive["logits"].shape != (len(ids), classes)
             or not np.isfinite(archive["logits"]).all()
             or not np.array_equal(archive["predictions"], archive["logits"].argmax(axis=1))):
         raise ValueError(f"Expected aligned logits and predictions for {key}")
@@ -78,15 +79,18 @@ def make_baseline(calibration, test, temperature, namespace):
                                                    test["predictions"] == test["targets"])}
 
 
-def replay_calibration(dataset, device, reference, calibration):
+def replay_calibration(dataset, device, reference, calibration, normalization):
     embeddings = torch.as_tensor(reference["embeddings"], dtype=torch.float32)
     mean = embeddings.mean()
     std = embeddings.std(correction=1).clamp_min(torch.finfo(torch.float32).eps)
+    if normalization is not None:
+        verify_close((float(mean), float(std)), normalization, "recorded embedding normalization")
+        mean, std = normalization
     namespace = notebook_definitions(NOTEBOOKS[dataset], (
         "exact_squared_l2_neighbors", "consecutive_correct_match_count", "similarity_distance_signals",
         "build_class_distance_cdfs", "conservative_distance_quantile",
     ), {
-        "np": np, "torch": torch, "DEVICE": device, "NUM_CLASSES": 10, "reference": reference,
+        "np": np, "torch": torch, "DEVICE": device, "NUM_CLASSES": DATASETS[dataset].classes, "reference": reference,
         "reference_embeddings": ((embeddings - mean) / std).numpy(),
         "neighbors": int(np.bincount(reference["targets"]).max()) + 1,
     })
@@ -134,7 +138,7 @@ def compare_matched_selection(predictions, correct, temperature_scores, sdm_admi
     }
 
 
-def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False):
+def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs=1, normalization=None):
     replay_sdm = replay_sdm or match_coverage
     names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
              "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
@@ -147,44 +151,51 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False):
     if (metadata["status"] != "complete_benchmark" or metadata["config"] != config
             or metadata["class_names"] != checkpoint["class_names"] or not checkpoint["training_complete"]
             or config["dataset"] != dataset or config["epochs"] != checkpoint["completed_epochs"]
-            or config["epochs"] != len(history) or len(history) != 1 or history[0]["epoch"] != 1
+            or config["epochs"] != epochs or [row["epoch"] for row in history] != list(range(1, epochs + 1))
             or config["seed"] != 42 or config["run_mode"] != "benchmark"):
-        raise ValueError(f"Expected a completed one-epoch benchmark for {dataset}")
+        raise ValueError(f"Expected a completed {epochs}-epoch benchmark for {dataset}")
     train_n, test_n = COUNTS[dataset]
-    if (history[0]["train"]["examples"] != train_n - 1250 or history[0]["validation"]["examples"] != 250
-            or metadata["split_sizes"] != {"train_reference": train_n - 1250, "validation": 250,
-                                          "standard_calibration": 250, "enlarged_calibration": 1000,
-                                          "test": test_n}):
-        raise ValueError(f"Unexpected full-dataset population for {dataset}")
-    verify_close(history[0]["validation"]["top1_accuracy"], metadata["best_validation_accuracy"], "validation")
-
     spec = DATASETS[dataset]
+    classes = spec.classes
+    small, large = 25 * classes, 100 * classes
+    train_reference = train_n - small - large
+    expected_sizes = {"train_reference": train_reference, "validation": small,
+                      "standard_calibration": small, "enlarged_calibration": large, "test": test_n}
+    if (len(metadata["class_names"]) != classes or metadata["split_sizes"] != expected_sizes
+            or any(row["train"]["examples"] != train_reference or row["validation"]["examples"] != small
+                   for row in history)):
+        raise ValueError(f"Unexpected full-dataset population for {dataset}")
+    verify_close(max(row["validation"]["top1_accuracy"] for row in history),
+                 metadata["best_validation_accuracy"], "validation")
+
     development, official_test = (load_dataset(spec, data, train=train, transform=None, download=False)
                                   for train in (True, False))
     train_labels, labels = (np.asarray(dataset_.targets) for dataset_ in (development, official_test))
     if (len(train_labels), len(labels)) != (train_n, test_n):
         raise ValueError(f"Unexpected official source size for {dataset}")
-    seen = {image.tobytes() for image in development.data}
-    exact_pixel_matches = sum(image.tobytes() in seen for image in official_test.data)
+    seen = {image.tobytes() for image in np.asarray(development.data)}
+    exact_pixel_matches = sum(image.tobytes() in seen for image in np.asarray(official_test.data))
     del development, official_test, seen
     with np.load(paths["split_indices.npz"], allow_pickle=False) as manifest:
         splits = dict(manifest)
-    verify_splits(splits, train_labels)
+    verify_splits(splits, train_labels, classes)
     with np.load(paths["reference_outputs.npz"], allow_pickle=False) as reference:
-        checkpoint_policy(reference, splits["train"], train_labels[splits["train"]], "reference", embeddings=True)
+        checkpoint_policy(reference, splits["train"], train_labels[splits["train"]], "reference",
+                          classes=classes, embeddings=True)
         if replay_sdm:
             replay_reference = {key: reference[key] for key in ("embeddings", "targets", "predictions")}
 
     with np.load(paths["calibration_outputs.npz"], allow_pickle=False) as exported, \
             np.load(paths["test_outputs.npz"], allow_pickle=False) as final:
-        checkpoint_policy(exported, splits["enlarged"], train_labels[splits["enlarged"]], "calibration", embeddings=True)
-        checkpoint_policy(final, np.arange(test_n), labels, "test")
+        checkpoint_policy(exported, splits["enlarged"], train_labels[splits["enlarged"]], "calibration",
+                          classes=classes, embeddings=True)
+        checkpoint_policy(final, np.arange(test_n), labels, "test", classes=classes)
         calibration = {key: exported[key] for key in ("logits", "predictions", "targets")}
         test = {key: final[key] for key in ("logits", "predictions", "targets", "probabilities")}
         if replay_sdm:
             device = torch.device(config["device"])
             search, cal_distances, cal_q = replay_calibration(
-                dataset, device, replay_reference, {**calibration, "embeddings": exported["embeddings"]},
+                dataset, device, replay_reference, {**calibration, "embeddings": exported["embeddings"]}, normalization,
             )
     rows = read_csv(paths["test_individual_results_full.csv.gz"])
     for name, actual in (("test_index", np.arange(test_n)), ("true_class_id", labels),
@@ -212,7 +223,7 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False):
     frozen = {}
     matched = {}
     for track in TRACKS:
-        mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(1000, dtype=bool)
+        mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(large, dtype=bool)
         cal = {key: value[mask] for key, value in calibration.items()}
         temperature = float(temps[track]["temperature"])
         independent = namespace["fit_temperature"](cal["logits"], cal["targets"])["temperature"]

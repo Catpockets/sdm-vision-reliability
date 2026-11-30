@@ -1,0 +1,4134 @@
+{
+  "results": [
+    {
+      "dataset": "mnist",
+      "seed": 42,
+      "epochs": 20,
+      "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 58750,
+        "validation": 250,
+        "standard_calibration": 250,
+        "enlarged_calibration": 1000,
+        "test": 10000
+      },
+      "test_correct": 9965,
+      "test_exact_development_pixel_matches": 0,
+      "quality": [
+        {
+          "method": "softmax",
+          "accuracy": 0.9965,
+          "error_auroc": 0.9273485771629274,
+          "aurc": 0.0003855546326290124,
+          "ece_15": 0.08719748674035076,
+          "nll": 0.10300489515066147
+        },
+        {
+          "method": "temperature_standard_25",
+          "accuracy": 0.9965,
+          "error_auroc": 0.9331488782166153,
+          "aurc": 0.0003476515897536155,
+          "ece_15": 0.0018298917107393154,
+          "nll": 0.019038471068198132
+        },
+        {
+          "method": "sdm_standard_25",
+          "accuracy": 0.9965,
+          "error_auroc": 0.939136979427998,
+          "aurc": 0.00043679999999999354,
+          "ece_15": 0.1950458772569895,
+          "nll": 0.40596020221710205
+        },
+        {
+          "method": "temperature_enlarged_100",
+          "accuracy": 0.9965,
+          "error_auroc": 0.9320736864740878,
+          "aurc": 0.0003561247285513927,
+          "ece_15": 0.0023492331662146658,
+          "nll": 0.019791510503638265
+        },
+        {
+          "method": "sdm_enlarged_100",
+          "accuracy": 0.9965,
+          "error_auroc": 0.9803282918787183,
+          "aurc": 9.710486132174334e-05,
+          "ece_15": 0.16511688602790237,
+          "nll": 0.2964627146720886
+        }
+      ],
+      "frozen_rules": {
+        "standard_25": {
+          "calibration_count": 250,
+          "temperature": 0.5114143146743851,
+          "softmax": {
+            "threshold": 0.6620483087733496,
+            "admitted": 9981,
+            "correct_admitted": 9951
+          },
+          "temperature_softmax": {
+            "threshold": 0.8749851241539225,
+            "admitted": 9981,
+            "correct_admitted": 9951
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 6069,
+            "correct_admitted": 6069
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "temperature": 0.5872228336971304,
+          "softmax": {
+            "threshold": 0.48583249449725713,
+            "admitted": 9996,
+            "correct_admitted": 9963
+          },
+          "temperature_softmax": {
+            "threshold": 0.5730281862813469,
+            "admitted": 9997,
+            "correct_admitted": 9963
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 4981,
+            "correct_admitted": 4981
+          }
+        }
+      },
+      "matched_selection": {
+        "standard_25": {
+          "test_sdm": {
+            "admitted": 6069,
+            "correct_admitted": 6069
+          },
+          "test_frozen_temperature": {
+            "admitted": 6417,
+            "correct_admitted": 6417
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": 0.9986307574777457,
+                "sdm_admitted": 19,
+                "temperature_admitted": 19,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 795,
+                "correct_admitted": 795
+              },
+              "test_frozen_temperature": {
+                "admitted": 726,
+                "correct_admitted": 726
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": 0.9987650705907402,
+                "sdm_admitted": 21,
+                "temperature_admitted": 21,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 1007,
+                "correct_admitted": 1007
+              },
+              "test_frozen_temperature": {
+                "admitted": 1023,
+                "correct_admitted": 1023
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": 0.9987648542598928,
+                "sdm_admitted": 13,
+                "temperature_admitted": 13,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 406,
+                "correct_admitted": 406
+              },
+              "test_frozen_temperature": {
+                "admitted": 633,
+                "correct_admitted": 633
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": 0.9989346835091903,
+                "sdm_admitted": 15,
+                "temperature_admitted": 15,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 617,
+                "correct_admitted": 617
+              },
+              "test_frozen_temperature": {
+                "admitted": 836,
+                "correct_admitted": 836
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": 0.9988405812862324,
+                "sdm_admitted": 17,
+                "temperature_admitted": 17,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 674,
+                "correct_admitted": 674
+              },
+              "test_frozen_temperature": {
+                "admitted": 713,
+                "correct_admitted": 713
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": 0.9986001076662544,
+                "sdm_admitted": 11,
+                "temperature_admitted": 11,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 239,
+                "correct_admitted": 239
+              },
+              "test_frozen_temperature": {
+                "admitted": 174,
+                "correct_admitted": 174
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": 0.9988137106468191,
+                "sdm_admitted": 22,
+                "temperature_admitted": 22,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 774,
+                "correct_admitted": 774
+              },
+              "test_frozen_temperature": {
+                "admitted": 740,
+                "correct_admitted": 740
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": 0.9989144284511504,
+                "sdm_admitted": 5,
+                "temperature_admitted": 5,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 339,
+                "correct_admitted": 339
+              },
+              "test_frozen_temperature": {
+                "admitted": 273,
+                "correct_admitted": 273
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": 0.9981082788637021,
+                "sdm_admitted": 18,
+                "temperature_admitted": 18,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 566,
+                "correct_admitted": 566
+              },
+              "test_frozen_temperature": {
+                "admitted": 548,
+                "correct_admitted": 548
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": 0.9986434280191934,
+                "sdm_admitted": 19,
+                "temperature_admitted": 19,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 652,
+                "correct_admitted": 652
+              },
+              "test_frozen_temperature": {
+                "admitted": 751,
+                "correct_admitted": 751
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        },
+        "enlarged_100": {
+          "test_sdm": {
+            "admitted": 4981,
+            "correct_admitted": 4981
+          },
+          "test_frozen_temperature": {
+            "admitted": 4883,
+            "correct_admitted": 4883
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": 0.99577055474645,
+                "sdm_admitted": 76,
+                "temperature_admitted": 76,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 787,
+                "correct_admitted": 787
+              },
+              "test_frozen_temperature": {
+                "admitted": 706,
+                "correct_admitted": 706
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": 0.9961331165074547,
+                "sdm_admitted": 83,
+                "temperature_admitted": 83,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 998,
+                "correct_admitted": 998
+              },
+              "test_frozen_temperature": {
+                "admitted": 1014,
+                "correct_admitted": 1014
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": 0.9961990353203511,
+                "sdm_admitted": 40,
+                "temperature_admitted": 40,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 368,
+                "correct_admitted": 368
+              },
+              "test_frozen_temperature": {
+                "admitted": 477,
+                "correct_admitted": 477
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": 0.9968763708806367,
+                "sdm_admitted": 20,
+                "temperature_admitted": 20,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 212,
+                "correct_admitted": 212
+              },
+              "test_frozen_temperature": {
+                "admitted": 190,
+                "correct_admitted": 190
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": 0.9964053700872012,
+                "sdm_admitted": 63,
+                "temperature_admitted": 63,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 618,
+                "correct_admitted": 618
+              },
+              "test_frozen_temperature": {
+                "admitted": 519,
+                "correct_admitted": 519
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": 0.9958185052416355,
+                "sdm_admitted": 7,
+                "temperature_admitted": 7,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 65,
+                "correct_admitted": 65
+              },
+              "test_frozen_temperature": {
+                "admitted": 55,
+                "correct_admitted": 55
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": 0.9962837606047028,
+                "sdm_admitted": 72,
+                "temperature_admitted": 72,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 724,
+                "correct_admitted": 724
+              },
+              "test_frozen_temperature": {
+                "admitted": 675,
+                "correct_admitted": 675
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": 0.9968545635193065,
+                "sdm_admitted": 2,
+                "temperature_admitted": 2,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 34,
+                "correct_admitted": 34
+              },
+              "test_frozen_temperature": {
+                "admitted": 43,
+                "correct_admitted": 43
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": 0.9944108483147924,
+                "sdm_admitted": 59,
+                "temperature_admitted": 59,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 520,
+                "correct_admitted": 520
+              },
+              "test_frozen_temperature": {
+                "admitted": 505,
+                "correct_admitted": 505
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": 0.9958110855738236,
+                "sdm_admitted": 63,
+                "temperature_admitted": 63,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 655,
+                "correct_admitted": 655
+              },
+              "test_frozen_temperature": {
+                "admitted": 699,
+                "correct_admitted": 699
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": {
+        "best_checkpoint.pt": "588527aa6d299ffd278004f072d7b99bb3236cb58c4ce41219323dc69f6bf328",
+        "split_indices.npz": "2c025cca9c42a28c65ec93efe4b1caacd5cf26d2f35292ec717a63175592fab8",
+        "reference_outputs.npz": "f13b22cb9c362357b10451f3bf591bea07126ea381ea2132d243361a7b238cf2",
+        "calibration_outputs.npz": "ec0a29b7fb2895ba2346596854acdd0719cf7ca7ed14629d9e6b7727c2805fa2",
+        "test_outputs.npz": "96a14dbd7a9908cd0975e4fdd83c5e5731273b5edc4d3d14dcba343b98b5eec8",
+        "experiment_metadata_full.json": "d52b268bd58b550f5e3e664f52636deb0e535b4f4139757ed677420e0e33dd1f",
+        "test_individual_results_full.csv.gz": "19bdb40f7906413c0dc9f8992cfc8c73533228b1e66e6593cc8144f46a756357",
+        "temperature_fits_full.csv": "2f36dd827b69d880239555343c4e9fb00fbbab6e33b80dea1d110dc45bdb7fcf",
+        "test_hr_metrics_full.csv": "e9bd2e2b90e6aeffbc84fbb855b9de571df16b94d363d92bf3f50312cb3b2e22",
+        "test_reliability_metrics_full.csv": "47f7819b2f886e3795f6d67fb3b6396f4aa675351dbd8e2a0d39b9a0b0b113b4"
+      },
+      "recorded_embedding_mean": -0.0036521542351692915,
+      "recorded_embedding_sample_std": 0.3951617181301117
+    },
+    {
+      "dataset": "fashion_mnist",
+      "seed": 42,
+      "epochs": 20,
+      "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 58750,
+        "validation": 250,
+        "standard_calibration": 250,
+        "enlarged_calibration": 1000,
+        "test": 10000
+      },
+      "test_correct": 9502,
+      "test_exact_development_pixel_matches": 0,
+      "quality": [
+        {
+          "method": "softmax",
+          "accuracy": 0.9502,
+          "error_auroc": 0.9008630818791901,
+          "aurc": 0.011598082908095926,
+          "ece_15": 0.0685022196918726,
+          "nll": 0.22435371577739716
+        },
+        {
+          "method": "temperature_standard_25",
+          "accuracy": 0.9502,
+          "error_auroc": 0.9045474679184007,
+          "aurc": 0.010742706901260432,
+          "ece_15": 0.017433189054287156,
+          "nll": 0.1852660199690808
+        },
+        {
+          "method": "sdm_standard_25",
+          "accuracy": 0.9502,
+          "error_auroc": 0.7853290662122285,
+          "aurc": 0.022524666918012408,
+          "ece_15": 0.5405095693349837,
+          "nll": 1.324156403541565
+        },
+        {
+          "method": "temperature_enlarged_100",
+          "accuracy": 0.9502,
+          "error_auroc": 0.9042993696528907,
+          "aurc": 0.010794001955039316,
+          "ece_15": 0.019855561027217895,
+          "nll": 0.18571116087834003
+        },
+        {
+          "method": "sdm_enlarged_100",
+          "accuracy": 0.9502,
+          "error_auroc": 0.9160795993910392,
+          "aurc": 0.007728250967673123,
+          "ece_15": 0.5040996072977781,
+          "nll": 1.1725542545318604
+        }
+      ],
+      "frozen_rules": {
+        "standard_25": {
+          "calibration_count": 250,
+          "temperature": 0.770518974632561,
+          "softmax": {
+            "threshold": 0.4606753432262138,
+            "admitted": 9965,
+            "correct_admitted": 9487
+          },
+          "temperature_softmax": {
+            "threshold": 0.5169855210234858,
+            "admitted": 9960,
+            "correct_admitted": 9486
+          },
+          "sdm": {
+            "region_found": false,
+            "admitted": 0,
+            "correct_admitted": 0
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "temperature": 0.7827880923219203,
+          "softmax": {
+            "threshold": 0.5968786467214396,
+            "admitted": 9800,
+            "correct_admitted": 9417
+          },
+          "temperature_softmax": {
+            "threshold": 0.6719107090463944,
+            "admitted": 9805,
+            "correct_admitted": 9416
+          },
+          "sdm": {
+            "region_found": false,
+            "admitted": 0,
+            "correct_admitted": 0
+          }
+        }
+      },
+      "matched_selection": {
+        "standard_25": {
+          "test_sdm": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_frozen_temperature": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 23
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 29
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 22
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        },
+        "enlarged_100": {
+          "test_sdm": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_frozen_temperature": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 97
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 110
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 91
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 95
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 104
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": {
+        "best_checkpoint.pt": "d039a4e82ec17f2b30b54343ab489e2c5c138ce2d7c7c15833eb430e4f877809",
+        "split_indices.npz": "c8c4cdee642674897807b18178e782c60dc9fc623511a8b76c38704e01861a5e",
+        "reference_outputs.npz": "7f9254ed8904f8437057b593e630567bb703e69ab403fe914a6f0ab1579428a4",
+        "calibration_outputs.npz": "ff6eff16c1a9a25c98436ba200e4c72ad194ea353ee27be7f0b509b35d8171be",
+        "test_outputs.npz": "05f9fbd6083fc5521486f8b26f664d43e9f8f50bee43d3a5ba834f9f0ef2f421",
+        "experiment_metadata_full.json": "8fd10aca9f3d5f0e6be3b0dde80a4f33727419434b09eef78082fc0c5e6e9221",
+        "test_individual_results_full.csv.gz": "5840272400b267b2bbd875be6f87d5d75746e5c90c0c5b6961f0007637c544b1",
+        "temperature_fits_full.csv": "2193307f8c60e837b246ed351a90dd357b4f349657d73c250ecbe50b5dfc32bc",
+        "test_hr_metrics_full.csv": "8e93c9cde3484ddcf3dadb0dd52a6cc6a037a0bd99b0f3833759751964db82e4",
+        "test_reliability_metrics_full.csv": "89e156087f6b8707133403d935b70120ded1b9d1ad989953330b1a236dab2250"
+      },
+      "recorded_embedding_mean": -0.0025524632073938847,
+      "recorded_embedding_sample_std": 0.4009254276752472
+    },
+    {
+      "dataset": "kmnist",
+      "seed": 42,
+      "epochs": 20,
+      "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 58750,
+        "validation": 250,
+        "standard_calibration": 250,
+        "enlarged_calibration": 1000,
+        "test": 10000
+      },
+      "test_correct": 9845,
+      "test_exact_development_pixel_matches": 0,
+      "quality": [
+        {
+          "method": "softmax",
+          "accuracy": 0.9845,
+          "error_auroc": 0.9371208571568996,
+          "aurc": 0.0015218721683050221,
+          "ece_15": 0.08173271418511867,
+          "nll": 0.13855087757110596
+        },
+        {
+          "method": "temperature_standard_25",
+          "accuracy": 0.9845,
+          "error_auroc": 0.940101246743885,
+          "aurc": 0.0014690299014957174,
+          "ece_15": 0.005164150854880949,
+          "nll": 0.07398103916523548
+        },
+        {
+          "method": "sdm_standard_25",
+          "accuracy": 0.9845,
+          "error_auroc": 0.8045806779272271,
+          "aurc": 0.0061352267478345995,
+          "ece_15": 0.3892802753865719,
+          "nll": 0.9764519333839417
+        },
+        {
+          "method": "temperature_enlarged_100",
+          "accuracy": 0.9845,
+          "error_auroc": 0.9406235357722111,
+          "aurc": 0.0014607951539610561,
+          "ece_15": 0.008738068435351128,
+          "nll": 0.07595528892207778
+        },
+        {
+          "method": "sdm_enlarged_100",
+          "accuracy": 0.9845,
+          "error_auroc": 0.9530844214354757,
+          "aurc": 0.0014079437311186344,
+          "ece_15": 0.3028638769388199,
+          "nll": 0.6585891842842102
+        }
+      ],
+      "frozen_rules": {
+        "standard_25": {
+          "calibration_count": 250,
+          "temperature": 0.6251251472492407,
+          "softmax": {
+            "threshold": 0.5203556734783,
+            "admitted": 9958,
+            "correct_admitted": 9826
+          },
+          "temperature_softmax": {
+            "threshold": 0.7057951369880711,
+            "admitted": 9948,
+            "correct_admitted": 9822
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 3314,
+            "correct_admitted": 3314
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "temperature": 0.5756075279626145,
+          "softmax": {
+            "threshold": 0.36867301125621554,
+            "admitted": 9990,
+            "correct_admitted": 9844
+          },
+          "temperature_softmax": {
+            "threshold": 0.5232819071100245,
+            "admitted": 9985,
+            "correct_admitted": 9842
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 3992,
+            "correct_admitted": 3990
+          }
+        }
+      },
+      "matched_selection": {
+        "standard_25": {
+          "test_sdm": {
+            "admitted": 3314,
+            "correct_admitted": 3314
+          },
+          "test_frozen_temperature": {
+            "admitted": 5217,
+            "correct_admitted": 5214
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": 0.9945659577336773,
+                "sdm_admitted": 19,
+                "temperature_admitted": 19,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 297,
+                "correct_admitted": 297
+              },
+              "test_frozen_temperature": {
+                "admitted": 551,
+                "correct_admitted": 549
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": 0.9938904371552114,
+                "sdm_admitted": 13,
+                "temperature_admitted": 13,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 420,
+                "correct_admitted": 420
+              },
+              "test_frozen_temperature": {
+                "admitted": 511,
+                "correct_admitted": 511
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": 0.9936543651767447,
+                "sdm_admitted": 13,
+                "temperature_admitted": 13,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 280,
+                "correct_admitted": 280
+              },
+              "test_frozen_temperature": {
+                "admitted": 340,
+                "correct_admitted": 339
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": 0.9938301509184616,
+                "sdm_admitted": 15,
+                "temperature_admitted": 15,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 229,
+                "correct_admitted": 229
+              },
+              "test_frozen_temperature": {
+                "admitted": 654,
+                "correct_admitted": 654
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": 0.9936963444058852,
+                "sdm_admitted": 21,
+                "temperature_admitted": 21,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 443,
+                "correct_admitted": 443
+              },
+              "test_frozen_temperature": {
+                "admitted": 621,
+                "correct_admitted": 621
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": 0.9942036779024697,
+                "sdm_admitted": 13,
+                "temperature_admitted": 13,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 229,
+                "correct_admitted": 229
+              },
+              "test_frozen_temperature": {
+                "admitted": 356,
+                "correct_admitted": 356
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": 0.9940882768532684,
+                "sdm_admitted": 3,
+                "temperature_admitted": 3,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 14,
+                "correct_admitted": 14
+              },
+              "test_frozen_temperature": {
+                "admitted": 153,
+                "correct_admitted": 153
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": 0.9946937784085252,
+                "sdm_admitted": 18,
+                "temperature_admitted": 18,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 279,
+                "correct_admitted": 279
+              },
+              "test_frozen_temperature": {
+                "admitted": 474,
+                "correct_admitted": 474
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": 0.9930509732252761,
+                "sdm_admitted": 20,
+                "temperature_admitted": 20,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 469,
+                "correct_admitted": 469
+              },
+              "test_frozen_temperature": {
+                "admitted": 790,
+                "correct_admitted": 790
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": 0.9924017182979488,
+                "sdm_admitted": 19,
+                "temperature_admitted": 19,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 654,
+                "correct_admitted": 654
+              },
+              "test_frozen_temperature": {
+                "admitted": 767,
+                "correct_admitted": 767
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        },
+        "enlarged_100": {
+          "test_sdm": {
+            "admitted": 3992,
+            "correct_admitted": 3990
+          },
+          "test_frozen_temperature": {
+            "admitted": 5413,
+            "correct_admitted": 5411
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": 0.9971682340598157,
+                "sdm_admitted": 76,
+                "temperature_admitted": 76,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 418,
+                "correct_admitted": 416
+              },
+              "test_frozen_temperature": {
+                "admitted": 476,
+                "correct_admitted": 474
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 1.0,
+                "min_errors": 1,
+                "max_errors": 1,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": 0.9966338617689081,
+                "sdm_admitted": 61,
+                "temperature_admitted": 61,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 489,
+                "correct_admitted": 489
+              },
+              "test_frozen_temperature": {
+                "admitted": 604,
+                "correct_admitted": 604
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": 0.9966295396234022,
+                "sdm_admitted": 46,
+                "temperature_admitted": 46,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 376,
+                "correct_admitted": 376
+              },
+              "test_frozen_temperature": {
+                "admitted": 316,
+                "correct_admitted": 316
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 1.0,
+                "min_errors": 1,
+                "max_errors": 1,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": 0.9966901328592671,
+                "sdm_admitted": 58,
+                "temperature_admitted": 58,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 245,
+                "correct_admitted": 245
+              },
+              "test_frozen_temperature": {
+                "admitted": 655,
+                "correct_admitted": 655
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": 0.9965771088998511,
+                "sdm_admitted": 76,
+                "temperature_admitted": 76,
+                "predicted_calibration_count": 104
+              },
+              "test_sdm": {
+                "admitted": 511,
+                "correct_admitted": 511
+              },
+              "test_frozen_temperature": {
+                "admitted": 643,
+                "correct_admitted": 643
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": 0.9967697006012347,
+                "sdm_admitted": 57,
+                "temperature_admitted": 57,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 229,
+                "correct_admitted": 229
+              },
+              "test_frozen_temperature": {
+                "admitted": 576,
+                "correct_admitted": 576
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": 0.9968820510169896,
+                "sdm_admitted": 12,
+                "temperature_admitted": 12,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 103,
+                "correct_admitted": 103
+              },
+              "test_frozen_temperature": {
+                "admitted": 125,
+                "correct_admitted": 125
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": 0.997218584081763,
+                "sdm_admitted": 74,
+                "temperature_admitted": 74,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 344,
+                "correct_admitted": 344
+              },
+              "test_frozen_temperature": {
+                "admitted": 437,
+                "correct_admitted": 437
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": 0.9962547349109767,
+                "sdm_admitted": 84,
+                "temperature_admitted": 84,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 599,
+                "correct_admitted": 599
+              },
+              "test_frozen_temperature": {
+                "admitted": 773,
+                "correct_admitted": 773
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": 0.9957525052634809,
+                "sdm_admitted": 79,
+                "temperature_admitted": 79,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 678,
+                "correct_admitted": 678
+              },
+              "test_frozen_temperature": {
+                "admitted": 808,
+                "correct_admitted": 808
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": {
+        "best_checkpoint.pt": "198ec2d1ca4bd323e110922ab01ab4c60c92b70536f832215da4c678fbbd7294",
+        "split_indices.npz": "933a7ae650c4b1afc308c0984fdd0ba2e0097315605dd52c309c63afa5b1f958",
+        "reference_outputs.npz": "8a9de788d6d54333f9c5c67170ffb7146dbe1f8e2acb68fb48cc9fb1577ca40b",
+        "calibration_outputs.npz": "d8de76331b88daa36f6902ef001c4ebfb59c35a06b0e23132276661da394f5d7",
+        "test_outputs.npz": "6c739e66176f7745c00bf370fc6d77a6bfa568a62a3c4c10ad2fd83eaf62283f",
+        "experiment_metadata_full.json": "afe7c08be780fa40b77a66c31d85f3bc6791a726f9d328aa5da5a919dffad90c",
+        "test_individual_results_full.csv.gz": "772d1f7f2907a88b9884f87cd26231a22578595b6b35eecf00d1870b4ffc93f4",
+        "temperature_fits_full.csv": "0a77e3bc9a5fe8dc481ed7fad69135769182e49d2a1ec2a30332d445e97c2460",
+        "test_hr_metrics_full.csv": "a4f913a3f5339ffe13eb1b07bee4ecd2f4a50026f0c275e699a6a8d9324e1df6",
+        "test_reliability_metrics_full.csv": "7f0bd896e4ad234cfd5cf95330c8573a24a37da09af20bb26d0af378cb2aea76"
+      },
+      "recorded_embedding_mean": -0.005126948468387127,
+      "recorded_embedding_sample_std": 0.3894861042499542
+    },
+    {
+      "dataset": "emnist_balanced",
+      "seed": 42,
+      "epochs": 20,
+      "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 106925,
+        "validation": 1175,
+        "standard_calibration": 1175,
+        "enlarged_calibration": 4700,
+        "test": 18800
+      },
+      "test_correct": 16992,
+      "test_exact_development_pixel_matches": 0,
+      "quality": [
+        {
+          "method": "softmax",
+          "accuracy": 0.9038297872340425,
+          "error_auroc": 0.8351816621408512,
+          "aurc": 0.039638571920905696,
+          "ece_15": 0.06291034485193647,
+          "nll": 0.40089234709739685
+        },
+        {
+          "method": "temperature_standard_25",
+          "accuracy": 0.9038297872340425,
+          "error_auroc": 0.844213355738463,
+          "aurc": 0.03686050671494326,
+          "ece_15": 0.02941648000879693,
+          "nll": 0.373086928701681
+        },
+        {
+          "method": "sdm_standard_25",
+          "accuracy": 0.9038297872340425,
+          "error_auroc": 0.830989212258137,
+          "aurc": 0.03239233659952859,
+          "ece_15": 0.4576547660730144,
+          "nll": 1.7936863899230957
+        },
+        {
+          "method": "temperature_enlarged_100",
+          "accuracy": 0.9038297872340425,
+          "error_auroc": 0.8465148357165476,
+          "aurc": 0.03615076674175764,
+          "ece_15": 0.02761237358589393,
+          "nll": 0.37260822528812715
+        },
+        {
+          "method": "sdm_enlarged_100",
+          "accuracy": 0.9038297872340425,
+          "error_auroc": 0.8810914271994733,
+          "aurc": 0.019123487480685517,
+          "ece_15": 0.513002933913723,
+          "nll": 1.807705283164978
+        }
+      ],
+      "frozen_rules": {
+        "standard_25": {
+          "calibration_count": 1175,
+          "temperature": 0.8693679410291978,
+          "softmax": {
+            "threshold": 0.8465413820394199,
+            "admitted": 15934,
+            "correct_admitted": 15317
+          },
+          "temperature_softmax": {
+            "threshold": 0.9174977091094497,
+            "admitted": 15911,
+            "correct_admitted": 15302
+          },
+          "sdm": {
+            "region_found": false,
+            "admitted": 0,
+            "correct_admitted": 0
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 4700,
+          "temperature": 0.8354317361032557,
+          "softmax": {
+            "threshold": 0.7409748184502443,
+            "admitted": 16866,
+            "correct_admitted": 15949
+          },
+          "temperature_softmax": {
+            "threshold": 0.8363117837461925,
+            "admitted": 16884,
+            "correct_admitted": 15966
+          },
+          "sdm": {
+            "region_found": false,
+            "admitted": 0,
+            "correct_admitted": 0
+          }
+        }
+      },
+      "matched_selection": {
+        "standard_25": {
+          "test_sdm": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_frozen_temperature": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 28
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 32
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 22
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 23
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 10,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 11,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 12,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 13,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 14,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 15,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 20
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 16,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 17,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 18,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 19
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 19,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 23
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 20,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 21,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 22,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 23,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 27
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 24,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 25,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 26,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 27,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 28,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 29,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 30,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 27
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 31,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 32,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 33,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 27
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 34,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 22
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 35,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 27
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 36,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 37,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 38,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 39,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 26
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 40,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 30
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 41,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 23
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 42,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 43,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 25
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 44,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 29
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 45,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 23
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 46,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 24
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        },
+        "enlarged_100": {
+          "test_sdm": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_frozen_temperature": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          },
+          "by_predicted_class": [
+            {
+              "predicted_class": 0,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 105
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 1,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 114
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 2,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 3,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 4,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 5,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 6,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 7,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 8,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 9,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 103
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 10,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 11,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 12,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 13,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 97
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 14,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 15,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 86
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 16,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 96
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 17,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 18,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 91
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 19,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 20,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 21,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 97
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 22,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 23,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 24,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 96
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 25,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 100
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 26,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 27,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 28,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 29,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 101
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 30,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 105
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 31,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 32,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 33,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 34,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 96
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 35,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 36,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 105
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 37,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 98
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 38,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 39,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 103
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 40,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 111
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 41,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 42,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 103
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 43,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 102
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 44,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 96
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 45,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            },
+            {
+              "predicted_class": 46,
+              "calibration_match": {
+                "threshold": null,
+                "sdm_admitted": 0,
+                "temperature_admitted": 0,
+                "predicted_calibration_count": 99
+              },
+              "test_sdm": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_frozen_temperature": {
+                "admitted": 0,
+                "correct_admitted": 0
+              },
+              "test_exact_count_temperature": {
+                "expected_errors": 0.0,
+                "min_errors": 0,
+                "max_errors": 0,
+                "partial_tie_size": 0
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": {
+        "best_checkpoint.pt": "678cb45159ac724bb4cced50972a7cfe0cecec43db22b46ef665b6e392f105cf",
+        "split_indices.npz": "f448bfdb896403bc47ba541fa4fb7076d4d9d62e33b0ec67dbcaf7602b47ad4a",
+        "reference_outputs.npz": "2cf24febde1eeba080e7bb89ab6c5b1f17f66741459a5474cb97c6dab4587ade",
+        "calibration_outputs.npz": "aa59da057d20ddeacb36c5e15a238b73d7c3850cb71db8509bb5e5095e52605e",
+        "test_outputs.npz": "3aed01a60735397b12bc1dbe03f376b502cd725974998c649da6b5a0cc8d4d96",
+        "experiment_metadata_full.json": "2c1cb31cb46942b1d44e1b736c1492be02dfbdc1ec06173c370312d3f840ae45",
+        "test_individual_results_full.csv.gz": "c08db93ae74326e4afdb51b795d6e865bfeca1915665dbe974c9c2b00f3e7263",
+        "temperature_fits_full.csv": "8295d2f5b509d4be210083f3fec3e5086f7e3fcbdac2e2ce63d786fda21723fc",
+        "test_hr_metrics_full.csv": "8e93c9cde3484ddcf3dadb0dd52a6cc6a037a0bd99b0f3833759751964db82e4",
+        "test_reliability_metrics_full.csv": "fa04cf4bc219b88a74963009f9bf527df4d87a118d46ec6472e71c5ec2e92668"
+      },
+      "recorded_embedding_mean": 0.0003578077594283968,
+      "recorded_embedding_sample_std": 0.4145987331867218
+    }
+  ]
+}
