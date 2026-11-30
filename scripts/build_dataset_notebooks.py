@@ -84,7 +84,7 @@ Choose **Restart Kernel and Run All Cells**. For a small pipeline check, start J
 ''')
     text = ''.join(cells['7c87267e']['source'])
     text = text.replace('import time\n', 'import time\nimport sys\n')
-    text = text.replace('RUN_MODE =', f'''REPO_ROOT = next(
+    text = text.replace('DOWNLOAD = os.environ.get("SDM_DOWNLOAD", "1") == "1"\nRUN_MODE =', f'''REPO_ROOT = next(
     path for path in (Path.cwd(), *Path.cwd().parents)
     if (path / "notebooks" / "benchmark_datasets.py").is_file()
 )
@@ -171,14 +171,6 @@ fig.suptitle(f"{SPEC.title}: class-labelled evaluation inputs (ten sampled class
 fig.savefig(RUN_DIR / "dataset_gallery.png", dpi=160)
 plt.show()
 ''')
-    replace('1e00ebcf', 'convnext_tiny(weights=weights)', 'convnext_tiny(weights=weights if DOWNLOAD else None)')
-    # Download-disabled runs must still start from the exact pretrained weights.
-    replace('1e00ebcf', 'model.classifier[2] =', '''if not DOWNLOAD:
-    cached_weights = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
-    if not cached_weights.is_file():
-        raise FileNotFoundError(f"Pretrained weights unavailable offline: {cached_weights}")
-    model.load_state_dict(torch.load(cached_weights, map_location="cpu", weights_only=True))
-model.classifier[2] =''')
     replace('1e00ebcf', 'in_features, 100)', 'in_features, NUM_CLASSES)')
     replace('1e00ebcf', 'logits.topk(5, dim=1)', 'logits.topk(min(5, NUM_CLASSES), dim=1)')
     replace('463f20b7', '''# The enlarged loader is ordered class-by-class, 100 examples per class in a full run.

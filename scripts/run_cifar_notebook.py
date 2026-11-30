@@ -14,7 +14,10 @@ parser.add_argument('--output-root', type=Path, required=True)
 parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument('--source-revision')
 parser.add_argument('--device', choices=['auto','cpu','cuda','mps'], default='auto')
+parser.add_argument('--offline', action='store_true', help='Use cached CIFAR-100 data and ConvNeXt weights.')
 args = parser.parse_args()
+if args.offline and args.kind != 'cifar100':
+    parser.error('--offline is supported by the CIFAR-100 ConvNeXt notebook.')
 SOURCE = args.source_root.resolve()
 DATA = args.data_root.resolve() / 'cifar100'
 smoke = args.mode == 'smoke'
@@ -27,6 +30,8 @@ if args.kind == 'cifar100':
     os.environ['SDM_RUN_DIR'] = str(work)
     os.environ['SDM_RUN_MODE'] = args.mode
     os.environ['SDM_FORCE_RETRAIN'] = '0'
+    if args.offline:
+        os.environ['SDM_DOWNLOAD'] = '0'
     os.chdir(SOURCE)
 else:
     filename = '02_cifar100_cnn_resnet18.ipynb' if args.kind == 'resnet18' else '03_sdm_resnet18.ipynb'

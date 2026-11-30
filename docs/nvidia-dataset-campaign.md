@@ -2,14 +2,14 @@
 
 The [campaign notebook](../notebooks/05_nvidia_dataset_campaign.ipynb) previews
 and launches the independent ConvNeXt benchmarks from
+[notebook 04](../notebooks/04_cifar100_sdm_calibration_comparison.ipynb) and
 [notebooks 14–19](dataset-reliability-notebooks.md). The runner uses seed 42,
 20 epochs and batch size 128. It uses the existing notebooks' validation-only
 checkpoint selection, nested calibration sets, and official test evaluation.
 
 | Dataset or role | Campaign status |
 |---|---|
-| CIFAR-10, MNIST, Fashion-MNIST, KMNIST, EMNIST Balanced, SVHN | These six in-distribution classifiers run through the campaign. |
-| CIFAR-100 | Separate existing ConvNeXt driver, `scripts/run_cifar_notebook.py cifar100`. |
+| CIFAR-100, CIFAR-10, MNIST, Fashion-MNIST, KMNIST, EMNIST Balanced, SVHN | These seven in-distribution classifiers run through the campaign. CIFAR-100 uses its existing notebook 04 driver. |
 | CIFAR-100-C, SVHN far-OOD | Evaluation inputs for frozen CIFAR-100 models. See the [shift protocol](matched-shift-evaluation.md). |
 | Imagenette | Teammate experiments in notebooks 08–10 remain a separate workflow. |
 | PathMNIST | Separate triage experiment with a different split and backbone protocol. |
@@ -21,7 +21,8 @@ Use Python 3.12, install `requirements-training.txt`, and install a matching
 CUDA-enabled PyTorch and torchvision pair using the
 [official PyTorch selector](https://pytorch.org/get-started/locally/). Prepare
 the digit and image archives and pretrained weights described in the notebook
-guide. The runner reads `<data-root>/datasets/<dataset>` and the torchvision
+guide. The runner reads `<data-root>/datasets/<dataset>` for notebooks 14–19,
+`<data-root>/cifar100/cifar-100-python/` for notebook 04, and the torchvision
 ConvNeXt-Tiny weights in the Torch Hub cache. Planning checks development data
 and the weights file. The official test split is evaluated by each notebook
 after it freezes its calibration choices.
@@ -53,3 +54,8 @@ results outside Git. Accuracy decides which completed outputs are retained for
 this campaign and is never used to choose a checkpoint, fit a temperature, or
 select a decision threshold. Missing data, failed jobs and absent CUDA have
 separate statuses or exit errors.
+
+CIFAR-100 writes its own driver receipt and separate standard and enlarged
+calibration archives. The campaign verifies the receipt's notebook and driver
+hashes, the complete epoch history, the official split indices, and the nested
+calibration arrays before applying the same retention rule.
