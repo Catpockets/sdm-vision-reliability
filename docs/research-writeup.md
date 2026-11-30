@@ -660,6 +660,15 @@ softmax had lower NLL and ECE at both budgets. The audit rebuilt the SDM
 rules from calibration embeddings and matched all test admissions.
 [One-epoch report](https://github.com/Catpockets/sdm-vision-reliability/blob/122d6e2e49f9802a9cf91dce1b5dc5ff9ddb0304/docs/cifar10-svhn-one-epoch.md)
 
+Matching the test admission count inside each predicted class reduced the
+precision gap. At 100 calibration labels per class, SDM and temperature
+softmax made two and four errors among 4,055 CIFAR-10 admissions, and nine
+and 16 errors among 3,442 SVHN admissions. The smaller calibration budget
+showed the same absolute SDM advantage on both datasets. Separately, frozen
+temperature thresholds that matched every class count on calibration admitted
+148–940 more predictions on test. Results use one training seed.
+[Coverage-matched analysis](https://github.com/Catpockets/sdm-vision-reliability/blob/d3309e48382ece7655c55b6d17187c253261466e/docs/cifar10-svhn-matched-coverage.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
