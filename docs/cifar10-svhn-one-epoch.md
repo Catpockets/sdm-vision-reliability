@@ -67,3 +67,10 @@ python scripts/audit_id_one_epoch.py \
 
 The [report](assets/cifar10-svhn-one-epoch.json) records counts, metrics,
 frozen policies, and the input artifact hashes.
+
+Use `--replay-sdm` with the audit on a machine that supports the
+recorded backend to reconstruct the SDM rules from the saved development
+embeddings. The replay uses the saved test nearest distances and similarity
+counts to check every admission decision. Both SVHN tracks matched all 26,032
+saved decisions on MPS. A CPU replay of the MPS run changed some distance
+quantiles. The standard audit uses the exported distances and can run on CPU.

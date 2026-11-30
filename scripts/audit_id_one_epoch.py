@@ -12,10 +12,13 @@ import torch
 from audit_cifar_corruption_slices import grouped_aurc
 from audit_cifar_far_ood import auc
 from benchmark_datasets import DATASETS, load_dataset
-from shift_metrics import admission_mask, fingerprint, metric_functions, threshold_for_target
+from build_dataset_notebooks import CATALOG, ROOT
+from shift_metrics import admission_mask, fingerprint, metric_functions, notebook_definitions, threshold_for_target
 
 COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032)}
 TRACKS = ("standard_25", "enlarged_100")
+NOTEBOOKS = {key: ROOT / "notebooks" / f"{number}_{key}_sdm_calibration_comparison.ipynb"
+             for number, key, *_ in CATALOG if key in COUNTS}
 
 
 def verify_splits(splits, labels):
@@ -74,7 +77,24 @@ def make_baseline(calibration, test, temperature, namespace):
                                                    test["predictions"] == test["targets"])}
 
 
-def audit(root, data, dataset):
+def replay_calibration(dataset, device, reference, calibration):
+    embeddings = torch.as_tensor(reference["embeddings"], dtype=torch.float32)
+    mean = embeddings.mean()
+    std = embeddings.std(correction=1).clamp_min(torch.finfo(torch.float32).eps)
+    namespace = notebook_definitions(NOTEBOOKS[dataset], (
+        "exact_squared_l2_neighbors", "consecutive_correct_match_count", "similarity_distance_signals",
+        "build_class_distance_cdfs", "conservative_distance_quantile",
+    ), {
+        "np": np, "torch": torch, "DEVICE": device, "NUM_CLASSES": 10, "reference": reference,
+        "reference_embeddings": ((embeddings - mean) / std).numpy(),
+        "neighbors": int(np.bincount(reference["targets"]).max()) + 1,
+    })
+    query = (torch.as_tensor(calibration["embeddings"], dtype=torch.float32) - mean) / std
+    distances, _, similarities = namespace["similarity_distance_signals"](query.numpy(), calibration["predictions"])
+    return namespace, distances[:, 0], similarities
+
+
+def audit(root, data, dataset, replay_sdm=False):
     names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
              "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
              "temperature_fits_full.csv", "test_hr_metrics_full.csv", "test_reliability_metrics_full.csv")
@@ -111,6 +131,8 @@ def audit(root, data, dataset):
     verify_splits(splits, train_labels)
     with np.load(paths["reference_outputs.npz"], allow_pickle=False) as reference:
         checkpoint_policy(reference, splits["train"], train_labels[splits["train"]], "reference", embeddings=True)
+        if replay_sdm:
+            replay_reference = {key: reference[key] for key in ("embeddings", "targets", "predictions")}
 
     with np.load(paths["calibration_outputs.npz"], allow_pickle=False) as exported, \
             np.load(paths["test_outputs.npz"], allow_pickle=False) as final:
@@ -118,6 +140,11 @@ def audit(root, data, dataset):
         checkpoint_policy(final, np.arange(test_n), labels, "test")
         calibration = {key: exported[key] for key in ("logits", "predictions", "targets")}
         test = {key: final[key] for key in ("logits", "predictions", "targets", "probabilities")}
+        if replay_sdm:
+            device = torch.device(config["device"])
+            search, cal_distances, cal_q = replay_calibration(
+                dataset, device, replay_reference, {**calibration, "embeddings": exported["embeddings"]},
+            )
     rows = read_csv(paths["test_individual_results_full.csv.gz"])
     for name, actual in (("test_index", np.arange(test_n)), ("true_class_id", labels),
                          ("predicted_class_id", test["predictions"])):
@@ -139,6 +166,8 @@ def audit(root, data, dataset):
     verify_close(probabilities["softmax"][position, predictions],
                  [float(row["softmax_confidence"]) for row in rows], "softmax confidence")
     similarity = np.array([float(row["q"]) for row in rows], dtype=np.float32)
+    if replay_sdm:
+        nearest = np.array([float(row["nearest_distance_squared"]) for row in rows], dtype=np.float32)
     frozen = {}
     for track in TRACKS:
         mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(1000, dtype=bool)
@@ -158,6 +187,22 @@ def audit(root, data, dataset):
         admitted = np.array([row[f"{track}_hr_admitted"] == "True" for row in rows])
         counts = accepted_counts(admitted, correct)
         found = regions[track]["region_found_on_calibration"] == "True"
+        if replay_sdm:
+            cdfs = search["build_class_distance_cdfs"](cal_distances[mask], cal_q[mask], cal["targets"])
+            quantile = search["conservative_distance_quantile"]
+            cal_probs = namespace["sdm_activation"](cal["logits"], cal_q[mask], quantile(cal_distances[mask], cdfs))
+            cal_confidence = cal_probs[np.arange(len(cal_probs)), cal["predictions"]]
+            rescale = namespace["rescaled_similarity"]
+            cal_region = namespace["fit_high_reliability_region"](
+                cal_probs, rescale(cal_q[mask], cal_confidence), cal["targets"],
+            )
+            verify_close(quantile(nearest, cdfs), distances, f"{track} replayed test distance quantiles")
+            test_q_prime = rescale(similarity, sdm[position, predictions])
+            reconstructed = namespace["apply_high_reliability_region"](sdm, test_q_prime, predictions, cal_region)
+            if cal_region["found"] != found or not np.array_equal(reconstructed, admitted):
+                raise ValueError(f"Replayed SDM region or test admissions disagree for {track}")
+            if found:
+                verify_close(cal_region["q_prime_min"], fits[track]["q_prime_min"], f"{track} replayed similarity floor")
         if (counts["admitted"] != int(regions[track]["test_admitted"])
                 or found != fits[track]["finite_hr_region"] or (counts["admitted"] and not found)):
             raise ValueError(f"SDM region and saved test admissions disagree for {track}")
@@ -209,8 +254,11 @@ def main():
     parser.add_argument("--svhn", required=True, type=Path)
     parser.add_argument("--data", required=True, type=Path, help="Directory containing the CIFAR-10 and SVHN dataset roots")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--replay-sdm", action="store_true",
+                        help="Rebuild the SDM rule from calibration embeddings using the recorded backend.")
     args = parser.parse_args()
-    results = [audit(root, args.data, key) for key, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
+    results = [audit(root, args.data, key, args.replay_sdm)
+               for key, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
     with args.output.open("x") as stream:
         json.dump({"results": results}, stream, indent=2, allow_nan=False)
         stream.write("\n")
