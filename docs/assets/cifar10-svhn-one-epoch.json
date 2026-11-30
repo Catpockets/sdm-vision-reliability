@@ -1,0 +1,113 @@
+{
+  "results": [
+    {
+      "artifacts": {
+        "best_checkpoint.pt": "687d95ea573c9b0f9365a6f59bb16fe3cdb84116b59bcf7d00e8f21e16dcecdf",
+        "calibration_outputs.npz": "337ab439fbe9dfdbccd324125c525ed1bc6ef9b431104d71cb50fc6957b6ca1f",
+        "experiment_metadata_full.json": "d2601c4d72fa250f43e9176cfa6c03aeead1277556ea84685b3d3be045619c4c",
+        "reference_outputs.npz": "24febf36c69e92bc51b1e6218fe16ce5c751c98f066833b939a1c8ae93f28212",
+        "split_indices.npz": "818ecaed999c564fdd0891b8477b4fad2aa0913f94f0cf7d88ab3d996aed46d5",
+        "temperature_fits_full.csv": "87b58cc240f229c7d0de7f9f9da5ff6b8dc64d52afe5b80d2353ed82088d911e",
+        "test_hr_metrics_full.csv": "21977d00ba161ec66de641dfa0e32510610230bb5a9a8970c3a90b689e416037",
+        "test_individual_results_full.csv.gz": "ad1e1533c2c2ffbe435beca823b258bb74e9665979168297e5fabd4ab3e1630f",
+        "test_outputs.npz": "1dab1a9822df1315061ef39d8423e23ff1f31af665077fe11dc20a5c45db558d",
+        "test_reliability_metrics_full.csv": "be9680dadbfbf5751d1c98035af8e49cc8e69caaec1a334a73e53378b3c91e7f"
+      },
+      "dataset": "svhn",
+      "epochs": 1,
+      "frozen_rules": {
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "sdm": {
+            "admitted": 3442,
+            "correct_admitted": 3433,
+            "region_found": true
+          },
+          "softmax": {
+            "admitted": 25071,
+            "correct_admitted": 24113,
+            "threshold": 0.573389970073026
+          },
+          "temperature": 0.7493389706134002,
+          "temperature_softmax": {
+            "admitted": 25026,
+            "correct_admitted": 24080,
+            "threshold": 0.6974376132156993
+          }
+        },
+        "standard_25": {
+          "calibration_count": 250,
+          "sdm": {
+            "admitted": 2127,
+            "correct_admitted": 2122,
+            "region_found": true
+          },
+          "softmax": {
+            "admitted": 24778,
+            "correct_admitted": 23924,
+            "threshold": 0.6223927118766859
+          },
+          "temperature": 0.7421100699401687,
+          "temperature_softmax": {
+            "admitted": 24607,
+            "correct_admitted": 23806,
+            "threshold": 0.7825853499213079
+          }
+        }
+      },
+      "model": "convnext_tiny_imagenet1k_v1",
+      "quality": [
+        {
+          "accuracy": 0.9445682237246465,
+          "aurc": 0.010002157876374427,
+          "ece_15": 0.07338967999602544,
+          "error_auroc": 0.8966892778963217,
+          "method": "softmax",
+          "nll": 0.25788384675979614
+        },
+        {
+          "accuracy": 0.9445682237246465,
+          "aurc": 0.009796281981238093,
+          "ece_15": 0.018648724015376157,
+          "error_auroc": 0.8983285490666841,
+          "method": "temperature_standard_25",
+          "nll": 0.20796336594189752
+        },
+        {
+          "accuracy": 0.9445682237246465,
+          "aurc": 0.016853975571340704,
+          "ece_15": 0.28561799730029414,
+          "error_auroc": 0.8571106355074796,
+          "method": "sdm_standard_25",
+          "nll": 0.789703905582428
+        },
+        {
+          "accuracy": 0.9445682237246465,
+          "aurc": 0.009803156603499964,
+          "ece_15": 0.019813916277383464,
+          "error_auroc": 0.8982810882847484,
+          "method": "temperature_enlarged_100",
+          "nll": 0.2082182281957694
+        },
+        {
+          "accuracy": 0.9445682237246465,
+          "aurc": 0.008533660689893838,
+          "ece_15": 0.22905651113555317,
+          "error_auroc": 0.9196175281009964,
+          "method": "sdm_enlarged_100",
+          "nll": 0.5888150930404663
+        }
+      ],
+      "seed": 42,
+      "splits": {
+        "enlarged_calibration": 1000,
+        "standard_calibration": 250,
+        "test": 26032,
+        "train_reference": 72007,
+        "validation": 250
+      },
+      "test_correct": 24589,
+      "test_exact_development_pixel_matches": 0
+    }
+  ]
+}

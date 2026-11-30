@@ -13,6 +13,8 @@ Each notebook trains its own ImageNet-pretrained ConvNeXt-Tiny classifier and re
 
 SVHN here is an in-distribution classification experiment. These notebooks do not replace separate SVHN-as-OOD or corrupted-CIFAR evaluations. The MNIST-derived datasets are distinct benchmarks, not alternative splits of one training run. Cross-dataset metric differences also reflect different class counts and task difficulty.
 
+The [one-epoch report](cifar10-svhn-one-epoch.md) publishes verified results from the shorter training protocol.
+
 ## Start a notebook
 
 Use Python 3.12. Activate the training environment containing a compatible PyTorch/torchvision pair, then from the repository root:
@@ -42,7 +44,7 @@ Or execute all cells using the same Python interpreter without a Jupyter kernel:
 python scripts/run_dataset_notebook.py --dataset mnist --mode smoke
 ```
 
-The headless runner saves the same tables and plots externally and leaves notebook outputs cleared. `--dataset` accepts `cifar10`, `mnist`, `fashion_mnist`, `kmnist`, `emnist_balanced`, or `svhn`. It does not launch the other five datasets. Use `--mode benchmark` for a full run.
+The headless runner saves the same tables and plots externally and leaves notebook outputs cleared. `--dataset` accepts `cifar10`, `mnist`, `fashion_mnist`, `kmnist`, `emnist_balanced`, or `svhn`. It does not launch the other five datasets. Use `--mode benchmark` for the full data splits. Training progress is printed every 100 batches by default. Use `--progress-batches 0` to disable the batch counts.
 
 Smoke mode keeps every class but uses only 2 training images, 1 validation image, and nested 1/2 calibration images per class, plus 2 official test examples per class. Training is capped at two batches for a pipeline check. The full-run track names `standard_25` and `enlarged_100` are retained, while the configuration, split manifest and fit diagnostics report the actual smoke sizes. Smoke metrics must not be interpreted as research results.
 
