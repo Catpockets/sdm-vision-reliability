@@ -93,6 +93,21 @@ Data defaults to `~/.cache/sdm-vision-reliability/datasets/<dataset>/`. Results 
 
 Each run saves its split indices, compatible best checkpoint, reference/calibration/test `.npz` outputs with original dataset indices, per-image CSV, comparison/cohort/HR/per-class/selective metric CSVs, fitted-temperature CSV, recall-coverage CSV, PNGs, and metadata with class names, actual split sizes, configuration, upstream commit and package versions. Smoke metadata is labelled `pipeline_check`. Keep all data, weights, outputs and executed notebook copies outside Git.
 
+The calibration archive includes each example's nearest squared distance and
+similarity count aligned with its saved dataset index. The metadata records the reference
+embedding mean and sample standard deviation. Use the saved signals to audit
+the frozen rule on CPU without rerunning the neighbor search.
+
+```bash
+python scripts/audit_id_one_epoch.py --run svhn /path/to/svhn/benchmark \
+  --epochs 20 --data /path/to/cache/datasets --replay-sdm --output /path/to/new-audit.json
+```
+
+Use the actual epoch count from the run. With `--rebuild-neighbors`, the audit
+repeats the calibration search on the recorded backend and checks the results
+against the saved signals. Older archives without saved signals use that
+backend for rule replay.
+
 ## Maintaining parity
 
 The generated notebooks keep notebook 04's metric and SDM code visible for study. Dataset loading/splitting lives in `notebooks/benchmark_datasets.py`. The generator copies source cells only and never edits notebook 04, including its local executed outputs:

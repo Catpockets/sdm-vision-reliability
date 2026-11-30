@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_id_one_epoch import checkpoint_policy, compare_matched_selection, make_baseline, verify_splits
+from audit_id_one_epoch import checkpoint_policy, compare_matched_selection, make_baseline, saved_calibration_signals, verify_splits
 
 
 class IDOneEpochTests(unittest.TestCase):
@@ -60,6 +60,21 @@ class IDOneEpochTests(unittest.TestCase):
                          {"expected_errors": .5, "min_errors": 0, "max_errors": 1})
         self.assertEqual([r["test_exact_count_temperature"]["partial_tie_size"]
                           for r in result["by_predicted_class"]], [2, 0])
+
+    def test_saved_calibration_replay_requires_both_signals_and_valid_counts(self):
+        distances = np.array([0., 1.5], dtype=np.float32)
+        q = np.array([0., 2.], dtype=np.float32)
+        self.assertIsNone(saved_calibration_signals({}, 2, 2))
+        with self.assertRaisesRegex(ValueError, "Incomplete saved calibration signals"):
+            saved_calibration_signals({"q": q}, 2, 2)
+        saved = {"nearest_distance_squared": distances, "q": q}
+        actual_distances, actual_q = saved_calibration_signals(saved, 2, 2)
+        np.testing.assert_array_equal(actual_distances, distances)
+        np.testing.assert_array_equal(actual_q, q)
+        with self.assertRaisesRegex(ValueError, "Invalid saved calibration signals"):
+            saved_calibration_signals(saved, 3, 2)
+        with self.assertRaisesRegex(ValueError, "Invalid saved calibration similarity counts"):
+            saved_calibration_signals(saved, 2, 1)
 
     def test_headless_progress_counts_a_batch_after_the_consumer_finishes(self):
         from run_dataset_notebook import ProgressLoader

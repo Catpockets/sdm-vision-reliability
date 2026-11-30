@@ -225,6 +225,15 @@ class NotebookPipelineTest(unittest.TestCase):
                         np.testing.assert_allclose(y[-1], namespace['metrics_table']['macro_recall'].iloc[0], atol=1e-12)
                     arrays = np.load(run / 'test_outputs.npz')
                     np.testing.assert_array_equal(arrays['dataset_indices'], namespace['test_indices'])
+                    with np.load(run / 'calibration_outputs.npz', allow_pickle=False) as calibration:
+                        np.testing.assert_array_equal(calibration['dataset_indices'], namespace['calibration_100_indices'])
+                        np.testing.assert_array_equal(calibration['nearest_distance_squared'],
+                                                      namespace['calibration_neighbor_distances'][:, 0])
+                        np.testing.assert_array_equal(calibration['q'], namespace['calibration_q_all'])
+                    self.assertEqual(namespace['metadata']['embedding_normalization'], {
+                        'global_mean': float(namespace['embedding_mean']),
+                        'global_sample_std': float(namespace['embedding_std']),
+                    })
                     for temperature in namespace['temperature_table'].itertuples():
                         self.assertLessEqual(temperature.calibration_nll_after, temperature.calibration_nll_before + 1e-12)
 
