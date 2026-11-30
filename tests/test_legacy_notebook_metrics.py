@@ -16,9 +16,15 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-FILES = sorted(p for p in (ROOT / 'notebooks').glob('*.ipynb')
-               if p.name[:2] in {'04', '05', '06', '07', '08', '09', '10'}
-               and 'sdm_calibration_comparison' not in p.name)
+FILES = [ROOT / 'notebooks' / name for name in (
+    '04_cifar100_resnet18_cal100.ipynb',
+    '05_sdm_resnet18_cal100.ipynb',
+    '06_sdm_resnet18_cal100_gated.ipynb',
+    '07_sdm_resnet18_cal100_selected_classes.ipynb',
+    '08_imagenette_resnet18.ipynb',
+    '09_sdm_resnet18_imagenette.ipynb',
+    '10_summary_imagenette_vs_cifar100.ipynb',
+)]
 
 
 def definitions(path):
