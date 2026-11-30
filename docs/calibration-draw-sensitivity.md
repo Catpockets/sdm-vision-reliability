@@ -25,6 +25,8 @@ redraws and 14 of 20 on SVHN. Its cutoff was fitted on calibration at 95%
 observed precision with at least 100 admissions and defines a different
 operating point from the exact test-count comparison.
 
+The [class-specific follow-up](calibration-rule-recovery.md) traces the failed rules and measures how much coverage a separate cutoff for each class recovered.
+
 ## Protocol
 
 For each one-epoch seed-42 ConvNeXt checkpoint, draw 25 examples without

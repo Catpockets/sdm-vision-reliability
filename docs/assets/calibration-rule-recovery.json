@@ -1,0 +1,2055 @@
+{
+  "draw_budgets": [
+    25,
+    50,
+    75
+  ],
+  "results": [
+    {
+      "dataset": "cifar10",
+      "training_seed": 42,
+      "training_epochs": 1,
+      "test_count": 10000,
+      "calibration_pool_count": 1000,
+      "source_artifacts_sha256": {
+        "best_checkpoint.pt": "c715ae7fb3bc85ef36bf9be661150c4eb33c3673121c40654143caf65cdb010b",
+        "split_indices.npz": "ce44778969da19432b50cfc69a0585db9cc5164378aa9ef40c92ddfdb7c68c20",
+        "reference_outputs.npz": "b171933ed693f1a9b6c64180b28ea7314c81d8c2c9c231e463d19451a934b743",
+        "calibration_outputs.npz": "1b6ffb1c440eda7658d9f22992ecf55ef00368884cf5e4b42ca1eb7fe145c688",
+        "test_outputs.npz": "2521e597959403de37daf061b0782c5d30d8ba8298a1fa0d8704cbcb2f1f458d",
+        "experiment_metadata_full.json": "908c23273ce5daeeafb037e393a04b7364c3166df34f685c7224f389094349f4",
+        "test_individual_results_full.csv.gz": "d798ec307ab726628f40c77deabcb4f73634fa72349a50373c746df5e756adb2",
+        "temperature_fits_full.csv": "ce8b3c9a98a9de4e05e905d3e3414f5620accbcec6b6d4e6defa63f15324c748",
+        "test_hr_metrics_full.csv": "bd6f1fff069cc64e88a777ea08f3ccf78d0e3df0ace073bcf4d9d1bf36d1367d",
+        "test_reliability_metrics_full.csv": "65f4eea0731770018fde6635dd593ca9d0d563d4c2963a74e49182249b8591d3"
+      },
+      "class_names": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+      ],
+      "failed_shared_rules": [
+        {
+          "labels_per_class": 25,
+          "draw_seed": 0,
+          "calibration_ids_sha256": "db52b5339f0e167109d6017e68ff378e27592a6d9467ac71de97aa7cb8e32f45",
+          "test_global_temperature": {
+            "threshold": 0.4173318993182278,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9211914539337158,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 100.0,
+              "score_min": 0.9591831564903259,
+              "calibration_support": 22
+            },
+            "7": {
+              "q_prime_min": 12.415140151977539,
+              "score_min": 0.988816499710083,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 40,
+          "test_class_specific": {
+            "admitted": 1525,
+            "correct_admitted": 1524
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 1,
+          "calibration_ids_sha256": "a4448982e9e6b0acd12426c840548372e440026d3d893c1277cc5672d480dd65",
+          "test_global_temperature": {
+            "threshold": 0.7765117955092152,
+            "admitted": 9572,
+            "correct_admitted": 9319
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9001283049583435,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 83.72723388671875,
+              "score_min": 0.9579155445098877,
+              "calibration_support": 22
+            },
+            "7": {
+              "q_prime_min": 215.9453887939453,
+              "score_min": 0.9968945980072021,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 41,
+          "test_class_specific": {
+            "admitted": 1532,
+            "correct_admitted": 1531
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 2,
+          "calibration_ids_sha256": "1b01f240715ae9c27421e35464201bb58cc9a90f7f3dd8a67860b11577866066",
+          "test_global_temperature": {
+            "threshold": 0.49920332442694093,
+            "admitted": 9962,
+            "correct_admitted": 9560
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9338807463645935,
+          "class_specific_gates": {
+            "7": {
+              "q_prime_min": 1.2709816694259644,
+              "score_min": 0.966498851776123,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 21,
+          "test_class_specific": {
+            "admitted": 674,
+            "correct_admitted": 674
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 5,
+          "calibration_ids_sha256": "e691adbcb91e2f07cee5dcd90e49d331f8fa509458edf49c664903319c605833",
+          "test_global_temperature": {
+            "threshold": 0.542957576940494,
+            "admitted": 9925,
+            "correct_admitted": 9536
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9353569746017456,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 16.89937400817871,
+              "score_min": 0.9859058856964111,
+              "calibration_support": 21
+            },
+            "7": {
+              "q_prime_min": 170.91319274902344,
+              "score_min": 0.9838687777519226,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 40,
+          "test_class_specific": {
+            "admitted": 1275,
+            "correct_admitted": 1275
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 7,
+          "calibration_ids_sha256": "cbf6a3793723151b391589d7b2265464085a56e6067c9034936092871441b56e",
+          "test_global_temperature": {
+            "threshold": 0.4120864322845917,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9494699835777283,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 1.59565269947052,
+              "score_min": 0.9761680960655212,
+              "calibration_support": 20
+            },
+            "6": {
+              "q_prime_min": 214.70144653320312,
+              "score_min": 0.9664421677589417,
+              "calibration_support": 21
+            },
+            "7": {
+              "q_prime_min": 7.490347862243652,
+              "score_min": 0.9746185541152954,
+              "calibration_support": 22
+            },
+            "8": {
+              "q_prime_min": 532.7822875976562,
+              "score_min": 0.9635573625564575,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 80,
+          "test_class_specific": {
+            "admitted": 2874,
+            "correct_admitted": 2873
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 8,
+          "calibration_ids_sha256": "e7bf5826a360b1dc0c4f2f4bb9d07eec68191d8043622f802a62cbec080d6bee",
+          "test_global_temperature": {
+            "threshold": 0.5035739796217783,
+            "admitted": 9961,
+            "correct_admitted": 9560
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9414963126182556,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 2.2304229736328125,
+              "score_min": 0.9579155445098877,
+              "calibration_support": 23
+            },
+            "7": {
+              "q_prime_min": 67.49224853515625,
+              "score_min": 0.9970853924751282,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 41,
+          "test_class_specific": {
+            "admitted": 1518,
+            "correct_admitted": 1518
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 10,
+          "calibration_ids_sha256": "96a54b0ca123be07349a3f18e63367217da0e9aa9e8b7517ca1b53d3998c3fb1",
+          "test_global_temperature": {
+            "threshold": 0.4866176840875433,
+            "admitted": 9972,
+            "correct_admitted": 9564
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 7,
+          "best_all_class_lower_tail_score": 0.9087537527084351,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 2.558452606201172,
+              "score_min": 0.9845759868621826,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 21,
+          "test_class_specific": {
+            "admitted": 706,
+            "correct_admitted": 706
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 11,
+          "calibration_ids_sha256": "901a29ee957d2be7d951254837bc362be9d86dcefa2a6c20d93f4378c950387f",
+          "test_global_temperature": {
+            "threshold": 0.8230951278519424,
+            "admitted": 9471,
+            "correct_admitted": 9240
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9390581250190735,
+          "class_specific_gates": {
+            "7": {
+              "q_prime_min": 9.154024124145508,
+              "score_min": 0.9713003039360046,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 20,
+          "test_class_specific": {
+            "admitted": 767,
+            "correct_admitted": 766
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 14,
+          "calibration_ids_sha256": "febdc90857f18385be718a74adf06b0996a792d95a3aa4e7f44d9ea2dc92676c",
+          "test_global_temperature": {
+            "threshold": 0.6456197676044302,
+            "admitted": 9778,
+            "correct_admitted": 9447
+          },
+          "classes_without_any_passing_cutoff": [
+            3
+          ],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.8929683566093445,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 44.53114318847656,
+              "score_min": 0.9772671461105347,
+              "calibration_support": 21
+            },
+            "7": {
+              "q_prime_min": 85.34696197509766,
+              "score_min": 0.9875710010528564,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 41,
+          "test_class_specific": {
+            "admitted": 1521,
+            "correct_admitted": 1520
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 17,
+          "calibration_ids_sha256": "168d52bbf167e24da45c323d515646be008f3fd6971bf114d80f0b43c3d23554",
+          "test_global_temperature": {
+            "threshold": 0.4631170209928368,
+            "admitted": 9981,
+            "correct_admitted": 9570
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9494699835777283,
+          "class_specific_gates": {
+            "7": {
+              "q_prime_min": 41.09639358520508,
+              "score_min": 0.9746185541152954,
+              "calibration_support": 22
+            },
+            "8": {
+              "q_prime_min": 154.61019897460938,
+              "score_min": 0.968336284160614,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 40,
+          "test_class_specific": {
+            "admitted": 1392,
+            "correct_admitted": 1390
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 18,
+          "calibration_ids_sha256": "6cc5bfa06f2ba37ac3496a0210750f8c76e785c1d5791355eedd616ab38ec859",
+          "test_global_temperature": {
+            "threshold": 0.4945375823194856,
+            "admitted": 9971,
+            "correct_admitted": 9563
+          },
+          "classes_without_any_passing_cutoff": [
+            5
+          ],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.8712990283966064,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 12.827339172363281,
+              "score_min": 0.9751392602920532,
+              "calibration_support": 23
+            }
+          },
+          "calibration_class_specific_admitted": 22,
+          "test_class_specific": {
+            "admitted": 719,
+            "correct_admitted": 719
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 23,
+          "calibration_ids_sha256": "28b4c854d0d1972df901abf49605d1fa0ca4b581da72a03da2be35cd030cc14d",
+          "test_global_temperature": {
+            "threshold": 0.4940826166272921,
+            "admitted": 9971,
+            "correct_admitted": 9563
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 7,
+          "best_all_class_lower_tail_score": 0.8712990283966064,
+          "class_specific_gates": {
+            "7": {
+              "q_prime_min": 81.05760955810547,
+              "score_min": 0.9558914303779602,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 21,
+          "test_class_specific": {
+            "admitted": 661,
+            "correct_admitted": 661
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 24,
+          "calibration_ids_sha256": "26891363cdd56d47faababae36d341fb6efa27355e1bee460fa928f909d2ca40",
+          "test_global_temperature": {
+            "threshold": 0.40873038429597264,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9179851412773132,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 2.2286601066589355,
+              "score_min": 0.9829114675521851,
+              "calibration_support": 21
+            },
+            "7": {
+              "q_prime_min": 2.1065807342529297,
+              "score_min": 0.9826358556747437,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 40,
+          "test_class_specific": {
+            "admitted": 1593,
+            "correct_admitted": 1591
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 25,
+          "calibration_ids_sha256": "b9a446b6a12438f967400475ef90443284817ad1246f95a521a5539e3e04dcce",
+          "test_global_temperature": {
+            "threshold": 0.49381141882487484,
+            "admitted": 9972,
+            "correct_admitted": 9564
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.912382185459137,
+          "class_specific_gates": {
+            "7": {
+              "q_prime_min": 13.572709083557129,
+              "score_min": 0.9554729461669922,
+              "calibration_support": 23
+            }
+          },
+          "calibration_class_specific_admitted": 22,
+          "test_class_specific": {
+            "admitted": 762,
+            "correct_admitted": 761
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 2,
+          "calibration_ids_sha256": "5e0f072e7dbe826370f1f14eb67671fecef8fecd4f1123eebc6697d553c553f1",
+          "test_global_temperature": {
+            "threshold": 0.4102518574345197,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9373854398727417,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 100.0,
+              "score_min": 0.9523735642433167,
+              "calibration_support": 41
+            },
+            "2": {
+              "q_prime_min": 1477.2113037109375,
+              "score_min": 0.9572192430496216,
+              "calibration_support": 26
+            },
+            "4": {
+              "q_prime_min": 1382.04345703125,
+              "score_min": 0.954841136932373,
+              "calibration_support": 21
+            },
+            "6": {
+              "q_prime_min": 1037.0,
+              "score_min": 0.9530174136161804,
+              "calibration_support": 27
+            },
+            "7": {
+              "q_prime_min": 95.88837432861328,
+              "score_min": 0.9613664746284485,
+              "calibration_support": 43
+            },
+            "8": {
+              "q_prime_min": 1716.0,
+              "score_min": 0.9541401863098145,
+              "calibration_support": 27
+            },
+            "9": {
+              "q_prime_min": 2391.3525390625,
+              "score_min": 0.9523748159408569,
+              "calibration_support": 33
+            }
+          },
+          "calibration_class_specific_admitted": 209,
+          "test_class_specific": {
+            "admitted": 3804,
+            "correct_admitted": 3801
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 5,
+          "calibration_ids_sha256": "45e158b5553fa062b3c9b5880cf8198ef27458259fdd963649a47ebea4919572",
+          "test_global_temperature": {
+            "threshold": 0.4473960435421785,
+            "admitted": 9986,
+            "correct_admitted": 9571
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 8,
+          "best_all_class_lower_tail_score": 0.9359287023544312,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 308.98236083984375,
+              "score_min": 0.9871224164962769,
+              "calibration_support": 43
+            },
+            "2": {
+              "q_prime_min": 1018.5067138671875,
+              "score_min": 0.9664217829704285,
+              "calibration_support": 20
+            },
+            "4": {
+              "q_prime_min": 996.6974487304688,
+              "score_min": 0.9748677015304565,
+              "calibration_support": 24
+            },
+            "6": {
+              "q_prime_min": 539.4478759765625,
+              "score_min": 0.9558549523353577,
+              "calibration_support": 30
+            },
+            "7": {
+              "q_prime_min": 661.5360107421875,
+              "score_min": 0.979206919670105,
+              "calibration_support": 33
+            },
+            "8": {
+              "q_prime_min": 1800.0,
+              "score_min": 0.9676846861839294,
+              "calibration_support": 23
+            },
+            "9": {
+              "q_prime_min": 2207.3916015625,
+              "score_min": 0.9690746665000916,
+              "calibration_support": 28
+            }
+          },
+          "calibration_class_specific_admitted": 193,
+          "test_class_specific": {
+            "admitted": 3405,
+            "correct_admitted": 3403
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 7,
+          "calibration_ids_sha256": "7285bf586d7f0e5ae66a96975648faf368d0919472096a8093d880ceb4e75932",
+          "test_global_temperature": {
+            "threshold": 0.4162950066799273,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9497897028923035,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 2104.0,
+              "score_min": 0.9548845291137695,
+              "calibration_support": 20
+            },
+            "1": {
+              "q_prime_min": 11.189705848693848,
+              "score_min": 0.9591831564903259,
+              "calibration_support": 42
+            },
+            "2": {
+              "q_prime_min": 791.3313598632812,
+              "score_min": 0.9755115509033203,
+              "calibration_support": 25
+            },
+            "4": {
+              "q_prime_min": 586.6002197265625,
+              "score_min": 0.9522193670272827,
+              "calibration_support": 28
+            },
+            "6": {
+              "q_prime_min": 1087.0,
+              "score_min": 0.9641868472099304,
+              "calibration_support": 31
+            },
+            "7": {
+              "q_prime_min": 64.7178726196289,
+              "score_min": 0.9637117981910706,
+              "calibration_support": 42
+            },
+            "8": {
+              "q_prime_min": 1481.2362060546875,
+              "score_min": 0.9674448370933533,
+              "calibration_support": 32
+            },
+            "9": {
+              "q_prime_min": 2118.3916015625,
+              "score_min": 0.9519441723823547,
+              "calibration_support": 35
+            }
+          },
+          "calibration_class_specific_admitted": 245,
+          "test_class_specific": {
+            "admitted": 4554,
+            "correct_admitted": 4551
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 10,
+          "calibration_ids_sha256": "1313670fcd58d9219a46f9e50c384804e474bd5ab9c3105dcaaf4982d919a885",
+          "test_global_temperature": {
+            "threshold": 0.48657286658438287,
+            "admitted": 9972,
+            "correct_admitted": 9564
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9381756782531738,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 2247.18310546875,
+              "score_min": 0.9673361778259277,
+              "calibration_support": 21
+            },
+            "1": {
+              "q_prime_min": 244.97921752929688,
+              "score_min": 0.9954901337623596,
+              "calibration_support": 42
+            },
+            "2": {
+              "q_prime_min": 1398.9560546875,
+              "score_min": 0.9518919587135315,
+              "calibration_support": 27
+            },
+            "4": {
+              "q_prime_min": 1127.0,
+              "score_min": 0.9615834951400757,
+              "calibration_support": 24
+            },
+            "6": {
+              "q_prime_min": 1543.1796875,
+              "score_min": 0.9699057340621948,
+              "calibration_support": 28
+            },
+            "7": {
+              "q_prime_min": 55.19329833984375,
+              "score_min": 0.9645815491676331,
+              "calibration_support": 41
+            },
+            "8": {
+              "q_prime_min": 1716.0,
+              "score_min": 0.9581553339958191,
+              "calibration_support": 32
+            },
+            "9": {
+              "q_prime_min": 357.4082336425781,
+              "score_min": 0.9510469436645508,
+              "calibration_support": 37
+            }
+          },
+          "calibration_class_specific_admitted": 242,
+          "test_class_specific": {
+            "admitted": 4648,
+            "correct_admitted": 4645
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 14,
+          "calibration_ids_sha256": "0f21db3e74fb0266e917e43d013366646a732f6847df142ac5214d95687862b2",
+          "test_global_temperature": {
+            "threshold": 0.548289403712758,
+            "admitted": 9903,
+            "correct_admitted": 9527
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9415790438652039,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 63.89881896972656,
+              "score_min": 0.972934365272522,
+              "calibration_support": 44
+            },
+            "2": {
+              "q_prime_min": 560.77392578125,
+              "score_min": 0.9863792657852173,
+              "calibration_support": 26
+            },
+            "4": {
+              "q_prime_min": 1694.0,
+              "score_min": 0.989459753036499,
+              "calibration_support": 20
+            },
+            "6": {
+              "q_prime_min": 511.9105529785156,
+              "score_min": 0.9597001075744629,
+              "calibration_support": 26
+            },
+            "7": {
+              "q_prime_min": 152.4567108154297,
+              "score_min": 0.9754907488822937,
+              "calibration_support": 42
+            },
+            "8": {
+              "q_prime_min": 1426.0,
+              "score_min": 0.9893749952316284,
+              "calibration_support": 28
+            },
+            "9": {
+              "q_prime_min": 327.76422119140625,
+              "score_min": 0.953216552734375,
+              "calibration_support": 35
+            }
+          },
+          "calibration_class_specific_admitted": 212,
+          "test_class_specific": {
+            "admitted": 3967,
+            "correct_admitted": 3964
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 19,
+          "calibration_ids_sha256": "7bfd1b5fae63c9b93671ca37fa178917090d129f4102edee32bec1986217eb99",
+          "test_global_temperature": {
+            "threshold": 0.5012486755093,
+            "admitted": 9961,
+            "correct_admitted": 9560
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9425399303436279,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 733.7501220703125,
+              "score_min": 0.95999675989151,
+              "calibration_support": 36
+            },
+            "2": {
+              "q_prime_min": 1181.0,
+              "score_min": 0.9512596130371094,
+              "calibration_support": 28
+            },
+            "4": {
+              "q_prime_min": 757.7828979492188,
+              "score_min": 0.9655231237411499,
+              "calibration_support": 28
+            },
+            "6": {
+              "q_prime_min": 1102.0,
+              "score_min": 0.957621693611145,
+              "calibration_support": 29
+            },
+            "7": {
+              "q_prime_min": 5.488912105560303,
+              "score_min": 0.9642622470855713,
+              "calibration_support": 42
+            },
+            "8": {
+              "q_prime_min": 1665.0,
+              "score_min": 0.9570257067680359,
+              "calibration_support": 28
+            },
+            "9": {
+              "q_prime_min": 606.39013671875,
+              "score_min": 0.9519441723823547,
+              "calibration_support": 34
+            }
+          },
+          "calibration_class_specific_admitted": 217,
+          "test_class_specific": {
+            "admitted": 4265,
+            "correct_admitted": 4262
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 24,
+          "calibration_ids_sha256": "0c81edbbc2d847152173cb2add8132c27729d64eab34a4fbf79beab781b45ffc",
+          "test_global_temperature": {
+            "threshold": 0.4068952312512029,
+            "admitted": 9989,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9381756782531738,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 2247.18310546875,
+              "score_min": 0.9673361778259277,
+              "calibration_support": 23
+            },
+            "1": {
+              "q_prime_min": 244.97921752929688,
+              "score_min": 0.9806380271911621,
+              "calibration_support": 42
+            },
+            "2": {
+              "q_prime_min": 1409.891357421875,
+              "score_min": 0.9677582383155823,
+              "calibration_support": 26
+            },
+            "4": {
+              "q_prime_min": 758.0315551757812,
+              "score_min": 0.9586151242256165,
+              "calibration_support": 28
+            },
+            "6": {
+              "q_prime_min": 1358.4512939453125,
+              "score_min": 0.9536035060882568,
+              "calibration_support": 34
+            },
+            "7": {
+              "q_prime_min": 21.22894287109375,
+              "score_min": 0.9645815491676331,
+              "calibration_support": 43
+            },
+            "8": {
+              "q_prime_min": 1792.27587890625,
+              "score_min": 0.9599878191947937,
+              "calibration_support": 36
+            },
+            "9": {
+              "q_prime_min": 853.6669921875,
+              "score_min": 0.9555816650390625,
+              "calibration_support": 34
+            }
+          },
+          "calibration_class_specific_admitted": 256,
+          "test_class_specific": {
+            "admitted": 4752,
+            "correct_admitted": 4749
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 8,
+          "calibration_ids_sha256": "5fe327766272783128cc53dee7282e24aaf47a809ab016615da657c3c4787a43",
+          "test_global_temperature": {
+            "threshold": 0.41020135591067186,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9426371455192566,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 1919.0,
+              "score_min": 0.953931987285614,
+              "calibration_support": 35
+            },
+            "1": {
+              "q_prime_min": 13.90129566192627,
+              "score_min": 0.9576675891876221,
+              "calibration_support": 62
+            },
+            "2": {
+              "q_prime_min": 1246.096435546875,
+              "score_min": 0.9602302312850952,
+              "calibration_support": 38
+            },
+            "3": {
+              "q_prime_min": 502.5225524902344,
+              "score_min": 0.9714587926864624,
+              "calibration_support": 20
+            },
+            "4": {
+              "q_prime_min": 403.0,
+              "score_min": 0.9639106392860413,
+              "calibration_support": 40
+            },
+            "6": {
+              "q_prime_min": 717.676513671875,
+              "score_min": 0.9715551137924194,
+              "calibration_support": 51
+            },
+            "7": {
+              "q_prime_min": 58.36555862426758,
+              "score_min": 0.9505176544189453,
+              "calibration_support": 65
+            },
+            "8": {
+              "q_prime_min": 1127.0,
+              "score_min": 0.9519312977790833,
+              "calibration_support": 47
+            },
+            "9": {
+              "q_prime_min": 2452.038818359375,
+              "score_min": 0.9542177319526672,
+              "calibration_support": 52
+            }
+          },
+          "calibration_class_specific_admitted": 393,
+          "test_class_specific": {
+            "admitted": 5021,
+            "correct_admitted": 5018
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 12,
+          "calibration_ids_sha256": "96f9f4da6b3ac872303b2f859da57ec5f64a0577981b71d5e873bbb595a7ab07",
+          "test_global_temperature": {
+            "threshold": 0.46154407444795936,
+            "admitted": 9981,
+            "correct_admitted": 9570
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9389439821243286,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 2048.262451171875,
+              "score_min": 0.9693120718002319,
+              "calibration_support": 28
+            },
+            "1": {
+              "q_prime_min": 175.4269256591797,
+              "score_min": 0.9547045826911926,
+              "calibration_support": 62
+            },
+            "2": {
+              "q_prime_min": 1205.0,
+              "score_min": 0.9574800133705139,
+              "calibration_support": 37
+            },
+            "3": {
+              "q_prime_min": 419.3801574707031,
+              "score_min": 0.9678571820259094,
+              "calibration_support": 23
+            },
+            "4": {
+              "q_prime_min": 733.6715087890625,
+              "score_min": 0.9668680429458618,
+              "calibration_support": 36
+            },
+            "6": {
+              "q_prime_min": 1462.905517578125,
+              "score_min": 0.974204957485199,
+              "calibration_support": 47
+            },
+            "7": {
+              "q_prime_min": 70.56438446044922,
+              "score_min": 0.9803271889686584,
+              "calibration_support": 65
+            },
+            "8": {
+              "q_prime_min": 831.9840698242188,
+              "score_min": 0.9530966877937317,
+              "calibration_support": 49
+            },
+            "9": {
+              "q_prime_min": 2372.0,
+              "score_min": 0.9532740712165833,
+              "calibration_support": 48
+            }
+          },
+          "calibration_class_specific_admitted": 379,
+          "test_class_specific": {
+            "admitted": 4851,
+            "correct_admitted": 4848
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 16,
+          "calibration_ids_sha256": "e2cde992ae4bfe5fca7f3197e406d2030ae00b512ba49b3a1ec1d8d23bc44222",
+          "test_global_temperature": {
+            "threshold": 0.4719467459687985,
+            "admitted": 9979,
+            "correct_admitted": 9569
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9462121725082397,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 1958.7327880859375,
+              "score_min": 0.9569544196128845,
+              "calibration_support": 36
+            },
+            "1": {
+              "q_prime_min": 99.49217987060547,
+              "score_min": 0.9570993185043335,
+              "calibration_support": 65
+            },
+            "2": {
+              "q_prime_min": 702.709716796875,
+              "score_min": 0.9897162318229675,
+              "calibration_support": 41
+            },
+            "4": {
+              "q_prime_min": 765.0192260742188,
+              "score_min": 0.9711219668388367,
+              "calibration_support": 42
+            },
+            "6": {
+              "q_prime_min": 906.4381713867188,
+              "score_min": 0.9739574790000916,
+              "calibration_support": 46
+            },
+            "7": {
+              "q_prime_min": 63.79052734375,
+              "score_min": 0.9523504972457886,
+              "calibration_support": 61
+            },
+            "8": {
+              "q_prime_min": 1344.3922119140625,
+              "score_min": 0.9550468325614929,
+              "calibration_support": 51
+            },
+            "9": {
+              "q_prime_min": 2524.0,
+              "score_min": 0.9571840763092041,
+              "calibration_support": 56
+            }
+          },
+          "calibration_class_specific_admitted": 381,
+          "test_class_specific": {
+            "admitted": 4795,
+            "correct_admitted": 4790
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 17,
+          "calibration_ids_sha256": "89b8be53e589a2ec62ff7fc7fda9a83e5e1498b406e3202e8b6f6baedcdd7212",
+          "test_global_temperature": {
+            "threshold": 0.4478847983997224,
+            "admitted": 9986,
+            "correct_admitted": 9571
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9433614015579224,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 2024.61962890625,
+              "score_min": 0.979952871799469,
+              "calibration_support": 34
+            },
+            "1": {
+              "q_prime_min": 55.731590270996094,
+              "score_min": 0.9649178385734558,
+              "calibration_support": 65
+            },
+            "2": {
+              "q_prime_min": 1099.9593505859375,
+              "score_min": 0.9960447549819946,
+              "calibration_support": 42
+            },
+            "3": {
+              "q_prime_min": 735.0,
+              "score_min": 0.9899939894676208,
+              "calibration_support": 20
+            },
+            "4": {
+              "q_prime_min": 649.1870727539062,
+              "score_min": 0.9525074362754822,
+              "calibration_support": 38
+            },
+            "6": {
+              "q_prime_min": 822.210693359375,
+              "score_min": 0.9507840275764465,
+              "calibration_support": 52
+            },
+            "7": {
+              "q_prime_min": 58.68619155883789,
+              "score_min": 0.9523504972457886,
+              "calibration_support": 62
+            },
+            "8": {
+              "q_prime_min": 1534.755615234375,
+              "score_min": 0.9550468325614929,
+              "calibration_support": 51
+            },
+            "9": {
+              "q_prime_min": 2524.0,
+              "score_min": 0.9847078323364258,
+              "calibration_support": 45
+            }
+          },
+          "calibration_class_specific_admitted": 392,
+          "test_class_specific": {
+            "admitted": 4941,
+            "correct_admitted": 4937
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 25,
+          "calibration_ids_sha256": "9d0bbae908889b138ab0bf9afad49c0e6dcb73d90b2c5d0f49688763f9a275fa",
+          "test_global_temperature": {
+            "threshold": 0.41215526125751334,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9462121725082397,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 1607.0,
+              "score_min": 0.9569544196128845,
+              "calibration_support": 37
+            },
+            "1": {
+              "q_prime_min": 387.043701171875,
+              "score_min": 0.9605181217193604,
+              "calibration_support": 63
+            },
+            "2": {
+              "q_prime_min": 1102.0,
+              "score_min": 0.962875485420227,
+              "calibration_support": 42
+            },
+            "4": {
+              "q_prime_min": 645.0867919921875,
+              "score_min": 0.9574121832847595,
+              "calibration_support": 40
+            },
+            "6": {
+              "q_prime_min": 1321.0050048828125,
+              "score_min": 0.9507840275764465,
+              "calibration_support": 43
+            },
+            "7": {
+              "q_prime_min": 9.47286319732666,
+              "score_min": 0.9537230134010315,
+              "calibration_support": 65
+            },
+            "8": {
+              "q_prime_min": 1300.328125,
+              "score_min": 0.9590409994125366,
+              "calibration_support": 50
+            },
+            "9": {
+              "q_prime_min": 2524.0,
+              "score_min": 0.9592085480690002,
+              "calibration_support": 52
+            }
+          },
+          "calibration_class_specific_admitted": 375,
+          "test_class_specific": {
+            "admitted": 4726,
+            "correct_admitted": 4723
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 75,
+          "draw_seed": 27,
+          "calibration_ids_sha256": "45d07280cc31cc71d965d568178bfc87232edecd0d317faeb66214cc00ccb282",
+          "test_global_temperature": {
+            "threshold": 0.4149754956050779,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9462121725082397,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 1952.366943359375,
+              "score_min": 0.9569544196128845,
+              "calibration_support": 31
+            },
+            "1": {
+              "q_prime_min": 273.8914794921875,
+              "score_min": 0.9763003587722778,
+              "calibration_support": 64
+            },
+            "2": {
+              "q_prime_min": 1032.3216552734375,
+              "score_min": 0.9513100385665894,
+              "calibration_support": 43
+            },
+            "4": {
+              "q_prime_min": 442.935546875,
+              "score_min": 0.9711219668388367,
+              "calibration_support": 42
+            },
+            "6": {
+              "q_prime_min": 1328.1221923828125,
+              "score_min": 0.9507840275764465,
+              "calibration_support": 47
+            },
+            "7": {
+              "q_prime_min": 46.76233673095703,
+              "score_min": 0.9523504972457886,
+              "calibration_support": 64
+            },
+            "8": {
+              "q_prime_min": 1344.3922119140625,
+              "score_min": 0.9550468325614929,
+              "calibration_support": 53
+            },
+            "9": {
+              "q_prime_min": 2524.0,
+              "score_min": 0.9592085480690002,
+              "calibration_support": 55
+            }
+          },
+          "calibration_class_specific_admitted": 382,
+          "test_class_specific": {
+            "admitted": 4805,
+            "correct_admitted": 4801
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "svhn",
+      "training_seed": 42,
+      "training_epochs": 1,
+      "test_count": 26032,
+      "calibration_pool_count": 1000,
+      "source_artifacts_sha256": {
+        "best_checkpoint.pt": "687d95ea573c9b0f9365a6f59bb16fe3cdb84116b59bcf7d00e8f21e16dcecdf",
+        "split_indices.npz": "818ecaed999c564fdd0891b8477b4fad2aa0913f94f0cf7d88ab3d996aed46d5",
+        "reference_outputs.npz": "24febf36c69e92bc51b1e6218fe16ce5c751c98f066833b939a1c8ae93f28212",
+        "calibration_outputs.npz": "ec2c3d6b4b62fa11e2c3651d01d872f502a8ae6d2c21cf5b62c522b29dc69a2b",
+        "test_outputs.npz": "1dab1a9822df1315061ef39d8423e23ff1f31af665077fe11dc20a5c45db558d",
+        "experiment_metadata_full.json": "2a6d22098d07db502824a0c7608e137101e4a7226c76e06f6d571e0dfc72757a",
+        "test_individual_results_full.csv.gz": "387a2a139947e139f6bdd1b7135ecd722d48e8854986cf97ebaba192dee62994",
+        "temperature_fits_full.csv": "87b58cc240f229c7d0de7f9f9da5ff6b8dc64d52afe5b80d2353ed82088d911e",
+        "test_hr_metrics_full.csv": "21977d00ba161ec66de641dfa0e32510610230bb5a9a8970c3a90b689e416037",
+        "test_reliability_metrics_full.csv": "be9680dadbfbf5751d1c98035af8e49cc8e69caaec1a334a73e53378b3c91e7f"
+      },
+      "class_names": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "failed_shared_rules": [
+        {
+          "labels_per_class": 25,
+          "draw_seed": 0,
+          "calibration_ids_sha256": "c2371c85b35141658983220393b9d04049535fd6e582e96afc211639c2f0292a",
+          "test_global_temperature": {
+            "threshold": 0.6043202942234458,
+            "admitted": 25364,
+            "correct_admitted": 24270
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9467328786849976,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 3.9667911529541016,
+              "score_min": 0.9857161641120911,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1571,
+            "correct_admitted": 1564
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 3,
+          "calibration_ids_sha256": "78b592111b7329787ed163b25b69f1e5b3089dc1bdf0f42a10a9241a4c6ef89c",
+          "test_global_temperature": {
+            "threshold": 0.6780401065162751,
+            "admitted": 25127,
+            "correct_admitted": 24133
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9371032118797302,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 5.450482368469238,
+              "score_min": 0.9804352521896362,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1569,
+            "correct_admitted": 1562
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 4,
+          "calibration_ids_sha256": "568140df9b5ef7a65589fc5c59e45fe7d4341dcf8ba409c80baff3429c0238ec",
+          "test_global_temperature": {
+            "threshold": 0.6524509321197323,
+            "admitted": 25296,
+            "correct_admitted": 24232
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9497620463371277,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 5,
+          "calibration_ids_sha256": "ede62b5374b433c4e6774f054ba598c832e5cf9e93128af522bceb19809c9e73",
+          "test_global_temperature": {
+            "threshold": 0.38561128580823634,
+            "admitted": 25982,
+            "correct_admitted": 24574
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9311781525611877,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 8,
+          "calibration_ids_sha256": "e8a11a66af33311b55f178aaff656b481b28636cd5e533765423220248581735",
+          "test_global_temperature": {
+            "threshold": 0.2766189727134589,
+            "admitted": 26031,
+            "correct_admitted": 24589
+          },
+          "classes_without_any_passing_cutoff": [
+            4
+          ],
+          "most_classes_passing_together": 7,
+          "best_all_class_lower_tail_score": 0.9124197363853455,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 1.5059658288955688,
+              "score_min": 0.9806768894195557,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 21,
+          "test_class_specific": {
+            "admitted": 1293,
+            "correct_admitted": 1288
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 13,
+          "calibration_ids_sha256": "c94597635ce9dde2e32235f4e46ab6113b018a953611dccf86404f940d2813cf",
+          "test_global_temperature": {
+            "threshold": 0.782486098546818,
+            "admitted": 24633,
+            "correct_admitted": 23822
+          },
+          "classes_without_any_passing_cutoff": [
+            2
+          ],
+          "most_classes_passing_together": 7,
+          "best_all_class_lower_tail_score": 0.8909477591514587,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 14,
+          "calibration_ids_sha256": "f0928fb8232e3350828f925b836c2a8288a20b861cc198ed4e877b5ea754aa97",
+          "test_global_temperature": {
+            "threshold": 0.7859252010723928,
+            "admitted": 24450,
+            "correct_admitted": 23713
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.8996507525444031,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 15,
+          "calibration_ids_sha256": "f6ba94af8e24af09b2d71c3c266dbd7fe3c6cf155b6d216f16a707b3eb76af17",
+          "test_global_temperature": {
+            "threshold": 0.6143325373498603,
+            "admitted": 25401,
+            "correct_admitted": 24294
+          },
+          "classes_without_any_passing_cutoff": [
+            2
+          ],
+          "most_classes_passing_together": 8,
+          "best_all_class_lower_tail_score": 0.9311781525611877,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 1.495611548423767,
+              "score_min": 0.952353298664093,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1651,
+            "correct_admitted": 1645
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 18,
+          "calibration_ids_sha256": "b3a2d0e5a2dc47509e85b6279f42940c41bf689fda96bc22250111773e23cf8f",
+          "test_global_temperature": {
+            "threshold": 0.5004171865252032,
+            "admitted": 25804,
+            "correct_admitted": 24496
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.8723564147949219,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 20,
+          "calibration_ids_sha256": "842f7b3882399783d475c8c1216977210600581c6e288027ffe26e958bf5d33f",
+          "test_global_temperature": {
+            "threshold": 0.7752639220587282,
+            "admitted": 24625,
+            "correct_admitted": 23817
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9497620463371277,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 1.4531984329223633,
+              "score_min": 0.9653214812278748,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 20,
+          "test_class_specific": {
+            "admitted": 1532,
+            "correct_admitted": 1526
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 22,
+          "calibration_ids_sha256": "d5f530040510ac4d7a1dce8a4c00668ac5f0e7afd5663f2d3d0eb5d60dbcd6d3",
+          "test_global_temperature": {
+            "threshold": 0.38043555847136823,
+            "admitted": 25986,
+            "correct_admitted": 24575
+          },
+          "classes_without_any_passing_cutoff": [
+            2,
+            5
+          ],
+          "most_classes_passing_together": 7,
+          "best_all_class_lower_tail_score": 0.10000000149011612,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 42.94610595703125,
+              "score_min": 0.966108500957489,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1108,
+            "correct_admitted": 1105
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 23,
+          "calibration_ids_sha256": "5ecb55efd49d7ba5c7f840c35dbe2af6e123c3ade63f601959c69a6c55ef1ccd",
+          "test_global_temperature": {
+            "threshold": 0.7252205520645506,
+            "admitted": 24885,
+            "correct_admitted": 23993
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9161064624786377,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 6.280228614807129,
+              "score_min": 0.9964392781257629,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1404,
+            "correct_admitted": 1400
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 24,
+          "calibration_ids_sha256": "ca2c6905be49759a6aef0dfd418202072acfe89deddbb9e2a4914307d25eee14",
+          "test_global_temperature": {
+            "threshold": 0.7400971992690152,
+            "admitted": 24871,
+            "correct_admitted": 23984
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9489925503730774,
+          "class_specific_gates": {},
+          "calibration_class_specific_admitted": 0,
+          "test_class_specific": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 28,
+          "calibration_ids_sha256": "8785d154cac33997ae1d13cb7c1e1616eed89c2f39c05d88428aaa0e3804f755",
+          "test_global_temperature": {
+            "threshold": 0.7787650383567197,
+            "admitted": 24551,
+            "correct_admitted": 23765
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9468474388122559,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 15.698640823364258,
+              "score_min": 0.9655492901802063,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 1462,
+            "correct_admitted": 1457
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        {
+          "labels_per_class": 25,
+          "draw_seed": 29,
+          "calibration_ids_sha256": "5d72e3e8f1318847c542f346419f90bea9b581648dff477548f8c55e8029e37c",
+          "test_global_temperature": {
+            "threshold": 0.6050983080080681,
+            "admitted": 25415,
+            "correct_admitted": 24301
+          },
+          "classes_without_any_passing_cutoff": [
+            5
+          ],
+          "most_classes_passing_together": 8,
+          "best_all_class_lower_tail_score": 0.9124197363853455,
+          "class_specific_gates": {
+            "1": {
+              "q_prime_min": 60.62278366088867,
+              "score_min": 0.9591893553733826,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 19,
+          "test_class_specific": {
+            "admitted": 2153,
+            "correct_admitted": 2149
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 4,
+          "calibration_ids_sha256": "7a067eca4e58481436682a0e74fefc86b2bbc46fa1db1613e3374d4b7e562b93",
+          "test_global_temperature": {
+            "threshold": 0.6395324311567246,
+            "admitted": 25301,
+            "correct_admitted": 24236
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9373335242271423,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 74.81944274902344,
+              "score_min": 0.9585161209106445,
+              "calibration_support": 33
+            },
+            "1": {
+              "q_prime_min": 340.0,
+              "score_min": 0.9575894474983215,
+              "calibration_support": 20
+            },
+            "3": {
+              "q_prime_min": 26.660354614257812,
+              "score_min": 0.9825184345245361,
+              "calibration_support": 34
+            },
+            "9": {
+              "q_prime_min": 98.61817169189453,
+              "score_min": 0.9689490795135498,
+              "calibration_support": 20
+            }
+          },
+          "calibration_class_specific_admitted": 103,
+          "test_class_specific": {
+            "admitted": 4548,
+            "correct_admitted": 4531
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 26.0,
+            "min_errors": 26,
+            "max_errors": 26
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 5,
+          "calibration_ids_sha256": "96866270f4eb13c88e1654b6e5f2f7198bdcffa2b161fc3998e5285729d359fe",
+          "test_global_temperature": {
+            "threshold": 0.3755473044374347,
+            "admitted": 25986,
+            "correct_admitted": 24575
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9383670091629028,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 60.62278366088867,
+              "score_min": 0.9806546568870544,
+              "calibration_support": 30
+            },
+            "1": {
+              "q_prime_min": 139.069091796875,
+              "score_min": 0.9512798190116882,
+              "calibration_support": 25
+            },
+            "3": {
+              "q_prime_min": 20.19912338256836,
+              "score_min": 0.9817730784416199,
+              "calibration_support": 36
+            },
+            "4": {
+              "q_prime_min": 287.0,
+              "score_min": 0.9775763154029846,
+              "calibration_support": 20
+            },
+            "5": {
+              "q_prime_min": 68.51709747314453,
+              "score_min": 0.9500349164009094,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 129,
+          "test_class_specific": {
+            "admitted": 5763,
+            "correct_admitted": 5744
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 31.0,
+            "min_errors": 31,
+            "max_errors": 31
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 14,
+          "calibration_ids_sha256": "2f57ffbccee95d0f04f332cfccbea23dd687af64eaa43a4697921fc1a0cfd30d",
+          "test_global_temperature": {
+            "threshold": 0.7317029405910538,
+            "admitted": 24869,
+            "correct_admitted": 23983
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.8909965753555298,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 64.99378967285156,
+              "score_min": 0.9925238490104675,
+              "calibration_support": 32
+            },
+            "1": {
+              "q_prime_min": 70.0,
+              "score_min": 0.9856333136558533,
+              "calibration_support": 28
+            },
+            "3": {
+              "q_prime_min": 6.0,
+              "score_min": 0.9695408344268799,
+              "calibration_support": 37
+            },
+            "6": {
+              "q_prime_min": 61.08662033081055,
+              "score_min": 0.9507744908332825,
+              "calibration_support": 29
+            },
+            "8": {
+              "q_prime_min": 86.40436553955078,
+              "score_min": 0.9634225964546204,
+              "calibration_support": 22
+            }
+          },
+          "calibration_class_specific_admitted": 144,
+          "test_class_specific": {
+            "admitted": 6387,
+            "correct_admitted": 6367
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 32.0,
+            "min_errors": 32,
+            "max_errors": 32
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 19,
+          "calibration_ids_sha256": "89ffcecbea7304e8d02775c2f738a9daff3426c1ed5ad00c6f2226e15bc9b45a",
+          "test_global_temperature": {
+            "threshold": 0.6698905168693962,
+            "admitted": 25134,
+            "correct_admitted": 24136
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 9,
+          "best_all_class_lower_tail_score": 0.9373335242271423,
+          "class_specific_gates": {
+            "0": {
+              "q_prime_min": 62.12811279296875,
+              "score_min": 0.9527691006660461,
+              "calibration_support": 34
+            },
+            "1": {
+              "q_prime_min": 20.7484188079834,
+              "score_min": 0.9539118409156799,
+              "calibration_support": 35
+            },
+            "3": {
+              "q_prime_min": 25.78802490234375,
+              "score_min": 0.9759053587913513,
+              "calibration_support": 35
+            },
+            "4": {
+              "q_prime_min": 346.2261962890625,
+              "score_min": 0.9847474098205566,
+              "calibration_support": 20
+            },
+            "6": {
+              "q_prime_min": 113.24288177490234,
+              "score_min": 0.9766824245452881,
+              "calibration_support": 25
+            },
+            "8": {
+              "q_prime_min": 127.5622329711914,
+              "score_min": 0.9800477623939514,
+              "calibration_support": 24
+            },
+            "9": {
+              "q_prime_min": 158.0,
+              "score_min": 0.9559016823768616,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 188,
+          "test_class_specific": {
+            "admitted": 8219,
+            "correct_admitted": 8187
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 43.0,
+            "min_errors": 43,
+            "max_errors": 43
+          }
+        },
+        {
+          "labels_per_class": 50,
+          "draw_seed": 22,
+          "calibration_ids_sha256": "72d03189ec2e80679e94ec991cf39c53b2a451ef76552b4565100b20a69eb81c",
+          "test_global_temperature": {
+            "threshold": 0.4722459712065223,
+            "admitted": 25868,
+            "correct_admitted": 24526
+          },
+          "classes_without_any_passing_cutoff": [],
+          "most_classes_passing_together": 8,
+          "best_all_class_lower_tail_score": 0.9085155129432678,
+          "class_specific_gates": {
+            "3": {
+              "q_prime_min": 56.55076599121094,
+              "score_min": 0.9723718166351318,
+              "calibration_support": 36
+            },
+            "4": {
+              "q_prime_min": 350.1919860839844,
+              "score_min": 0.9592422246932983,
+              "calibration_support": 21
+            }
+          },
+          "calibration_class_specific_admitted": 55,
+          "test_class_specific": {
+            "admitted": 1815,
+            "correct_admitted": 1808
+          },
+          "test_exact_count_temperature": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        }
+      ]
+    }
+  ],
+  "minimum_class_specific_support": 20
+}

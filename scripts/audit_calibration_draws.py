@@ -8,11 +8,13 @@ from pathlib import Path
 import numpy as np
 
 from audit_id_one_epoch import audit, compare_matched_selection, fit_sdm_rule, make_baseline, read_csv
-from evaluate_class_local_sdm import match_by_predicted_class
+from audit_subset_sdm_regions import cutoff_candidates
+from evaluate_class_local_sdm import local_admitted, local_gates, match_by_predicted_class
 from shift_metrics import metric_functions
 
 DRAW_SEEDS = tuple(range(30))
 DRAW_BUDGETS = (25, 50, 75)
+MIN_LOCAL_SUPPORT = 20
 
 
 def balanced_draws(labels, seed):
@@ -24,9 +26,26 @@ def balanced_draws(labels, seed):
     return {budget: np.sort(np.concatenate([ids[:budget] for ids in ordered])) for budget in DRAW_BUDGETS}
 
 
-def evaluate_draw(namespace, calibration, test, positions, seed):
+def describe_infeasibility(candidates, classes):
+    if any(candidate["passing_classes"] == classes for candidate in candidates):
+        raise ValueError("Found a shared cutoff in a draw marked infeasible")
+    never_passed = [label for label in range(classes) if not any(
+        row["classes"][label]["status"] == "pass" for row in candidates
+    )]
+    joint_floors = [min(item["lower_tail_score"] for item in row["classes"]) for row in candidates
+                    if all(item["retained"] for item in row["classes"])]
+    return {
+        "classes_without_any_passing_cutoff": never_passed,
+        "most_classes_passing_together": max((row["passing_classes"] for row in candidates), default=0),
+        "best_all_class_lower_tail_score": max(joint_floors, default=None),
+    }
+
+
+def evaluate_draw(namespace, calibration, test, positions, seed, *, diagnose_rules=False):
     cal = {key: values[positions] for key, values in calibration.items()}
-    cdfs, region, cal_admitted = fit_sdm_rule(namespace, cal, cal["nearest_distance_squared"], cal["q"])
+    cdfs, region, cal_admitted, cal_probabilities, cal_q_prime = fit_sdm_rule(
+        namespace, cal, cal["nearest_distance_squared"], cal["q"],
+    )
     temperature = namespace["fit_temperature"](cal["logits"], cal["targets"])["temperature"]
     temperature_probability = namespace["temperature_probabilities"]
     cal_predictions, test_predictions = cal["predictions"], test["predictions"]
@@ -50,6 +69,23 @@ def evaluate_draw(namespace, calibration, test, positions, seed):
         "test_global_temperature": make_baseline(cal, test, temperature, namespace),
         **{key: value for key, value in comparison.items() if key != "by_predicted_class"},
     }
+    if diagnose_rules and not region["found"]:
+        classes = cal["logits"].shape[1]
+        candidates = list(cutoff_candidates(cal_probabilities, cal_q_prime, cal["targets"],
+                                            namespace["TARGET_ALPHA"], namespace["upstream_empirical_quantile"]))
+        gates = local_gates(candidates, classes, MIN_LOCAL_SUPPORT)
+        local_cal = local_admitted(cal_predictions, cal_q_prime, cal_probabilities[cal_pos, cal_predictions], gates)
+        local_test = local_admitted(test_predictions, q_prime, probabilities[test_pos, test_predictions], gates)
+        local_matches = match_by_predicted_class(cal_predictions, cal_confidence, local_cal, classes)
+        local_comparison = compare_matched_selection(test_predictions, test_predictions == test["targets"],
+                                                     test_confidence, local_test, local_matches)
+        result["failure_analysis"] = {
+            **describe_infeasibility(candidates, classes),
+            "class_specific_gates": {str(label): gate for label, gate in enumerate(gates) if gate is not None},
+            "calibration_class_specific_admitted": int(local_cal.sum()),
+            "test_class_specific": local_comparison["test_sdm"],
+            "test_exact_count_temperature": local_comparison["test_exact_count_temperature"],
+        }
     return result, admitted
 
 
@@ -80,7 +116,7 @@ def summarize_draws(draws):
     }
 
 
-def run(root, data, dataset):
+def run(root, data, dataset, *, diagnose_rules=False):
     with np.load(root / "calibration_outputs.npz", allow_pickle=False) as exported:
         keys = ("logits", "targets", "predictions", "dataset_indices", "nearest_distance_squared", "q")
         if not set(keys) <= set(exported.files):
@@ -108,15 +144,30 @@ def run(root, data, dataset):
     draws = {budget: [] for budget in DRAW_BUDGETS}
     for seed in DRAW_SEEDS:
         for budget, ids in balanced_draws(calibration["targets"], seed).items():
-            result, _ = evaluate_draw(namespace, calibration, test, ids, seed)
+            result, _ = evaluate_draw(namespace, calibration, test, ids, seed, diagnose_rules=diagnose_rules)
             draws[budget].append(result)
-    return {
+    result = {
         "dataset": dataset,
         "training_seed": original["seed"],
         "training_epochs": original["epochs"],
         "test_count": original["splits"]["test"],
         "calibration_pool_count": original["splits"]["enlarged_calibration"],
         "source_artifacts_sha256": original["artifacts"],
+    }
+    if diagnose_rules:
+        metadata = json.loads((root / "experiment_metadata_full.json").read_text())
+        return {
+            **result,
+            "class_names": metadata["class_names"],
+            "failed_shared_rules": [
+                {"labels_per_class": budget, "draw_seed": row["draw_seed"],
+                 "calibration_ids_sha256": row["calibration_ids_sha256"],
+                 "test_global_temperature": row["test_global_temperature"], **row["failure_analysis"]}
+                for budget, rows in draws.items() for row in rows if "failure_analysis" in row
+            ],
+        }
+    return {
+        **result,
         "original_calibrations": references,
         "redraws_by_labels_per_class": {
             str(budget): {"summary": summarize_draws(results), "draws": results}
@@ -131,10 +182,16 @@ def main():
     parser.add_argument("--svhn", required=True, type=Path)
     parser.add_argument("--data", required=True, type=Path, help="Directory containing the official dataset roots")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--diagnose-rules", action="store_true",
+                        help="Analyze failed shared SDM rules and class-specific recovery.")
     args = parser.parse_args()
-    results = [run(root, args.data, dataset) for dataset, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
+    results = [run(root, args.data, dataset, diagnose_rules=args.diagnose_rules)
+               for dataset, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
+    report = {"draw_budgets": list(DRAW_BUDGETS), "results": results}
+    if args.diagnose_rules:
+        report["minimum_class_specific_support"] = MIN_LOCAL_SUPPORT
     with args.output.open("x") as stream:
-        json.dump({"draw_budgets": list(DRAW_BUDGETS), "results": results}, stream, indent=2, allow_nan=False)
+        json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
 
 
