@@ -669,6 +669,14 @@ temperature thresholds that matched every class count on calibration admitted
 148–940 more predictions on test. Results use one training seed.
 [Coverage-matched analysis](https://github.com/Catpockets/sdm-vision-reliability/blob/d3309e48382ece7655c55b6d17187c253261466e/docs/cifar10-svhn-matched-coverage.md)
 
+Applying the same test-count comparison to the archived 20-epoch runs yielded
+four nonempty comparisons. MNIST and KMNIST tied temperature softmax on errors
+at both calibration budgets. Fashion-MNIST and EMNIST Balanced had zero frozen
+SDM admissions at both budgets. The CIFAR-10 and SVHN result therefore varies
+across tasks. These runs used one training seed per dataset and different
+training budgets across datasets.
+[Archived comparisons](https://github.com/Catpockets/sdm-vision-reliability/blob/3b95a748b8a8f1e3d96ffe609c1523ae5a726db4/docs/archived-matched-coverage.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
