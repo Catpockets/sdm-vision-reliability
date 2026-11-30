@@ -98,11 +98,14 @@ def audit(root, data, dataset):
     verify_close(history[0]["validation"]["top1_accuracy"], metadata["best_validation_accuracy"], "validation")
 
     spec = DATASETS[dataset]
-    labels = [np.asarray(load_dataset(spec, data, train=train, transform=None, download=False).targets)
-              for train in (True, False)]
-    if tuple(len(values) for values in labels) != (train_n, test_n):
+    development, official_test = (load_dataset(spec, data, train=train, transform=None, download=False)
+                                  for train in (True, False))
+    train_labels, labels = (np.asarray(dataset_.targets) for dataset_ in (development, official_test))
+    if (len(train_labels), len(labels)) != (train_n, test_n):
         raise ValueError(f"Unexpected official source size for {dataset}")
-    train_labels, labels = labels
+    seen = {image.tobytes() for image in development.data}
+    exact_pixel_matches = sum(image.tobytes() in seen for image in official_test.data)
+    del development, official_test, seen
     with np.load(paths["split_indices.npz"], allow_pickle=False) as manifest:
         splits = dict(manifest)
     verify_splits(splits, train_labels)
@@ -194,6 +197,7 @@ def audit(root, data, dataset):
     return {
         "dataset": dataset, "seed": config["seed"], "epochs": config["epochs"], "model": config["model_name"],
         "splits": metadata["split_sizes"], "test_correct": int(correct.sum()),
+        "test_exact_development_pixel_matches": exact_pixel_matches,
         "quality": quality, "frozen_rules": frozen,
         "artifacts": {name: fingerprint(path) for name, path in paths.items()},
     }

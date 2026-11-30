@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import sys
 import unittest
@@ -36,6 +38,22 @@ class IDOneEpochTests(unittest.TestCase):
                    "logits": np.eye(10)[[4]], "predictions": np.array([2])}
         with self.assertRaisesRegex(ValueError, "aligned logits and predictions"):
             checkpoint_policy(archive, np.array([5]), np.array([4]), "held-out")
+
+    def test_headless_progress_counts_a_batch_after_the_consumer_finishes(self):
+        from run_dataset_notebook import ProgressLoader
+
+        stream = StringIO()
+        loader = ProgressLoader([1, 2, 3], 2)
+        with redirect_stdout(stream):
+            iterator = iter(loader)
+            self.assertEqual(next(iterator), 1)
+            self.assertEqual(next(iterator), 2)
+            self.assertEqual(stream.getvalue(), "")
+            self.assertEqual(next(iterator), 3)
+            self.assertIn("2/3", stream.getvalue())
+            with self.assertRaises(StopIteration):
+                next(iterator)
+        self.assertIn("3/3", stream.getvalue())
 
 
 if __name__ == "__main__":
