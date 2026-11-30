@@ -35,6 +35,8 @@ The first two panels show precision among admitted predictions for the
 fine-label ResNet and enlarged ConvNeXt temperature gates. In the third
 panel, positive values indicate lower area for enlarged ConvNeXt SDM.
 
+The [risk–coverage follow-up](cifar100-risk-coverage.md) reports 95% coverage and calibration error for every slice, with curves for clean data and selected noise severities.
+
 ## Protocol
 
 The completed seed-42 ConvNeXt-Tiny checkpoint was evaluated across all

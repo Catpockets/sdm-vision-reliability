@@ -24,13 +24,17 @@ def validate_population(arrays, fine):
         raise ValueError("Corruption export is not aligned to the official CIFAR-100 test population")
 
 
-def grouped_aurc(confidence, correct):
+def grouped_risk_counts(confidence, correct):
     order = np.argsort(-confidence, kind="stable")
     scores = confidence[order]
     group_ends = np.r_[np.flatnonzero(scores[:-1] != scores[1:]), len(scores) - 1]
-    admitted = group_ends + 1
-    risk = 1 - np.cumsum(correct[order])[group_ends] / admitted
-    return float(np.dot(risk, np.diff(np.r_[0, admitted])) / len(scores))
+    return group_ends + 1, np.cumsum(correct[order])[group_ends]
+
+
+def grouped_aurc(confidence, correct):
+    admitted, right = grouped_risk_counts(confidence, correct)
+    risk = 1 - right / admitted
+    return float(np.dot(risk, np.diff(np.r_[0, admitted])) / len(confidence))
 
 
 def audited_policy(arrays, key, labels, recorded):
