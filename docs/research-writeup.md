@@ -637,6 +637,14 @@ The enlarged ConvNeXt SDM score had lower grouped AURC in 27 slices,
 while temperature had lower AURC in 48. At 25 labels per class,
 temperature had lower AURC in all 75. [Full paired corruption report](https://github.com/Catpockets/sdm-vision-reliability/blob/858a88a7993b9faea29143999ddaa7ed8bfe8c12/docs/cifar-convnext-complete-grid.md)
 
+Coverage-at-95% diagnostics show a divergence between the ranking and the
+frozen rule. The enlarged ConvNeXt SDM ranking reached 95% observed test
+precision with at least 100 admissions in 71 of 75 corruption slices. The
+corresponding temperature score did so in 36 slices. At severity-five
+Gaussian noise the SDM ranking's largest qualifying subset contained 184
+images, while its frozen rule still admitted zero. These diagnostic cutoffs
+use held-out labels. [Risk–coverage and calibration evidence](https://github.com/Catpockets/sdm-vision-reliability/blob/27e105e9e1a4707e00a5afbeafe88d5ab0f22243/docs/cifar100-risk-coverage.md)
+
 On all 26,032 SVHN test images, enlarged ConvNeXt SDM ranked in-distribution
 CIFAR above SVHN with AUROC .897, compared with .809 for temperature. At
 25% diagnostic CIFAR coverage it admitted 2 SVHN images, while temperature
