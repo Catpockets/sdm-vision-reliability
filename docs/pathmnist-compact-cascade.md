@@ -58,3 +58,6 @@ The [342-row result table](assets/pathmnist/compact-cascade.csv) includes
 standalone baselines, compact invocations and acceptances, standard-model calls,
 and the accuracy change against each standalone model. The [input receipt](assets/pathmnist/compact-cascade-inputs.json)
 identifies the split manifests, training reports, and decision files used.
+
+The [single-request latency benchmark](pathmnist-single-request-latency.md)
+runs the actual models and compares all four paths from raw patch to prediction.
