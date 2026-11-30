@@ -1,5 +1,26 @@
 # One-epoch CIFAR-10 and in-distribution SVHN
 
+## CIFAR-10 results
+
+ConvNeXt-Tiny correctly classified **9,575 of 10,000 images (95.75%)**.
+The frozen admission policies gave the following coverage and precision on
+that same official test set.
+
+| Calibration labels per class | Policy | Correct / admitted | Coverage | Precision |
+|---:|---|---:|---:|---:|
+| 25 | Raw softmax | 9,568 / 9,977 | 99.77% | 95.90% |
+| 25 | Temperature softmax | 9,570 / 9,981 | 99.81% | 95.88% |
+| 25 | SDM | 3,474 / 3,476 | 34.76% | 99.94% |
+| 100 | Raw softmax | 9,575 / 9,995 | 99.95% | 95.80% |
+| 100 | Temperature softmax | 9,572 / 9,990 | 99.90% | 95.82% |
+| 100 | SDM | 4,053 / 4,055 | 40.55% | 99.95% |
+
+SDM had lower area under the risk–coverage curve and higher error AUROC
+than both softmax baselines at both label budgets. With 100 labels per class,
+SDM's AURC was 0.00395 versus 0.00830 for temperature softmax, and error AUROC
+was 0.9391 versus 0.8922. Temperature softmax had lower NLL and ECE at both
+budgets. Each policy operates at its own calibration-frozen coverage.
+
 ## SVHN results
 
 ConvNeXt-Tiny correctly classified **24,589 of 26,032 images (94.46%)**.
@@ -22,9 +43,6 @@ SDM had the highest area under the risk–coverage curve (0.01685). Temperature
 softmax had lower test NLL and ECE than SDM at both calibration budgets.
 The policy rows show each method's calibration-frozen operating point and
 span different test coverages.
-
-The CIFAR-10 run is in progress. The verified SVHN result is available in
-[the machine-readable evidence](assets/cifar10-svhn-one-epoch.json).
 
 ## Protocol
 
@@ -71,6 +89,6 @@ frozen policies, and the input artifact hashes.
 Use `--replay-sdm` with the audit on a machine that supports the
 recorded backend to reconstruct the SDM rules from the saved development
 embeddings. The replay uses the saved test nearest distances and similarity
-counts to check every admission decision. Both SVHN tracks matched all 26,032
-saved decisions on MPS. A CPU replay of the MPS run changed some distance
+counts to check every admission decision. Both calibration tracks matched every saved
+admission decision on MPS across all 36,032 test images. A CPU replay of the MPS run changed some distance
 quantiles. The standard audit uses the exported distances and can run on CPU.

@@ -1,113 +1,222 @@
 {
   "results": [
     {
-      "artifacts": {
-        "best_checkpoint.pt": "687d95ea573c9b0f9365a6f59bb16fe3cdb84116b59bcf7d00e8f21e16dcecdf",
-        "calibration_outputs.npz": "337ab439fbe9dfdbccd324125c525ed1bc6ef9b431104d71cb50fc6957b6ca1f",
-        "experiment_metadata_full.json": "d2601c4d72fa250f43e9176cfa6c03aeead1277556ea84685b3d3be045619c4c",
-        "reference_outputs.npz": "24febf36c69e92bc51b1e6218fe16ce5c751c98f066833b939a1c8ae93f28212",
-        "split_indices.npz": "818ecaed999c564fdd0891b8477b4fad2aa0913f94f0cf7d88ab3d996aed46d5",
-        "temperature_fits_full.csv": "87b58cc240f229c7d0de7f9f9da5ff6b8dc64d52afe5b80d2353ed82088d911e",
-        "test_hr_metrics_full.csv": "21977d00ba161ec66de641dfa0e32510610230bb5a9a8970c3a90b689e416037",
-        "test_individual_results_full.csv.gz": "ad1e1533c2c2ffbe435beca823b258bb74e9665979168297e5fabd4ab3e1630f",
-        "test_outputs.npz": "1dab1a9822df1315061ef39d8423e23ff1f31af665077fe11dc20a5c45db558d",
-        "test_reliability_metrics_full.csv": "be9680dadbfbf5751d1c98035af8e49cc8e69caaec1a334a73e53378b3c91e7f"
-      },
-      "dataset": "svhn",
+      "dataset": "cifar10",
+      "seed": 42,
       "epochs": 1,
-      "frozen_rules": {
-        "enlarged_100": {
-          "calibration_count": 1000,
-          "sdm": {
-            "admitted": 3442,
-            "correct_admitted": 3433,
-            "region_found": true
-          },
-          "softmax": {
-            "admitted": 25071,
-            "correct_admitted": 24113,
-            "threshold": 0.573389970073026
-          },
-          "temperature": 0.7493389706134002,
-          "temperature_softmax": {
-            "admitted": 25026,
-            "correct_admitted": 24080,
-            "threshold": 0.6974376132156993
-          }
+      "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 48750,
+        "validation": 250,
+        "standard_calibration": 250,
+        "enlarged_calibration": 1000,
+        "test": 10000
+      },
+      "test_correct": 9575,
+      "test_exact_development_pixel_matches": 0,
+      "quality": [
+        {
+          "method": "softmax",
+          "accuracy": 0.9575,
+          "error_auroc": 0.8853996006757794,
+          "aurc": 0.008983246593599371,
+          "ece_15": 0.0723440370902419,
+          "nll": 0.2098197489976883
         },
+        {
+          "method": "temperature_standard_25",
+          "accuracy": 0.9575,
+          "error_auroc": 0.8921883581631087,
+          "aurc": 0.008297189187648367,
+          "ece_15": 0.009868138251530004,
+          "nll": 0.15668024277214773
+        },
+        {
+          "method": "sdm_standard_25",
+          "accuracy": 0.9575,
+          "error_auroc": 0.904901858393488,
+          "aurc": 0.007590377636687157,
+          "ece_15": 0.2442628939956427,
+          "nll": 0.603638768196106
+        },
+        {
+          "method": "temperature_enlarged_100",
+          "accuracy": 0.9575,
+          "error_auroc": 0.8922033481800031,
+          "aurc": 0.008295234640682422,
+          "ece_15": 0.010074658826089922,
+          "nll": 0.1566878485301765
+        },
+        {
+          "method": "sdm_enlarged_100",
+          "accuracy": 0.9575,
+          "error_auroc": 0.9391469205959145,
+          "aurc": 0.003948423915548301,
+          "ece_15": 0.20900727563798427,
+          "nll": 0.5236576199531555
+        }
+      ],
+      "frozen_rules": {
         "standard_25": {
           "calibration_count": 250,
-          "sdm": {
-            "admitted": 2127,
-            "correct_admitted": 2122,
-            "region_found": true
-          },
+          "temperature": 0.6866648471147144,
           "softmax": {
-            "admitted": 24778,
-            "correct_admitted": 23924,
-            "threshold": 0.6223927118766859
+            "threshold": 0.39239879540148076,
+            "admitted": 9977,
+            "correct_admitted": 9568
           },
-          "temperature": 0.7421100699401687,
           "temperature_softmax": {
-            "admitted": 24607,
-            "correct_admitted": 23806,
-            "threshold": 0.7825853499213079
+            "threshold": 0.46546634128671455,
+            "admitted": 9981,
+            "correct_admitted": 9570
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 3476,
+            "correct_admitted": 3474
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "temperature": 0.6859816654280391,
+          "softmax": {
+            "threshold": 0.3314217635860212,
+            "admitted": 9995,
+            "correct_admitted": 9575
+          },
+          "temperature_softmax": {
+            "threshold": 0.4117842661692288,
+            "admitted": 9990,
+            "correct_admitted": 9572
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 4055,
+            "correct_admitted": 4053
           }
         }
       },
+      "artifacts": {
+        "best_checkpoint.pt": "c715ae7fb3bc85ef36bf9be661150c4eb33c3673121c40654143caf65cdb010b",
+        "split_indices.npz": "ce44778969da19432b50cfc69a0585db9cc5164378aa9ef40c92ddfdb7c68c20",
+        "reference_outputs.npz": "b171933ed693f1a9b6c64180b28ea7314c81d8c2c9c231e463d19451a934b743",
+        "calibration_outputs.npz": "d81231eabe8293df958415ce17b054acbda46d86fdddd3b82c4b2de7c892d1fd",
+        "test_outputs.npz": "2521e597959403de37daf061b0782c5d30d8ba8298a1fa0d8704cbcb2f1f458d",
+        "experiment_metadata_full.json": "e21b65f505e1d0889fa26997066ec504a0718505b6c677a003f807a07abbb364",
+        "test_individual_results_full.csv.gz": "9720df1fe3bbfbdebbcf27de9b27971df6ad49a3e6d81a2bceaa82a6a8b5ef6e",
+        "temperature_fits_full.csv": "ce8b3c9a98a9de4e05e905d3e3414f5620accbcec6b6d4e6defa63f15324c748",
+        "test_hr_metrics_full.csv": "bd6f1fff069cc64e88a777ea08f3ccf78d0e3df0ace073bcf4d9d1bf36d1367d",
+        "test_reliability_metrics_full.csv": "65f4eea0731770018fde6635dd593ca9d0d563d4c2963a74e49182249b8591d3"
+      }
+    },
+    {
+      "dataset": "svhn",
+      "seed": 42,
+      "epochs": 1,
       "model": "convnext_tiny_imagenet1k_v1",
+      "splits": {
+        "train_reference": 72007,
+        "validation": 250,
+        "standard_calibration": 250,
+        "enlarged_calibration": 1000,
+        "test": 26032
+      },
+      "test_correct": 24589,
+      "test_exact_development_pixel_matches": 0,
       "quality": [
         {
+          "method": "softmax",
           "accuracy": 0.9445682237246465,
+          "error_auroc": 0.8966892778963217,
           "aurc": 0.010002157876374427,
           "ece_15": 0.07338967999602544,
-          "error_auroc": 0.8966892778963217,
-          "method": "softmax",
           "nll": 0.25788384675979614
         },
         {
+          "method": "temperature_standard_25",
           "accuracy": 0.9445682237246465,
+          "error_auroc": 0.8983285490666841,
           "aurc": 0.009796281981238093,
           "ece_15": 0.018648724015376157,
-          "error_auroc": 0.8983285490666841,
-          "method": "temperature_standard_25",
           "nll": 0.20796336594189752
         },
         {
+          "method": "sdm_standard_25",
           "accuracy": 0.9445682237246465,
+          "error_auroc": 0.8571106355074796,
           "aurc": 0.016853975571340704,
           "ece_15": 0.28561799730029414,
-          "error_auroc": 0.8571106355074796,
-          "method": "sdm_standard_25",
           "nll": 0.789703905582428
         },
         {
+          "method": "temperature_enlarged_100",
           "accuracy": 0.9445682237246465,
+          "error_auroc": 0.8982810882847484,
           "aurc": 0.009803156603499964,
           "ece_15": 0.019813916277383464,
-          "error_auroc": 0.8982810882847484,
-          "method": "temperature_enlarged_100",
           "nll": 0.2082182281957694
         },
         {
+          "method": "sdm_enlarged_100",
           "accuracy": 0.9445682237246465,
+          "error_auroc": 0.9196175281009964,
           "aurc": 0.008533660689893838,
           "ece_15": 0.22905651113555317,
-          "error_auroc": 0.9196175281009964,
-          "method": "sdm_enlarged_100",
           "nll": 0.5888150930404663
         }
       ],
-      "seed": 42,
-      "splits": {
-        "enlarged_calibration": 1000,
-        "standard_calibration": 250,
-        "test": 26032,
-        "train_reference": 72007,
-        "validation": 250
+      "frozen_rules": {
+        "standard_25": {
+          "calibration_count": 250,
+          "temperature": 0.7421100699401687,
+          "softmax": {
+            "threshold": 0.6223927118766859,
+            "admitted": 24778,
+            "correct_admitted": 23924
+          },
+          "temperature_softmax": {
+            "threshold": 0.7825853499213079,
+            "admitted": 24607,
+            "correct_admitted": 23806
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 2127,
+            "correct_admitted": 2122
+          }
+        },
+        "enlarged_100": {
+          "calibration_count": 1000,
+          "temperature": 0.7493389706134002,
+          "softmax": {
+            "threshold": 0.573389970073026,
+            "admitted": 25071,
+            "correct_admitted": 24113
+          },
+          "temperature_softmax": {
+            "threshold": 0.6974376132156993,
+            "admitted": 25026,
+            "correct_admitted": 24080
+          },
+          "sdm": {
+            "region_found": true,
+            "admitted": 3442,
+            "correct_admitted": 3433
+          }
+        }
       },
-      "test_correct": 24589,
-      "test_exact_development_pixel_matches": 0
+      "artifacts": {
+        "best_checkpoint.pt": "687d95ea573c9b0f9365a6f59bb16fe3cdb84116b59bcf7d00e8f21e16dcecdf",
+        "split_indices.npz": "818ecaed999c564fdd0891b8477b4fad2aa0913f94f0cf7d88ab3d996aed46d5",
+        "reference_outputs.npz": "24febf36c69e92bc51b1e6218fe16ce5c751c98f066833b939a1c8ae93f28212",
+        "calibration_outputs.npz": "337ab439fbe9dfdbccd324125c525ed1bc6ef9b431104d71cb50fc6957b6ca1f",
+        "test_outputs.npz": "1dab1a9822df1315061ef39d8423e23ff1f31af665077fe11dc20a5c45db558d",
+        "experiment_metadata_full.json": "d2601c4d72fa250f43e9176cfa6c03aeead1277556ea84685b3d3be045619c4c",
+        "test_individual_results_full.csv.gz": "ad1e1533c2c2ffbe435beca823b258bb74e9665979168297e5fabd4ab3e1630f",
+        "temperature_fits_full.csv": "87b58cc240f229c7d0de7f9f9da5ff6b8dc64d52afe5b80d2353ed82088d911e",
+        "test_hr_metrics_full.csv": "21977d00ba161ec66de641dfa0e32510610230bb5a9a8970c3a90b689e416037",
+        "test_reliability_metrics_full.csv": "be9680dadbfbf5751d1c98035af8e49cc8e69caaec1a334a73e53378b3c91e7f"
+      }
     }
   ]
 }
