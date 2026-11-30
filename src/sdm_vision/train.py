@@ -44,12 +44,13 @@ class Pixels:
         return batch[..., offset : offset + self.crop, offset : offset + self.crop]
 
 
-def train_resnet(images, labels, num_classes, device, epochs=40, seed=0, batch_size=128, max_lr=0.1, weight_decay=5e-4, stem="cifar"):
+def train_resnet(images, labels, num_classes, device, epochs=40, seed=0, batch_size=128,
+                 max_lr=0.1, weight_decay=5e-4, stem="cifar", *, widths=(64, 128, 256, 512)):
     """Notebook 08's recipe: SGD with Nesterov momentum, one-cycle schedule, no label smoothing, final-epoch model."""
     torch.manual_seed(seed)
     pixels = Pixels(images, device)
     train_images, train_labels = torch.from_numpy(images).to(device), torch.from_numpy(labels).long().to(device)
-    model = ImageNetResNet(num_classes=num_classes, stem=stem).to(device)
+    model = ImageNetResNet(num_classes=num_classes, stem=stem, widths=widths).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=max_lr, momentum=0.9, nesterov=True, weight_decay=weight_decay)
     steps_per_epoch = (len(train_images) + batch_size - 1) // batch_size
@@ -70,7 +71,7 @@ def train_resnet(images, labels, num_classes, device, epochs=40, seed=0, batch_s
 
 @torch.no_grad()
 def predict(model, pixels, images, batch_size=500):
-    """Logits (CPU tensor) and 512-dimensional embeddings (NumPy) of the central crop of every image."""
+    """Return CPU logits and NumPy embeddings from each image’s central crop."""
     logits, embeddings = [], []
     for start in range(0, len(images), batch_size):
         batch = torch.from_numpy(images[start : start + batch_size]).to(pixels.device)
