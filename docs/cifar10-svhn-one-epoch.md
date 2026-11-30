@@ -44,6 +44,8 @@ softmax had lower test NLL and ECE than SDM at both calibration budgets.
 The policy rows show each method's calibration-frozen operating point and
 span different test coverages.
 
+The [coverage-matched comparison](cifar10-svhn-matched-coverage.md) compares temperature softmax with SDM at the same admission count within each predicted class.
+
 ## Protocol
 
 The protocol uses ImageNet-pretrained ConvNeXt-Tiny with one full epoch of

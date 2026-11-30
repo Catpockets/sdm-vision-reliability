@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_id_one_epoch import checkpoint_policy, make_baseline, verify_splits
+from audit_id_one_epoch import checkpoint_policy, compare_matched_selection, make_baseline, verify_splits
 
 
 class IDOneEpochTests(unittest.TestCase):
@@ -38,6 +38,19 @@ class IDOneEpochTests(unittest.TestCase):
                    "logits": np.eye(10)[[4]], "predictions": np.array([2])}
         with self.assertRaisesRegex(ValueError, "aligned logits and predictions"):
             checkpoint_policy(archive, np.array([5]), np.array([4]), "held-out")
+
+    def test_exact_count_selection_preserves_class_budgets_and_bounds_ties(self):
+        result = compare_matched_selection(
+            np.array([0, 0, 0, 1, 1]), np.array([True, False, True, False, True]),
+            np.array([.95, .90, .90, .91, .89]), np.array([True, False, True, False, False]),
+            [{"threshold": .95}, {"threshold": .89}],
+        )
+        self.assertEqual(result["test_sdm"], {"admitted": 2, "correct_admitted": 2})
+        self.assertEqual(result["test_frozen_temperature"], {"admitted": 3, "correct_admitted": 2})
+        self.assertEqual(result["test_exact_count_temperature"],
+                         {"expected_errors": .5, "min_errors": 0, "max_errors": 1})
+        self.assertEqual([r["test_exact_count_temperature"]["partial_tie_size"]
+                          for r in result["by_predicted_class"]], [2, 0])
 
     def test_headless_progress_counts_a_batch_after_the_consumer_finishes(self):
         from run_dataset_notebook import ProgressLoader

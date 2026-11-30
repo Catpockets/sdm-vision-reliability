@@ -13,6 +13,7 @@ from audit_cifar_corruption_slices import grouped_aurc
 from audit_cifar_far_ood import auc
 from benchmark_datasets import DATASETS, load_dataset
 from build_dataset_notebooks import CATALOG, ROOT
+from evaluate_class_local_sdm import match_by_predicted_class, matched_temperature_admitted
 from shift_metrics import admission_mask, fingerprint, metric_functions, notebook_definitions, threshold_for_target
 
 COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032)}
@@ -94,7 +95,47 @@ def replay_calibration(dataset, device, reference, calibration):
     return namespace, distances[:, 0], similarities
 
 
-def audit(root, data, dataset, replay_sdm=False):
+def top_count_errors(scores, correct, count):
+    """Evaluate an exact rank budget with a uniform draw at a partially used tie."""
+    if count == 0:
+        return {"expected_errors": 0., "min_errors": 0, "max_errors": 0, "partial_tie_size": 0}
+    cutoff = np.partition(scores, len(scores) - count)[len(scores) - count]
+    above, tied = scores > cutoff, scores == cutoff
+    fixed_errors = int((above & ~correct).sum())
+    taken = count - int(above.sum())
+    tied_count = int(tied.sum())
+    tied_errors = int((tied & ~correct).sum())
+    return {
+        "expected_errors": fixed_errors + taken * tied_errors / tied_count,
+        "min_errors": fixed_errors + max(0, taken - (tied_count - tied_errors)),
+        "max_errors": fixed_errors + min(taken, tied_errors),
+        "partial_tie_size": tied_count if taken < tied_count else 0,
+    }
+
+
+def compare_matched_selection(predictions, correct, temperature_scores, sdm_admitted, calibration_matches):
+    frozen = matched_temperature_admitted(predictions, temperature_scores, calibration_matches)
+    classes = []
+    for label, match in enumerate(calibration_matches):
+        mask = predictions == label
+        count = int((mask & sdm_admitted).sum())
+        classes.append({
+            "predicted_class": label, "calibration_match": match,
+            "test_sdm": accepted_counts(mask & sdm_admitted, correct),
+            "test_frozen_temperature": accepted_counts(mask & frozen, correct),
+            "test_exact_count_temperature": top_count_errors(temperature_scores[mask], correct[mask], count),
+        })
+    return {
+        "test_sdm": accepted_counts(sdm_admitted, correct),
+        "test_frozen_temperature": accepted_counts(frozen, correct),
+        "test_exact_count_temperature": {key: sum(row["test_exact_count_temperature"][key] for row in classes)
+                                         for key in ("expected_errors", "min_errors", "max_errors")},
+        "by_predicted_class": classes,
+    }
+
+
+def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False):
+    replay_sdm = replay_sdm or match_coverage
     names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
              "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
              "temperature_fits_full.csv", "test_hr_metrics_full.csv", "test_reliability_metrics_full.csv")
@@ -169,6 +210,7 @@ def audit(root, data, dataset, replay_sdm=False):
     if replay_sdm:
         nearest = np.array([float(row["nearest_distance_squared"]) for row in rows], dtype=np.float32)
     frozen = {}
+    matched = {}
     for track in TRACKS:
         mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(1000, dtype=bool)
         cal = {key: value[mask] for key, value in calibration.items()}
@@ -193,8 +235,9 @@ def audit(root, data, dataset, replay_sdm=False):
             cal_probs = namespace["sdm_activation"](cal["logits"], cal_q[mask], quantile(cal_distances[mask], cdfs))
             cal_confidence = cal_probs[np.arange(len(cal_probs)), cal["predictions"]]
             rescale = namespace["rescaled_similarity"]
+            cal_q_prime = rescale(cal_q[mask], cal_confidence)
             cal_region = namespace["fit_high_reliability_region"](
-                cal_probs, rescale(cal_q[mask], cal_confidence), cal["targets"],
+                cal_probs, cal_q_prime, cal["targets"],
             )
             verify_close(quantile(nearest, cdfs), distances, f"{track} replayed test distance quantiles")
             test_q_prime = rescale(similarity, sdm[position, predictions])
@@ -203,6 +246,17 @@ def audit(root, data, dataset, replay_sdm=False):
                 raise ValueError(f"Replayed SDM region or test admissions disagree for {track}")
             if found:
                 verify_close(cal_region["q_prime_min"], fits[track]["q_prime_min"], f"{track} replayed similarity floor")
+            if match_coverage:
+                cal_pred = cal["predictions"]
+                cal_admitted = namespace["apply_high_reliability_region"](
+                    cal_probs, cal_q_prime, cal_pred, cal_region,
+                )
+                cal_temperature = namespace["temperature_probabilities"](cal["logits"], temperature)
+                cal_scores = cal_temperature[np.arange(len(cal_pred)), cal_pred]
+                matches = match_by_predicted_class(cal_pred, cal_scores, cal_admitted, cal_probs.shape[1])
+                matched[track] = compare_matched_selection(
+                    predictions, correct, probabilities[f"temperature_{track}"][position, predictions], admitted, matches,
+                )
         if (counts["admitted"] != int(regions[track]["test_admitted"])
                 or found != fits[track]["finite_hr_region"] or (counts["admitted"] and not found)):
             raise ValueError(f"SDM region and saved test admissions disagree for {track}")
@@ -244,6 +298,7 @@ def audit(root, data, dataset, replay_sdm=False):
         "splits": metadata["split_sizes"], "test_correct": int(correct.sum()),
         "test_exact_development_pixel_matches": exact_pixel_matches,
         "quality": quality, "frozen_rules": frozen,
+        **({"matched_selection": matched} if match_coverage else {}),
         "artifacts": {name: fingerprint(path) for name, path in paths.items()},
     }
 
@@ -256,8 +311,10 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--replay-sdm", action="store_true",
                         help="Rebuild the SDM rule from calibration embeddings using the recorded backend.")
+    parser.add_argument("--match-coverage", action="store_true",
+                        help="Replay SDM and compare temperature selection at matched per-class admission budgets.")
     args = parser.parse_args()
-    results = [audit(root, args.data, key, args.replay_sdm)
+    results = [audit(root, args.data, key, args.replay_sdm, match_coverage=args.match_coverage)
                for key, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
     with args.output.open("x") as stream:
         json.dump({"results": results}, stream, indent=2, allow_nan=False)
