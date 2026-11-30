@@ -677,6 +677,19 @@ across tasks. These runs used one training seed per dataset and different
 training budgets across datasets.
 [Archived comparisons](https://github.com/Catpockets/sdm-vision-reliability/blob/3b95a748b8a8f1e3d96ffe609c1523ae5a726db4/docs/archived-matched-coverage.md)
 
+### 3.11 Calibration-subset sensitivity on CIFAR-10 and SVHN
+
+Across 30 nested redraws from each fixed calibration pool, the numbers of
+nonempty SDM rules at 25, 50, and 75 labels per class were 16, 23, and 24
+for CIFAR-10 and 15, 25, and 30 for SVHN. Six CIFAR-10 rules disappeared
+between 50 and 75 labels, even though seven others formed. At matched test
+counts within each predicted class, SDM made fewer errors than temperature
+softmax in all 133 nonempty comparisons. Among draws with zero SDM
+admissions, the separately calibrated global temperature cutoff reached
+95% held-out precision in 27 of 27 CIFAR-10 draws and 14 of 20 SVHN draws.
+Draws share their calibration pool, checkpoint, and official test set.
+[Calibration-subset study](https://github.com/Catpockets/sdm-vision-reliability/blob/a3d472c02768ab8a2a2a5c4dfa03b80f1ac49e9e/docs/calibration-draw-sensitivity.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
