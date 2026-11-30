@@ -47,7 +47,10 @@ python scripts/run_nvidia_campaign.py --data-root /path/to/cache \
 The command prints the individual log paths and updates `campaign-status.json`
 after each state change. Check a live job with `tail -f /path/outside/git/nvidia-runs/mnist.log`.
 Run the same command with the same output root to resume from the last valid
-epoch checkpoint. The campaign holds a single-writer lock for that root.
+epoch checkpoint. You can use `--dataset svhn` to retry just SVHN. The shared
+status file preserves other datasets' recorded outcomes and marks a previous
+running job as interrupted after the new invocation acquires the writer lock.
+The printed report and exit code cover the selected datasets.
 
 Every successful notebook job is audited against its full official test
 population and completed CUDA checkpoint. The report labels it `retained`

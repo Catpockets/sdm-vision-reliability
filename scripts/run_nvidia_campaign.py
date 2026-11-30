@@ -169,8 +169,19 @@ def audit_result(dataset, run_dir, data_root):
 def run_jobs(report, data_root, output_root):
     """Use the existing notebook checkpoint and audit paths for each dataset."""
     status_file = output_root / "campaign-status.json"
+    try:
+        previous_jobs = json.loads(status_file.read_text())["jobs"]
+    except FileNotFoundError:
+        previous_jobs = []
+    selected = {job["dataset"] for job in report["jobs"]}
+    all_jobs = list(report["jobs"])
+    for job in previous_jobs:
+        if job["dataset"] not in selected:
+            # Acquiring the writer lock means no earlier run is still updating this status.
+            all_jobs.append({**job, "status": "interrupted"} if job["status"] == "running" else job)
+    saved_report = {**report, "jobs": all_jobs}
     environment = {**os.environ, "SDM_EPOCHS": str(EPOCHS), "SDM_BATCH_SIZE": str(BATCH_SIZE), "SDM_FORCE_RETRAIN": "0"}
-    write_status(status_file, report)
+    write_status(status_file, saved_report)
     for job in report["jobs"]:
         if job["status"] != "prepared":
             continue
@@ -185,7 +196,7 @@ def run_jobs(report, data_root, output_root):
         command = [sys.executable, "-u", *driver, "--mode", "benchmark", "--offline",
                    "--data-root", str(data_root), "--output-root", str(output_root)]
         job.update(status="running", log=str(log), run_directory=str(run_dir))
-        write_status(status_file, report)
+        write_status(status_file, saved_report)
         print(f"Running {dataset}. Progress is written to {log}", flush=True)
         try:
             with log.open("ab") as stream:
@@ -194,7 +205,7 @@ def run_jobs(report, data_root, output_root):
             job.update(audit_result(dataset, run_dir, data_root))
         except (OSError, RuntimeError, ValueError, KeyError, subprocess.CalledProcessError) as error:
             job.update(status="failed", reason=str(error))
-        write_status(status_file, report)
+        write_status(status_file, saved_report)
 
 
 def main():

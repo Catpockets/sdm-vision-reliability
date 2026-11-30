@@ -1,4 +1,6 @@
+from contextlib import redirect_stdout
 from hashlib import md5
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, check_held_out_inputs, prepare, run_jobs
+from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, check_held_out_inputs, main, prepare, run_jobs
 
 
 class NvidiaCampaignTests(unittest.TestCase):
@@ -109,6 +111,42 @@ class NvidiaCampaignTests(unittest.TestCase):
             self.assertEqual(audit.call_args.args[0], "cifar100")
             saved = json.loads(status_file.read_text())
             self.assertEqual([job["status"] for job in saved["jobs"]], ["failed", "retained", "needs_data"])
+
+    def test_subset_retry_preserves_other_jobs_and_uses_selected_exit_status(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            status_file = root / "campaign-status.json"
+            retained = {"dataset": "mnist", "status": "retained", "artifacts_sha256": {"test.npz": "verified"}}
+            failed = {"dataset": "kmnist", "status": "failed", "reason": "out of memory"}
+            interrupted = {"dataset": "cifar100", "status": "running", "log": "cifar100.log"}
+            svhn = {"dataset": "svhn", "status": "failed", "reason": "previous failure"}
+            status_file.write_text(json.dumps({"jobs": [retained, failed, interrupted, svhn]}))
+            report = {"jobs": [{"dataset": "svhn", "status": "prepared"}]}
+            argv = ["run_nvidia_campaign.py", "--execute", "--dataset", "svhn",
+                    "--data-root", str(root), "--output-root", str(root)]
+            output = StringIO()
+
+            def child(*args, **kwargs):
+                live = {job["dataset"]: job for job in json.loads(status_file.read_text())["jobs"]}
+                self.assertEqual(live["svhn"]["status"], "running")
+                self.assertEqual(live.get("mnist"), retained)
+                self.assertEqual(live.get("kmnist"), failed)
+                self.assertEqual(live.get("cifar100"), {**interrupted, "status": "interrupted"})
+
+            with patch.object(sys, "argv", argv), redirect_stdout(output), \
+                    patch("run_nvidia_campaign.cuda_available", return_value=True), \
+                    patch("run_nvidia_campaign.prepare", return_value=report), \
+                    patch("run_nvidia_campaign.subprocess.run", side_effect=child) as run, \
+                    patch("run_nvidia_campaign.audit_result", return_value={"status": "below_target"}):
+                self.assertEqual(main(), 0)
+                run.assert_called_once()
+            saved = {job["dataset"]: job for job in json.loads(status_file.read_text())["jobs"]}
+            self.assertEqual(saved["mnist"], retained)
+            self.assertEqual(saved["kmnist"], failed)
+            self.assertEqual(saved["cifar100"], {**interrupted, "status": "interrupted"})
+            self.assertEqual(saved["svhn"]["status"], "below_target")
+            _, printed_report = output.getvalue().split("\n", 1)
+            self.assertEqual(json.loads(printed_report)["jobs"], [saved["svhn"]])
 
     def test_cifar100_campaign_requires_contiguous_history_and_current_source(self):
         with TemporaryDirectory() as directory:
