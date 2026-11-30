@@ -9,7 +9,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_cifar_corruption_grid import FAMILIES, SEVERITIES, validate_scopes
-from resume_cifar_corruption_run import condition_grid, continue_run, save_condition, valid_saved_slice
+from resume_cifar_corruption_run import (
+    cache_exact_neighbors, condition_grid, continue_run, infer_with_threads, save_condition, valid_saved_slice,
+)
 
 
 class CompleteCorruptionTests(unittest.TestCase):
@@ -98,6 +100,30 @@ class CompleteCorruptionTests(unittest.TestCase):
             final = json.loads((root / "experiment_metadata.json").read_text())
             self.assertEqual(final, {**frozen, "status": "complete_benchmark"})
             self.assertFalse(list(root.glob("*.tmp")))
+
+    def test_inference_thread_limit_restores_original_setting_after_failure(self):
+        with patch("resume_cifar_corruption_run.torch.get_num_threads", return_value=4), \
+                patch("resume_cifar_corruption_run.torch.set_num_threads") as set_threads, \
+                patch("resume_cifar_corruption_run.infer", side_effect=RuntimeError("inference failure")):
+            with self.assertRaisesRegex(RuntimeError, "inference failure"):
+                infer_with_threads(None, None, "mps", "convnext", 1)
+        self.assertEqual([entry.args for entry in set_threads.call_args_list], [(1,), (4,)])
+
+    def test_neighbor_cache_matches_exact_squared_distances_and_defers_unknown_reference(self):
+        reference = np.array([[0, 0], [1, 1], [3, 3]], dtype=np.float32)
+        queries = np.array([[.25, .25], [2.75, 3]], dtype=np.float32)
+        original = Mock(return_value="different reference")
+        cached = cache_exact_neighbors({
+            "exact_squared_l2_neighbors": original, "reference_embeddings": reference, "DEVICE": "cpu",
+        })
+        distances, found = cached(reference, queries, neighbors=2, batch_size=1)
+        exact = np.square(queries[:, None] - reference).sum(axis=2)
+        order = np.argsort(exact)[:, :2]
+        np.testing.assert_array_equal(found, order)
+        np.testing.assert_array_equal(distances, np.take_along_axis(exact, order, axis=1))
+        original.assert_not_called()
+        self.assertEqual(cached(reference.copy(), queries, neighbors=2), "different reference")
+        original.assert_called_once()
 
 
 if __name__ == "__main__":
