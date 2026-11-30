@@ -9,7 +9,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from evaluate_pathmnist_recalibration import (
-    CLASS_COUNT, ENLARGED, POOL_PER_CLASS, STANDARD, apply_routes, balanced_ids, model_pixels,
+    CLASS_COUNT, ENLARGED, POOL_PER_CLASS, STANDARD, TRAIN_PER_CLASS, apply_routes, balanced_ids,
+    model_pixels, training_ids,
 )
 from shift_metrics import metric_functions
 
@@ -23,6 +24,22 @@ class PathMNISTRecalibrationTests(unittest.TestCase):
         self.assertEqual(len(np.unique(ids)), len(ids))
         with self.assertRaisesRegex(ValueError, "fewer than"):
             balanced_ids(labels, POOL_PER_CLASS + 1, 110)
+
+    def test_larger_training_budget_preserves_the_baseline_reference_and_split(self):
+        count = TRAIN_PER_CLASS + 50
+        labels = np.tile(np.arange(CLASS_COUNT), count)
+        baseline, baseline_reference = training_ids(labels, TRAIN_PER_CLASS)
+        expanded, expanded_reference = training_ids(labels, count)
+        np.testing.assert_array_equal(baseline, balanced_ids(labels, TRAIN_PER_CLASS, 42))
+        np.testing.assert_array_equal(baseline, baseline_reference)
+        np.testing.assert_array_equal(baseline, expanded_reference)
+        np.testing.assert_array_equal(baseline, expanded[:len(baseline)])
+        np.testing.assert_array_equal(np.bincount(labels[expanded]), np.full(CLASS_COUNT, count))
+        self.assertEqual(len(np.unique(expanded)), len(expanded))
+        with self.assertRaisesRegex(ValueError, "at least"):
+            training_ids(labels, TRAIN_PER_CLASS - 1)
+        with self.assertRaisesRegex(ValueError, "fewer than"):
+            training_ids(labels, count + 1)
 
     def test_padding_preserves_rgb_pixels(self):
         pixels = np.random.default_rng(110).integers(0, 256, (2, 28, 28, 3), dtype=np.uint8)
