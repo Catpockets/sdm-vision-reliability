@@ -5,7 +5,7 @@ analysis is documented in the [October 20 snapshot](assets/clean-results-2026-10
 and [October 29 verification](assets/clean-results-2026-10-29.json). Section 3.7
 adds five randomized CIFAR-100 class-subset experiments and tests whether selective
 prediction can reduce inference cost in a two-stage cascade. Section 3.8
-examines calibration transfer and serving on PathMNIST. The
+examines calibration transfer and serving on PathMNIST. Section 3.9 reports the full CIFAR corruption grid and SVHN far-OOD evaluation. The
 [analysis plan](experiment-design.md) records the evidence boundaries for each result.
 
 ## Abstract
@@ -30,8 +30,10 @@ while streaming latency depended on worker backlog and batching. In a separate
 PathMNIST center-shift benchmark, class-specific SDM selected high-precision
 subsets and target-center labels changed coverage in both directions. A compact
 ResNet-18 handled the test patches more accurately than its same-seed cascades
-and had the lowest tail latency in the batched high-rate runs. Far-OOD reliability
-remains a separate evaluation question.
+and had the lowest tail latency in the batched high-rate runs. Across 75 CIFAR-100-C
+conditions, the frozen SDM gates admitted nothing. Enlarged ConvNeXt SDM scores
+separated CIFAR from SVHN better than temperature scores. The learned ResNet
+scores showed the opposite result.
 
 ## 1. Introduction
 
@@ -141,12 +143,12 @@ condition on the fitted rule and do not capture training-seed variability or
 provide guarantees under shift. The original comparisons use one backbone seed
 per dataset. The subset follow-up pairs each class draw with one training seed.
 
-### 2.4 Remaining shift evaluation
+### 2.4 Matched corruption and far-OOD evaluation
 
-The full matched protocol evaluates 15 standard CIFAR-100-C corruptions at five
-severities and SVHN test images as far-OOD for each CIFAR model. Checkpoints,
-representations, calibration identities and rules must be verified before those
-results enter the write-up. CIFAR-100-C derives from official test images, so its
+The full matched evaluation uses 15 CIFAR-100-C corruptions at five severities
+and the full SVHN test split as far-OOD for each CIFAR checkpoint. We verify
+the checkpoints, representations and calibration identities and freeze
+the original rules before evaluation. CIFAR-100-C derives from official test images, so its
 slices reuse base image identities and are not independent replicated trials.
 SVHN far-OOD is evaluated using false-admission rates and ID-versus-OOD AUROC,
 not CIFAR classification accuracy. ResNet validation and ConvNeXt official test
@@ -622,6 +624,29 @@ interruptions in the initial sweeps.
 [Live arrival benchmark](pathmnist-batch-fill-latency.md) ·
 [Reconciled data](assets/pathmnist-paper-evidence.json)
 
+### 3.9 Full-label CIFAR corruption and SVHN far-OOD
+
+Both seed-42 backbones were evaluated on every CIFAR-100-C slice with
+10,000 test images per slice. The frozen SDM gates admitted nothing for
+either backbone. Fine-label ResNet temperature scaling reached 95%
+observed precision in two of 75 slices. ConvNeXt temperature scaling
+reached that target in one slice with 25 calibration labels per class
+and three with 100. At severity-five Gaussian noise, precision fell to
+5.89% for fine-label ResNet and 16.89% for the enlarged ConvNeXt policy.
+The enlarged ConvNeXt SDM score had lower grouped AURC in 27 slices,
+while temperature had lower AURC in 48. At 25 labels per class,
+temperature had lower AURC in all 75. [Full paired corruption report](https://github.com/Catpockets/sdm-vision-reliability/blob/858a88a7993b9faea29143999ddaa7ed8bfe8c12/docs/cifar-convnext-complete-grid.md)
+
+On all 26,032 SVHN test images, enlarged ConvNeXt SDM ranked in-distribution
+CIFAR above SVHN with AUROC .897, compared with .809 for temperature. At
+25% diagnostic CIFAR coverage it admitted 2 SVHN images, while temperature
+admitted 1,851. Fine-label ResNet went in the other direction, with 242
+SVHN images admitted by the learned SDM score and 45 by temperature at
+the same diagnostic coverage. The diagnostic cutoffs use clean evaluation
+scores. The frozen SDM policies admitted zero CIFAR and SVHN images, so
+the useful score separation came from the ranking comparison.
+[Full SVHN report](https://github.com/Catpockets/sdm-vision-reliability/blob/8c7ea02bd3c5e1ee6f8721883afe80a76eeed194/docs/cifar-far-ood-results.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -777,12 +802,11 @@ paused campaign.
 
 ## 6. Remaining results and final conclusion
 
-CIFAR-10 and in-distribution SVHN results remain incomplete. EMNIST is now
-verified and included; the paused campaign must not be resumed as part of a
-write-up-only update. Full corruption/OOD runs must supply frozen-rule reliability,
-coverage, confidently wrong rates and separate far-OOD admissions. The remaining
-corruption/OOD displays and final results gate are specified in the
-[analysis plan](experiment-design.md#results-tables-and-figure-plan).
+CIFAR-10 and in-distribution SVHN results remain incomplete. EMNIST is verified
+and included. The completed CIFAR-100-C and SVHN far-OOD audit supplies the
+frozen-rule coverage, admitted precision, and OOD admission counts for the
+two existing CIFAR-100 checkpoints. The [analysis plan](experiment-design.md#results-tables-and-figure-plan)
+records the remaining experiments.
 
 Temperature scaling lowers ECE and NLL on the completed clean tasks. Identity
 SDM can select high-precision predictions on some ten-class CIFAR-100 subsets,
@@ -791,7 +815,9 @@ and no consistent streaming latency advantage over equally batched ConvNeXt.
 The PathMNIST center-shift results show that the choice of standalone
 backbone can outweigh the choice of confidence router. Selective precision,
 full-coverage accuracy, and end-to-end latency measure separate outcomes.
-The full matched CIFAR corruption and far-OOD evaluations remain open.
+The full CIFAR shift results show that frozen admission can fail even when
+rank discrimination improves. The observed results cover two fixed checkpoints
+and one far-OOD population.
 
 ## Reproducibility appendix
 
