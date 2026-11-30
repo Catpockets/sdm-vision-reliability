@@ -1,16 +1,71 @@
+from hashlib import md5
 import json
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, run_jobs
+from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, check_held_out_inputs, prepare, run_jobs
 
 
 class NvidiaCampaignTests(unittest.TestCase):
+    def test_preflight_checks_svhn_test_archive_and_weight_checksum(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "datasets" / "svhn" / "test_32x32.mat"
+            archive.parent.mkdir(parents=True)
+            hub = root / "hub"
+            weights = hub / "checkpoints" / "convnext_tiny-983f1562.pth"
+            weights.parent.mkdir(parents=True)
+            test_bytes = b"official archive fixture"
+            split = {"test": ["unused", archive.name, md5(test_bytes).hexdigest()]}
+            with patch("run_nvidia_campaign.SVHN.split_list", split), \
+                    patch("run_nvidia_campaign.torch.hub.get_dir", return_value=hub), \
+                    patch("run_nvidia_campaign.open_development", return_value=range(42)) as loader:
+                self.assertEqual(prepare(["svhn"], root)["jobs"][0]["status"], "needs_test_data")
+                archive.write_bytes(b"corrupt")
+                self.assertEqual(prepare(["svhn"], root)["jobs"][0]["status"], "needs_test_data")
+                archive.write_bytes(test_bytes)
+                self.assertEqual(prepare(["svhn"], root)["jobs"][0]["status"], "needs_weights")
+                weights.write_bytes(b"corrupt")
+                report = prepare(["svhn"], root)
+                self.assertTrue(report["pretrained_weights_present"])
+                self.assertFalse(report["pretrained_weights_verified"])
+                self.assertEqual(report["jobs"][0]["status"], "needs_weights")
+                with patch("run_nvidia_campaign.fingerprint", return_value="983f1562" + "0" * 56):
+                    report = prepare(["svhn"], root)
+                self.assertTrue(report["pretrained_weights_verified"])
+                self.assertEqual(report["jobs"], [{"dataset": "svhn", "status": "prepared",
+                                                  "development_examples": 42}])
+                self.assertEqual(loader.call_count, 5)
+                loader.assert_called_with("svhn", root)
+
+    def test_emnist_preflight_accepts_raw_or_legacy_test_files(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw = root / "raw"
+            raw.mkdir()
+            processed = root / "processed"
+            processed.mkdir()
+            development = SimpleNamespace(raw_folder=raw, processed_folder=processed, split="balanced",
+                                          training_file="training_balanced.pt", test_file="test_balanced.pt")
+            images = raw / "emnist-balanced-test-images-idx3-ubyte"
+            labels = raw / "emnist-balanced-test-labels-idx1-ubyte"
+            images.write_bytes(b"fixture")
+            labels.touch()
+            with self.assertRaisesRegex(ValueError, labels.name):
+                check_held_out_inputs("emnist_balanced", development, root)
+            labels.write_bytes(b"fixture")
+            check_held_out_inputs("emnist_balanced", development, root)
+            labels.unlink()
+            (processed / development.training_file).write_bytes(b"fixture")
+            (processed / development.test_file).write_bytes(b"fixture")
+            check_held_out_inputs("emnist_balanced", development, root)
+
     def test_only_complete_cuda_results_can_pass_the_accuracy_gate(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

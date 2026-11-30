@@ -12,7 +12,8 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 import torch
-from torchvision.datasets import CIFAR100
+from torchvision.datasets import CIFAR100, SVHN
+from torchvision.datasets.utils import check_integrity
 from torchvision.models import ConvNeXt_Tiny_Weights
 
 from audit_id_one_epoch import audit, checkpoint_policy, read_csv, verify_close, verify_splits
@@ -38,9 +39,29 @@ def open_development(name, data_root):
     return load_dataset(DATASETS[name], data_root / "datasets", train=True, transform=None, download=False)
 
 
+def check_held_out_inputs(name, development, data_root):
+    # CIFAR and the other MNIST loaders already check for both splits when opening training data.
+    if name == "svhn":
+        _, filename, checksum = SVHN.split_list["test"]
+        path = data_root / "datasets" / "svhn" / filename
+        if not check_integrity(path, checksum):
+            raise ValueError(f"Official SVHN test archive is missing or has an invalid checksum: {path}")
+    if name == "emnist_balanced":
+        processed = Path(development.processed_folder)
+        if (processed / development.training_file).is_file() and (processed / development.test_file).is_file():
+            return
+        for resource in ("images-idx3-ubyte", "labels-idx1-ubyte"):
+            path = Path(development.raw_folder) / f"emnist-{development.split}-test-{resource}"
+            if not path.is_file() or path.stat().st_size == 0:
+                raise ValueError(f"Official EMNIST test file is missing or empty: {path}")
+
+
 def prepare(dataset_names, data_root):
     weights = ConvNeXt_Tiny_Weights.IMAGENET1K_V1
     weight_path = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
+    weights_present = weight_path.is_file()
+    weight_checksum = weight_path.stem.rsplit("-", 1)[-1]
+    weights_verified = weights_present and fingerprint(weight_path).startswith(weight_checksum)
     jobs = []
     for name in dataset_names:
         try:
@@ -48,14 +69,23 @@ def prepare(dataset_names, data_root):
         except (RuntimeError, OSError, ValueError, EOFError) as error:
             jobs.append({"dataset": name, "status": "needs_data", "reason": str(error)})
             continue
-        jobs.append({"dataset": name, "status": "prepared" if weight_path.is_file() else "needs_weights",
-                     "development_examples": len(development)})
-        del development
+        development_examples = len(development)
+        try:
+            check_held_out_inputs(name, development, data_root)
+        except (OSError, ValueError) as error:
+            jobs.append({"dataset": name, "status": "needs_test_data", "reason": str(error)})
+            continue
+        finally:
+            del development
+        job = {"dataset": name, "status": "prepared", "development_examples": development_examples}
+        if not weights_verified:
+            job.update(status="needs_weights", reason="Cached weights are missing or have an invalid checksum")
+        jobs.append(job)
     has_cuda = cuda_available()
     return {"cuda_available": has_cuda, "cuda_device": torch.cuda.get_device_name(0) if has_cuda else None,
             "pytorch_cuda_version": torch.version.cuda, "pretrained_weights": str(weight_path),
-            "pretrained_weights_present": weight_path.is_file(), "epochs": EPOCHS,
-            "minimum_top1_percent": MIN_TOP1_PERCENT, "jobs": jobs}
+            "pretrained_weights_present": weights_present, "pretrained_weights_verified": weights_verified,
+            "epochs": EPOCHS, "minimum_top1_percent": MIN_TOP1_PERCENT, "jobs": jobs}
 
 
 def write_status(path, report):

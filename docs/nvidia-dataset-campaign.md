@@ -24,8 +24,11 @@ the digit and image archives and pretrained weights described in the notebook
 guide. The runner reads `<data-root>/datasets/<dataset>` for notebooks 14–19,
 `<data-root>/cifar100/cifar-100-python/` for notebook 04, and the torchvision
 ConvNeXt-Tiny weights in the Torch Hub cache. Planning checks development data
-and the weights file. The official test split is evaluated by each notebook
-after it freezes its calibration choices.
+and verifies the cached weights against the SHA-256 prefix published by
+torchvision. It checks the SVHN test archive checksum and the presence
+of EMNIST Balanced test files because those training loaders can succeed
+without their held-out inputs. Planning does not load official test images
+or labels. Each notebook evaluates the test split after freezing calibration.
 
 ```bash
 python scripts/run_nvidia_campaign.py --data-root /path/to/cache
