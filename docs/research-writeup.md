@@ -647,6 +647,19 @@ scores. The frozen SDM policies admitted zero CIFAR and SVHN images, so
 the useful score separation came from the ranking comparison.
 [Full SVHN report](https://github.com/Catpockets/sdm-vision-reliability/blob/8c7ea02bd3c5e1ee6f8721883afe80a76eeed194/docs/cifar-far-ood-results.md)
 
+### 3.10 One-epoch CIFAR-10 and in-distribution SVHN
+
+In a separate one-epoch ConvNeXt-Tiny run for each dataset, CIFAR-10 reached
+95.75% top-1 on 10,000 official test images and SVHN reached 94.46% on
+26,032 official test images. With 100 calibration labels per class, frozen
+SDM admitted 4,055 CIFAR-10 predictions with two errors (40.55% coverage)
+and 3,442 SVHN predictions with nine errors (13.22% coverage). At its own
+frozen operating point, temperature softmax admitted 99.90% of CIFAR-10
+and 96.14% of SVHN at 95.82% and 96.22% precision, respectively. Temperature
+softmax had lower NLL and ECE at both budgets. The audit rebuilt the SDM
+rules from calibration embeddings and matched all test admissions.
+[One-epoch report](https://github.com/Catpockets/sdm-vision-reliability/blob/122d6e2e49f9802a9cf91dce1b5dc5ff9ddb0304/docs/cifar10-svhn-one-epoch.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -802,7 +815,8 @@ paused campaign.
 
 ## 6. Remaining results and final conclusion
 
-CIFAR-10 and in-distribution SVHN results remain incomplete. EMNIST is verified
+The planned 20-epoch CIFAR-10 and in-distribution SVHN experiments remain
+open. Section 3.10 reports the audited one-epoch results. EMNIST is verified
 and included. The completed CIFAR-100-C and SVHN far-OOD audit supplies the
 frozen-rule coverage, admitted precision, and OOD admission counts for the
 two existing CIFAR-100 checkpoints. The [analysis plan](experiment-design.md#results-tables-and-figure-plan)
