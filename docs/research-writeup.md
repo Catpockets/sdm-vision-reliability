@@ -690,6 +690,15 @@ admissions, the separately calibrated global temperature cutoff reached
 Draws share their calibration pool, checkpoint, and official test set.
 [Calibration-subset study](https://github.com/Catpockets/sdm-vision-reliability/blob/a3d472c02768ab8a2a2a5c4dfa03b80f1ac49e9e/docs/calibration-draw-sensitivity.md)
 
+In 40 of the 47 failed shared-rule fits, every class passed at some cutoff,
+while none passed jointly at a single cutoff. Separate class rules with at
+least 20 retained calibration examples recovered admissions in 41 draws, at
+4.26–50.21% test coverage and at least 99.55% test precision. At matched
+counts by predicted class, class-specific SDM made fewer errors than temperature
+in 32 draws, tied in seven, and made more errors in two. This uses the same
+fixed calibration pools, checkpoints, and test splits.
+[Class-specific recovery study](https://github.com/Catpockets/sdm-vision-reliability/blob/29427f4b210f77dce2c075b06b838dc4c091b5d0/docs/calibration-rule-recovery.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
