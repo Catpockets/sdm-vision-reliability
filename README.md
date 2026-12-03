@@ -77,6 +77,50 @@ and fallback calls for SDM, confidence routing with calibration-frozen cutoffs a
 matched budgets, and each standalone classifier. It binds the inputs to the existing benchmark evidence and screens
 test images against the development population of both classifiers.
 
+Use `python scripts/benchmark_subset_cascade.py --help` to reproduce the latency measurement
+from the same checkpoints and routing audit. Timings cover preprocessing, synchronized inference,
+routing and fallback from decoded in-memory images through CPU predictions. Set batch sizes to
+measure the crossover and use `--compare-sdm-cache` to time the cached reference calculations.
+
+Use `python scripts/benchmark_streaming_cascade.py --help` to replay single-image arrivals using
+live inference and deadline-based batching. The per-image exports record batch-fill wait,
+worker backlog, inference duration, and total arrival-to-prediction latency.
+Add `--compare-periodic-arrivals` to interleave Poisson and evenly spaced
+streams with the same images, request count and trace duration. The report
+adds an arrival-pattern field to each stream and aggregate.
+Use `python scripts/audit_queue_deadlines.py --help` to pair requests from a
+saved replay and count how often each route meets a response deadline. The
+audit compares all routes with equally batched ConvNeXt and reports correct
+predictions delivered by the deadline.
+Pass `--response-deadline-ms 100 --fallback-reserve-ms 30` to compare the
+normal cascades with deadline-aware variants. After ResNet and routing score
+computation, the variants keep the ResNet prediction when an otherwise
+delegated request has less than 30 ms left in its response budget. The
+batch still returns together. The report includes withheld fallback calls
+and correct predictions delivered by the response deadline.
+Supply multiple values, such as `--fallback-reserve-ms 10 30 50`, to
+interleave several reserves in one replay. Add `--include-resnet-only` to
+compare a route that returns the ResNet prediction without scoring or
+fallback. The deadline audit reports which configurations are on the
+observed tradeoff between overall accuracy and correct on-time responses.
+Add `--compare-skip-expired` to compare each guarded cached SDM route
+with a variant that skips SDM score computation when no request can use
+fallback after ResNet inference. If any request still has enough time,
+the worker computes SDM scores and checks the budget again before fallback.
+Use `python scripts/benchmark_expired_score_cost.py --help` to time both paths
+on identical batches with fallback disabled and record the paired durations.
+Add `--compare-score-eligible` to test scoring only requests with remaining
+fallback budget. The worker rechecks that budget before fallback. To measure
+mixed batches directly, use `benchmark_expired_score_cost.py --sizes 8
+--eligible-counts 1 4 7` with the same checkpoint inputs.
+Add `--compare-suffix` to that direct benchmark to test a contiguous slice
+against gathering the same suffix and against full scoring. The live
+`--compare-score-suffix` option uses a slice for contiguous eligible requests
+and gathers rows if the mask is noncontiguous.
+To test the replay output and deadline audit with a simulated clock and
+models, run `python -m unittest discover -s tests -p test_streaming_cli.py`.
+The fixture uses no saved checkpoints or datasets.
+
 Use `python scripts/evaluate_corruption_cascade.py --help` to measure the
 full-coverage cascades on the same clean and corrupted inputs. Regenerate the
 primary corruption export with the current script to include the per-draw
@@ -247,11 +291,51 @@ the tables and plots. Clear outputs before committing notebook edits.
 For project context, read the [project brief](docs/project-brief.md) and
 [research reference](docs/allen-schmaltz-sdm.md).
 
+## Dataset reliability notebooks 14–19
+
+The six independent reliability notebooks apply notebook 04's precision/recall,
+temperature, calibration, selective-prediction, confusion, and recall-versus-coverage
+comparisons to different datasets:
+
+| Notebook | Dataset |
+|---|---|
+| [14](notebooks/14_cifar10_sdm_calibration_comparison.ipynb) | CIFAR-10 |
+| [15](notebooks/15_mnist_sdm_calibration_comparison.ipynb) | MNIST |
+| [16](notebooks/16_fashion_mnist_sdm_calibration_comparison.ipynb) | Fashion-MNIST |
+| [17](notebooks/17_kmnist_sdm_calibration_comparison.ipynb) | KMNIST |
+| [18](notebooks/18_emnist_balanced_sdm_calibration_comparison.ipynb) | EMNIST Balanced |
+| [19](notebooks/19_svhn_sdm_calibration_comparison.ipynb) | SVHN |
+
+With a compatible PyTorch/torchvision training environment active:
+
+```bash
+python -m pip install -r requirements-training.txt
+python -m jupyterlab notebooks/14_cifar10_sdm_calibration_comparison.ipynb
+```
+
+Full runs train a separate ConvNeXt-Tiny model per dataset; GPU execution is
+recommended. For a small pipeline check, use
+`python scripts/run_dataset_notebook.py --dataset mnist --mode smoke`.
+See [setup, evaluation protocol, and saved artifacts](docs/dataset-reliability-notebooks.md)
+for all metrics, offline preparation, cache locations, and validation details.
+
 ## Status
 
 🚧 **Active Research Project**
 
 The methodology, experiments, and repository structure will evolve throughout development.
+
+## Regression tests
+
+GitHub Actions runs the CPU regression suite on pull requests and pushes to
+`main`. After installing `requirements-training.txt` in your Python 3.12
+environment, run the same tests from the repository root.
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The suite uses small fixtures and runs without dataset or model downloads.
 
 ## Team
 
