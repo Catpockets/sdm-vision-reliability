@@ -52,6 +52,10 @@ images whose pixels exactly match any image in that draw’s training or calibra
 Those predictions and their exclusion flags remain in the export. The results are
 exploratory evidence for the sampled classes. See [issue #35](https://github.com/Catpockets/sdm-vision-reliability/issues/35).
 
+Use `python scripts/audit_subset_sdm_regions.py --help` to explain each saved SDM region.
+The calibration-only audit counts class support and lower-tail scores at every candidate
+similarity cutoff and identifies classes that prevent a shared reliability region.
+
 To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
 see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
 and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively
