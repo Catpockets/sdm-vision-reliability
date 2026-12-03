@@ -11,9 +11,10 @@ import torch
 
 from audit_cifar_corruption_slices import grouped_aurc
 from audit_cifar_far_ood import auc
+from audit_subset_sdm_regions import cutoff_candidates
 from benchmark_datasets import DATASETS, load_dataset
 from build_dataset_notebooks import CATALOG, ROOT
-from evaluate_class_local_sdm import match_by_predicted_class, matched_temperature_admitted
+from evaluate_class_local_sdm import local_admitted, local_gates, match_by_predicted_class, matched_temperature_admitted
 from shift_metrics import admission_mask, fingerprint, metric_functions, notebook_definitions, threshold_for_target
 
 COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032), "mnist": (60000, 10000),
@@ -168,8 +169,10 @@ def fit_sdm_rule(namespace, calibration, distances, q):
 
 
 def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs=1, normalization=None,
-          rebuild_neighbors=False):
-    replay_sdm = replay_sdm or match_coverage or rebuild_neighbors
+          rebuild_neighbors=False, class_specific_support=None):
+    if class_specific_support is not None and class_specific_support < 1:
+        raise ValueError("Class-specific calibration support must be positive")
+    replay_sdm = replay_sdm or match_coverage or rebuild_neighbors or class_specific_support is not None
     names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
              "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
              "temperature_fits_full.csv", "test_hr_metrics_full.csv", "test_reliability_metrics_full.csv")
@@ -261,6 +264,7 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
         nearest = np.array([float(row["nearest_distance_squared"]) for row in rows], dtype=np.float32)
     frozen = {}
     matched = {}
+    local = {}
     for track in TRACKS:
         mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(large, dtype=bool)
         cal = {key: value[mask] for key, value in calibration.items()}
@@ -280,7 +284,9 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
         counts = accepted_counts(admitted, correct)
         found = regions[track]["region_found_on_calibration"] == "True"
         if replay_sdm:
-            cdfs, cal_region, cal_admitted, _, _ = fit_sdm_rule(namespace, cal, cal_distances[mask], cal_q[mask])
+            cdfs, cal_region, cal_admitted, cal_sdm, cal_q_prime = fit_sdm_rule(
+                namespace, cal, cal_distances[mask], cal_q[mask]
+            )
             verify_close(namespace["conservative_distance_quantile"](nearest, cdfs), distances,
                          f"{track} replayed test distance quantiles")
             test_q_prime = namespace["rescaled_similarity"](similarity, sdm[position, predictions])
@@ -289,14 +295,28 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
                 raise ValueError(f"Replayed SDM region or test admissions disagree for {track}")
             if found:
                 verify_close(cal_region["q_prime_min"], fits[track]["q_prime_min"], f"{track} replayed similarity floor")
-            if match_coverage:
+            if match_coverage or class_specific_support is not None:
                 cal_pred = cal["predictions"]
                 cal_temperature = namespace["temperature_probabilities"](cal["logits"], temperature)
-                cal_scores = cal_temperature[np.arange(len(cal_pred)), cal_pred]
+                cal_indices = np.arange(len(cal_pred))
+                cal_scores = cal_temperature[cal_indices, cal_pred]
+                test_temperature = probabilities[f"temperature_{track}"][position, predictions]
+            if match_coverage:
                 matches = match_by_predicted_class(cal_pred, cal_scores, cal_admitted, classes)
-                matched[track] = compare_matched_selection(
-                    predictions, correct, probabilities[f"temperature_{track}"][position, predictions], admitted, matches,
-                )
+                matched[track] = compare_matched_selection(predictions, correct, test_temperature, admitted, matches)
+            if class_specific_support is not None:
+                candidates = cutoff_candidates(cal_sdm, cal_q_prime, cal["targets"], namespace["TARGET_ALPHA"],
+                                               namespace["upstream_empirical_quantile"])
+                gates = local_gates(candidates, classes, class_specific_support)
+                cal_local = local_admitted(cal_pred, cal_q_prime, cal_sdm[cal_indices, cal_pred], gates)
+                test_local = local_admitted(predictions, test_q_prime, sdm[position, predictions], gates)
+                matches = match_by_predicted_class(cal_pred, cal_scores, cal_local, classes)
+                local[track] = {
+                    "calibration_admissions": accepted_counts(cal_local, cal_pred == cal["targets"]),
+                    "supported_classes": {name: gate for name, gate in zip(metadata["class_names"], gates, strict=True)
+                                          if gate is not None},
+                    **compare_matched_selection(predictions, correct, test_temperature, test_local, matches),
+                }
         if (counts["admitted"] != int(regions[track]["test_admitted"])
                 or found != fits[track]["finite_hr_region"] or (counts["admitted"] and not found)):
             raise ValueError(f"SDM region and saved test admissions disagree for {track}")
@@ -339,6 +359,7 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
         "test_exact_development_pixel_matches": exact_pixel_matches,
         "quality": quality, "frozen_rules": frozen,
         **({"matched_selection": matched} if match_coverage else {}),
+        **({"class_specific_selection": local} if class_specific_support is not None else {}),
         "artifacts": {name: fingerprint(path) for name, path in paths.items()},
     }
 
