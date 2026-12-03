@@ -25,6 +25,8 @@ Balanced had zero frozen SDM admissions at both budgets, so their test-count
 comparisons have undefined precision. The calibration-frozen temperature
 policies matched every predicted-class count during calibration. Test coverage
 still differed in all four nonempty comparisons.
+The [class-specific replay](archived-class-specific-selection.md) applies
+separate rules to each supported class on the same four checkpoints.
 
 ## Reproduce
 
