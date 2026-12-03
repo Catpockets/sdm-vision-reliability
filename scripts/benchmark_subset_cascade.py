@@ -109,6 +109,8 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         embeddings = model.embed((inputs.float() / 255 - mean) / std)
         logits = model.classifier(embeddings).cpu().numpy()
         predictions = logits.argmax(1)
+        if method == "resnet":
+            return checkpoint_classes[predictions], np.zeros(len(pixels), dtype=bool)
         if always_fallback:
             admitted = np.zeros(len(predictions), dtype=bool)
         elif method == "temperature":
