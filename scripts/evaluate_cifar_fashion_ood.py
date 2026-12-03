@@ -48,26 +48,26 @@ def policy_outputs(experiment, arrays):
     return scores
 
 
-def fashion_export(replay, dataset, hashes, path, batch_size):
+def inference_export(replay, dataset, hashes, path, batch_size, *, dataset_name, label_key, preprocessing):
     experiment = replay.experiment
     receipt = {
         "checkpoint_sha256": replay.identity["checkpoint_sha256"],
         "calibration_artifacts_sha256": replay.identity["calibration_artifacts_sha256"],
         "test_files_sha256": hashes,
-        "preprocessing": "Convert grayscale to RGB, then use the frozen CIFAR ConvNeXt transform",
+        "preprocessing": preprocessing,
         "inference_driver_sha256": fingerprint(Path(__file__).with_name("evaluate_matched_shift.py")),
         "device": str(experiment.device),
         "batch_size": batch_size,
     }
     if not path.exists():
-        print("Running the frozen checkpoint on 10,000 Fashion-MNIST images", flush=True)
+        print(f"Running the frozen checkpoint on {len(dataset):,} {dataset_name} images", flush=True)
         arrays = infer(experiment.model, DataLoader(dataset, batch_size=batch_size), experiment.device, "convnext")
         if not np.array_equal(arrays["targets"], np.asarray(dataset.targets)):
-            raise ValueError("Fashion-MNIST inference changed the official test order")
+            raise ValueError(f"{dataset_name} inference changed the official test order")
         scores = policy_outputs(experiment, arrays)
         with NamedTemporaryFile(dir=path.parent) as stream:
             np.savez_compressed(stream, logits=arrays["logits"], embeddings=arrays["embeddings"],
-                                fashion_labels=arrays["targets"], dataset_indices=np.arange(len(dataset)),
+                                **{label_key: arrays["targets"]}, dataset_indices=np.arange(len(dataset)),
                                 receipt=json.dumps(receipt, sort_keys=True), **scores)
             stream.flush()
             os.link(stream.name, path)
@@ -80,11 +80,11 @@ def fashion_export(replay, dataset, hashes, path, batch_size):
                 or values["embeddings"].shape != (len(dataset), 768)
                 or any(not np.isfinite(value).all() for value in values.values())
                 or not np.array_equal(arrays["dataset_indices"], np.arange(len(dataset)))
-                or not np.array_equal(arrays["fashion_labels"], np.asarray(dataset.targets))):
-            raise ValueError("Fashion-MNIST export does not match the checkpoint or official test order")
+                or not np.array_equal(arrays[label_key], np.asarray(dataset.targets))):
+            raise ValueError(f"{dataset_name} export does not match the checkpoint or official test order")
         for name, score in policy_outputs(experiment, values).items():
             if not np.array_equal(score, arrays[name]):
-                raise ValueError(f"Fashion-MNIST export has inconsistent scores in {name}")
+                raise ValueError(f"{dataset_name} export has inconsistent scores in {name}")
     return receipt
 
 
@@ -94,7 +94,10 @@ def report(run, data, folders, verified_grid, class_shift, export, batch_size, d
     if replay.rules != previous["rules"] or any(value != previous[key] for key, value in replay.identity.items()):
         raise ValueError("Replayed calibration differs from the published class-specific report")
     dataset, hashes = official_fashion(data, replay.experiment.transform)
-    receipt = fashion_export(replay, dataset, hashes, export, batch_size)
+    receipt = inference_export(
+        replay, dataset, hashes, export, batch_size, dataset_name="Fashion-MNIST", label_key="fashion_labels",
+        preprocessing="Convert grayscale to RGB, then use the frozen CIFAR ConvNeXt transform",
+    )
     clean = replay_slice(replay.experiment, replay.rules, folders[0] / "clean_outputs.npz")
     ood = replay_slice(replay.experiment, replay.rules, export)
     tracks = {}

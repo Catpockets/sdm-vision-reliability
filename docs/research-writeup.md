@@ -687,6 +687,13 @@ same per-class clean test count, the SDM and temperature scores yielded
 six and 261 expected false admissions. Both evaluations used the same
 CIFAR-100 ConvNeXt checkpoint. [Fashion-MNIST far-OOD report](cifar100-class-specific-fashion-ood.md)
 
+On the closer CIFAR-10 comparison, two test images matched CIFAR-100 pixels
+exactly and were excluded. The same class-specific rules admitted 277 of
+the remaining 9,998 images, compared with 1,134 for calibration-matched
+temperature. This comparison measures admission outside the CIFAR-100
+label task on a dataset with related categories.
+[CIFAR-10 overlap-screened report](cifar100-class-specific-cifar10.md)
+
 All five class-specific precision misses occurred under glass blur. Of 71
 admitted errors, 66 came from images the backbone classified correctly when
 clean and 67 were predicted as leopard. The 90%-retention logit-margin guard

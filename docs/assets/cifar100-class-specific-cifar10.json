@@ -1,0 +1,381 @@
+{
+  "inference_receipt": {
+    "checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+    "calibration_artifacts_sha256": {
+      "best_checkpoint.pt": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+      "split_indices.npz": "2f64b2c021b9c5dbb606a7f65c893676a44fa67f239fca5175d5fb190bb64254",
+      "reference_outputs.npz": "f49c6efe960273e33467234187a4c1671ce267c14a2b1957dcddf766fec6fb36",
+      "calibration_enlarged_outputs.npz": "6833c36254971fd6077f8d50bc770b9dc07a86da1c0c9907f752baa72083d88f"
+    },
+    "test_files_sha256": {
+      "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+    },
+    "preprocessing": "Use the frozen CIFAR ConvNeXt transform on the original RGB images",
+    "inference_driver_sha256": "45367d8e0655f64a892c0b0ace08aecf6bf476589dd049cab36e5242a9caca07",
+    "device": "mps",
+    "batch_size": 128
+  },
+  "cifar10_export_sha256": "75fc9436a09dfefecc479593d05fd996a0c74e6456b242706dca2476dc55069d",
+  "verified_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "class_specific_report_sha256": "1570d036945ec19d6d7a424b7c7da583b6cafb026c4d26a70ccab9f3b49e8878",
+  "cifar100_source_sha256": {
+    "train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+    "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+  },
+  "clean_examples": 10000,
+  "official_cifar10_test_examples": 10000,
+  "excluded_cifar10_indices_by_source": {
+    "cifar100_development": [
+      1492
+    ],
+    "cifar100_test": [
+      9345
+    ]
+  },
+  "cifar10_examples": 9998,
+  "tracks": {
+    "standard_25": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "cifar10_false_admissions": 0,
+          "cifar10_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 274,
+            "correct_admitted": 274
+          },
+          "cifar10_false_admissions": 0,
+          "cifar10_false_admissions_by_cifar_prediction": {}
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 301,
+            "correct_admitted": 298
+          },
+          "cifar10_false_admissions": 8,
+          "cifar10_false_admissions_by_cifar_prediction": {
+            "8": 2,
+            "41": 3,
+            "48": 3
+          }
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8509,
+            "correct_admitted": 8089
+          },
+          "cifar10_false_admissions": 4359,
+          "cifar10_false_admissions_by_cifar_prediction": {
+            "1": 3,
+            "2": 5,
+            "3": 37,
+            "4": 7,
+            "5": 7,
+            "6": 6,
+            "7": 7,
+            "8": 4,
+            "9": 2,
+            "10": 5,
+            "12": 113,
+            "13": 450,
+            "14": 20,
+            "15": 248,
+            "16": 3,
+            "17": 10,
+            "18": 5,
+            "19": 424,
+            "20": 2,
+            "21": 8,
+            "22": 2,
+            "23": 6,
+            "25": 4,
+            "26": 52,
+            "27": 30,
+            "28": 2,
+            "29": 22,
+            "30": 12,
+            "31": 14,
+            "32": 11,
+            "33": 3,
+            "34": 86,
+            "35": 2,
+            "36": 30,
+            "37": 31,
+            "38": 306,
+            "39": 4,
+            "40": 7,
+            "41": 13,
+            "42": 72,
+            "43": 22,
+            "44": 145,
+            "45": 7,
+            "48": 22,
+            "49": 6,
+            "50": 35,
+            "51": 6,
+            "55": 31,
+            "56": 2,
+            "57": 1,
+            "58": 886,
+            "59": 2,
+            "60": 3,
+            "63": 9,
+            "64": 39,
+            "65": 204,
+            "66": 20,
+            "67": 20,
+            "68": 3,
+            "69": 66,
+            "70": 2,
+            "71": 10,
+            "72": 133,
+            "73": 22,
+            "74": 66,
+            "75": 4,
+            "76": 15,
+            "77": 2,
+            "78": 19,
+            "79": 16,
+            "80": 32,
+            "81": 57,
+            "83": 1,
+            "84": 8,
+            "85": 59,
+            "86": 6,
+            "87": 13,
+            "88": 4,
+            "89": 47,
+            "90": 110,
+            "91": 6,
+            "93": 30,
+            "95": 43,
+            "97": 49,
+            "98": 1
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 0.0,
+          "expected_cifar10_false_admissions": 0.0
+        },
+        "temperature": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 1.0,
+          "expected_cifar10_false_admissions": 7.0
+        }
+      }
+    },
+    "enlarged_100": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "cifar10_false_admissions": 0,
+          "cifar10_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 3889,
+            "correct_admitted": 3878
+          },
+          "cifar10_false_admissions": 277,
+          "cifar10_false_admissions_by_cifar_prediction": {
+            "13": 41,
+            "15": 5,
+            "19": 12,
+            "26": 1,
+            "34": 1,
+            "36": 1,
+            "37": 1,
+            "38": 10,
+            "42": 1,
+            "57": 1,
+            "58": 189,
+            "81": 1,
+            "85": 1,
+            "89": 12
+          }
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 3858,
+            "correct_admitted": 3807
+          },
+          "cifar10_false_admissions": 1134,
+          "cifar10_false_admissions_by_cifar_prediction": {
+            "3": 13,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 2,
+            "12": 19,
+            "13": 140,
+            "14": 6,
+            "15": 81,
+            "19": 91,
+            "21": 2,
+            "22": 1,
+            "26": 8,
+            "27": 2,
+            "29": 3,
+            "30": 2,
+            "31": 3,
+            "34": 30,
+            "36": 8,
+            "37": 5,
+            "38": 97,
+            "39": 1,
+            "41": 2,
+            "42": 22,
+            "43": 4,
+            "44": 21,
+            "45": 1,
+            "48": 4,
+            "50": 3,
+            "51": 2,
+            "57": 1,
+            "58": 369,
+            "63": 1,
+            "64": 5,
+            "65": 38,
+            "66": 6,
+            "69": 8,
+            "73": 2,
+            "74": 11,
+            "76": 2,
+            "77": 1,
+            "78": 2,
+            "80": 5,
+            "81": 9,
+            "84": 2,
+            "85": 22,
+            "86": 2,
+            "87": 1,
+            "88": 1,
+            "89": 19,
+            "90": 27,
+            "93": 6,
+            "95": 2,
+            "97": 12
+          }
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8488,
+            "correct_admitted": 8073
+          },
+          "cifar10_false_admissions": 4310,
+          "cifar10_false_admissions_by_cifar_prediction": {
+            "1": 3,
+            "2": 5,
+            "3": 37,
+            "4": 7,
+            "5": 7,
+            "6": 6,
+            "7": 7,
+            "8": 4,
+            "9": 2,
+            "10": 4,
+            "12": 111,
+            "13": 446,
+            "14": 20,
+            "15": 244,
+            "16": 3,
+            "17": 10,
+            "18": 5,
+            "19": 417,
+            "20": 2,
+            "21": 8,
+            "22": 2,
+            "23": 6,
+            "25": 4,
+            "26": 52,
+            "27": 30,
+            "28": 2,
+            "29": 22,
+            "30": 12,
+            "31": 14,
+            "32": 11,
+            "33": 3,
+            "34": 84,
+            "35": 2,
+            "36": 30,
+            "37": 31,
+            "38": 303,
+            "39": 4,
+            "40": 6,
+            "41": 12,
+            "42": 71,
+            "43": 22,
+            "44": 144,
+            "45": 7,
+            "48": 21,
+            "49": 6,
+            "50": 34,
+            "51": 6,
+            "55": 31,
+            "56": 2,
+            "57": 1,
+            "58": 886,
+            "59": 2,
+            "60": 3,
+            "63": 9,
+            "64": 39,
+            "65": 200,
+            "66": 19,
+            "67": 20,
+            "68": 3,
+            "69": 66,
+            "70": 2,
+            "71": 10,
+            "72": 131,
+            "73": 22,
+            "74": 63,
+            "75": 4,
+            "76": 15,
+            "77": 2,
+            "78": 19,
+            "79": 15,
+            "80": 32,
+            "81": 54,
+            "83": 1,
+            "84": 7,
+            "85": 58,
+            "86": 6,
+            "87": 13,
+            "88": 4,
+            "89": 47,
+            "90": 109,
+            "91": 6,
+            "93": 30,
+            "95": 40,
+            "97": 49,
+            "98": 1
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 11.0,
+          "expected_cifar10_false_admissions": 237.0
+        },
+        "temperature": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 51.0,
+          "expected_cifar10_false_admissions": 1062.0
+        }
+      }
+    }
+  }
+}
