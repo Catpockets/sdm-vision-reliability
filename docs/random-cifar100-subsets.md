@@ -107,3 +107,56 @@ python -m unittest discover -s tests
 ```
 
 Keep notebook outputs cleared in Git. Full-run artifacts live outside the repo.
+
+## Recreate the admission-versus-class-count plot
+
+The additional notebooks in `notebooks/random_cifar100_class_count/` run five
+trials at each of **2, 3, 4, 5, 10, 25 classes**. Each trial has one fixed random
+class order. Smaller sets are nested inside larger ones. The ten-class set is
+exactly the set from the corresponding original trial, allowing its existing
+checkpoint and results to be reused. Two-stage random ordering first permutes
+the randomly selected ten classes, then permutes the remaining 90 classes. This
+keeps each fixed-size subset random while preserving the completed ten-class tasks.
+
+The backend stays **ConvNeXt-Tiny plus frozen identity-adaptor SDM**. This does not
+claim to reproduce an unspecified reference model or the learned ResNet adaptor.
+All architecture, optimizer, augmentation, epoch count, split/calibration sizes
+per class, alpha and training seed remain fixed. Larger K also increases total
+training and calibration data, so this is not a fixed-total-data experiment.
+
+From the repository root:
+
+```bash
+python scripts/run_class_count_campaign.py --counts 2 --trials 1 --mode smoke --offline
+python scripts/run_class_count_campaign.py --mode benchmark --offline
+python scripts/run_class_count_campaign.py --mode benchmark --summary-only
+```
+
+Use `--counts 2 3 4 5 25` to train only the 25 additional models while including
+existing ten-class results in the final report. Default full execution covers all
+30 tasks and reuses compatible checkpoints. Each K notebook executes its five
+trials. `07_admission_by_class_count.ipynb` only reads/plots saved results.
+
+`SDM_CLASS_COUNT_ROOT` / `--output-root` defaults to
+`~/.cache/sdm-vision-reliability/runs/random_cifar100_class_count_v1`.
+`SDM_TEN_CLASS_ROOT` / `--ten-class-root` identifies the original ten-class
+campaign. `SDM_DATA_DIR` chooses the shared CIFAR-100 cache. Checkpoints and
+outputs have separate K/trial/mode directories. The class-count manifest freezes
+all 30 class sets before training. A changed manifest is rejected.
+
+The summary validates class IDs, mode, protocol, and common training settings
+before combining results. Each of `admission_alpha95_cal25.png` and
+`admission_alpha95_cal100.png` shows:
+
+- X: number of classes, at 2, 3, 4, 5, 10, 25.
+- Y: selected-class test coverage of the frozen alpha-0.95 SDM HR rule.
+- Colored dots: the five trial outcomes, including zero admissions.
+- Line and error bars: arithmetic mean ± one sample standard deviation across
+  all five trials; intervals clip to the valid 0–100% range. These are descriptive
+  between-trial variation, **not confidence intervals**.
+
+A count with incomplete trials has individual measured dots and an explicit
+completion label, but no aggregate mean. Companion `precision_K*.png` figures
+retain precision, Wilson intervals, coverage and admitted counts. Summary CSVs
+include nonempty-trial counts, and the all-results CSV links each row to its
+source metadata. Do not treat undefined precision as 0 or 100%.

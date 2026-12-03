@@ -215,3 +215,7 @@ This project builds on research into the **Similarity-Distance-Magnitude (SDM)**
 train fresh classifiers on five seeded random selections of ten classes. All
 outcomes remain visible, including zero SDM coverage. See the
 [protocol and run commands](docs/random-cifar100-subsets.md).
+
+The [class-count notebooks](notebooks/random_cifar100_class_count/) extend the same
+five trials to 2, 3, 4, 5, 10, and 25 nested classes and plot SDM admission at
+alpha 0.95 against class count, with individual trials and mean ± one standard deviation.

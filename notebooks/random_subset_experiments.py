@@ -31,7 +31,7 @@ def freeze_manifest(root):
 
 
 class SelectedClasses:
-    """Keep original dataset indices, expose ten remapped labels.
+    """Keep original dataset indices, expose remapped labels for the selected classes.
 
     Excluded indices are deliberately inaccessible. DataLoaders must use the
     selected split indices, never this full-length wrapper directly.
@@ -40,10 +40,10 @@ class SelectedClasses:
         self.base = base
         self.transform = getattr(base, "transform", None)
         self.original_class_ids = np.asarray(classes, dtype=np.int64)
-        if len(self.original_class_ids) != 10 or len(np.unique(classes)) != 10 or min(classes) < 0 or max(classes) >= 100:
-            raise ValueError('Expected ten unique CIFAR-100 class IDs')
+        if not 2 <= len(self.original_class_ids) <= 100 or len(np.unique(classes)) != len(classes) or min(classes) < 0 or max(classes) >= 100:
+            raise ValueError('Expected 2–100 unique CIFAR-100 class IDs')
         mapping = np.full(100, -1, dtype=np.int64)
-        mapping[self.original_class_ids] = np.arange(10)
+        mapping[self.original_class_ids] = np.arange(len(classes))
         self.targets = mapping[np.asarray(base.targets)]
         self.classes = [base.classes[c] for c in self.original_class_ids]
 
