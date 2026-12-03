@@ -63,6 +63,14 @@ controls use thresholds frozen to match each SDM policy's calibration budget
 within the predicted class. A retrospective comparison also matches the eligible
 test call counts within class to check score ranking at equal held-out coverage.
 
+Use `python scripts/evaluate_class_local_corruption.py --help` to replay the same
+frozen policies on CIFAR-100-C Gaussian noise and motion blur at severities 1, 3,
+and 5. Supply the subset benchmark, the routing receipt with calibration
+budgets, the screening receipt, and the clean and corrupted dataset roots. The script checks the
+clean checkpoint replay and scores the same image IDs and clean-derived
+exclusions in every condition. It writes per-draw, per-policy precision and
+coverage plus per-image predictions and admission masks.
+
 To compare two-stage routing from saved subset predictions and the full-class ConvNeXt campaign,
 see `python scripts/evaluate_subset_cascade.py --help`. The audit reports full-coverage accuracy
 and fallback calls for SDM, confidence routing with calibration-frozen cutoffs and retrospectively
