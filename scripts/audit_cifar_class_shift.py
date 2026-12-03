@@ -1,6 +1,7 @@
 """Replay calibration-frozen class-specific SDM over the verified CIFAR-100-C grid."""
 
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -17,6 +18,17 @@ from resume_cifar_corruption_run import cache_exact_neighbors
 from shift_metrics import fingerprint
 
 MINIMUM_SUPPORT = 20
+
+
+@dataclass(frozen=True)
+class PreparedReplay:
+    experiment: FrozenExperiment
+    calibration: dict[str, np.ndarray]
+    standard_ids: np.ndarray
+    rules: dict
+    labels: np.ndarray
+    inputs: list[tuple[str, Path]]
+    identity: dict
 
 
 def freeze_rules(experiment, calibration, standard_ids):
@@ -114,7 +126,7 @@ def evaluate_slice(experiment, rules, path, labels):
     return rows
 
 
-def report(run, data, folders, verified_grid, device):
+def prepare_replay(run, data, folders, verified_grid, device):
     experiment = FrozenExperiment("convnext", run, data, device).freeze()
     fit = experiment.describe()
     replayed_artifacts = {Path(path).name: value for path, value in fit["fit_identity"].items()}
@@ -143,16 +155,22 @@ def report(run, data, folders, verified_grid, device):
              for family in receipt["corruptions"] for severity in receipt["severities"]}
     inputs = [("clean", folders[0])]
     inputs.extend((f"{family}_s{severity}", scope[family, severity]) for family in FAMILIES for severity in SEVERITIES)
-    return {
+    identity = {
         "checkpoint_sha256": fit["checkpoint_sha256"],
         "metric_source_sha256": fit["metric_source_sha256"],
         "calibration_artifacts_sha256": replayed_artifacts,
         "verified_grid_sha256": fingerprint(verified_grid),
         "minimum_class_calibration_support": MINIMUM_SUPPORT,
-        "rules": rules,
-        "conditions": {name: evaluate_slice(experiment, rules, folder / f"{name}_outputs.npz", labels)
-                       for name, folder in inputs},
     }
+    return PreparedReplay(experiment, calibration, standard_ids, rules, labels, inputs, identity)
+
+
+def report(run, data, folders, verified_grid, device):
+    replay = prepare_replay(run, data, folders, verified_grid, device)
+    return {**replay.identity, "rules": replay.rules,
+            "conditions": {name: evaluate_slice(replay.experiment, replay.rules,
+                                                folder / f"{name}_outputs.npz", replay.labels)
+                           for name, folder in replay.inputs}}
 
 
 def main():
