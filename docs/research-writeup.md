@@ -659,7 +659,7 @@ CIFAR above SVHN with AUROC .897, compared with .809 for temperature. At
 admitted 1,851. Fine-label ResNet went in the other direction, with 242
 SVHN images admitted by the learned SDM score and 45 by temperature at
 the same diagnostic coverage. The diagnostic cutoffs use clean evaluation
-scores. The frozen SDM policies admitted zero CIFAR and SVHN images, so
+scores. The original frozen SDM policies admitted zero CIFAR and SVHN images, so
 the useful score separation came from the ranking comparison.
 [Full SVHN report](https://github.com/Catpockets/sdm-vision-reliability/blob/8c7ea02bd3c5e1ee6f8721883afe80a76eeed194/docs/cifar-far-ood-results.md)
 
@@ -671,6 +671,14 @@ predictions in all 75 slices. It reached at least 95% observed precision in
 matched per-class calibration counts reached both targets in 53 slices.
 At severity-five Gaussian noise, class-specific SDM admitted 14 predictions
 and classified all 14 correctly. [Full class-specific report](cifar100-class-specific-shift.md)
+
+On the SVHN far-OOD split, these 100-label class-specific rules admitted
+3,889 clean CIFAR predictions and falsely admitted 32 of 26,032 SVHN
+images. Temperature matched by class on calibration admitted 3,858 clean
+predictions and 733 SVHN images. A separate diagnostic at identical
+clean test admission counts per class yielded 26 expected SVHN false
+admissions for the SDM scores and 627 for temperature.
+[Class-specific far-OOD report](cifar100-class-specific-svhn.md)
 
 All five class-specific precision misses occurred under glass blur. Of 71
 admitted errors, 66 came from images the backbone classified correctly when
