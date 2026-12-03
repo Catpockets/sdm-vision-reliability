@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark_streaming_cascade import arrival_trace, next_dispatch, replay_stream
+from benchmark_streaming_cascade import arrival_trace, next_dispatch, paired_arrival_traces, replay_stream
 
 
 class QueueTests(unittest.TestCase):
@@ -41,6 +41,18 @@ class QueueTests(unittest.TestCase):
         self.assertEqual([row["prediction"] for row in rows], [0, 1, 2, 3, 4])
         for row in rows:
             self.assertEqual(row["start_ns"] - row["arrival_ns"], row["busy_ns"] + row["fill_ns"])
+
+    def test_paired_arrivals_keep_duration_and_change_spacing(self):
+        traces = paired_arrival_traces(128, 180, [42, 1, 180])
+        periodic = traces["periodic"]
+        poisson = traces["poisson"]
+        self.assertEqual(len(periodic), 128)
+        self.assertEqual(poisson[0], periodic[0])
+        self.assertEqual(poisson[-1], periodic[-1])
+        self.assertEqual(periodic[-1], round(127 * 1e9 / 180))
+        self.assertTrue(np.all(np.diff(poisson) > 0))
+        self.assertLessEqual(np.ptp(np.diff(periodic)), 1)
+        self.assertGreater(np.ptp(np.diff(poisson)), 1)
 
     def test_arrival_trace_is_seeded_and_strictly_increasing(self):
         a = arrival_trace(192, 100, [42, 1, 100])

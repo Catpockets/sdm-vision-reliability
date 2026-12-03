@@ -68,6 +68,16 @@ def arrival_trace(count, rate, seed):
     return np.maximum.accumulate(offsets - np.arange(count)) + np.arange(count)
 
 
+def paired_arrival_traces(count, rate, seed):
+    """Compare spacing at the same number of requests and exact trace duration."""
+    poisson = arrival_trace(count, rate, seed)
+    periodic = np.rint(np.arange(count) * (1e9 / rate)).astype(np.int64)
+    scaled = np.rint(poisson * (int(periodic[-1]) / int(poisson[-1]))).astype(np.int64)
+    if min(np.diff(scaled).min(), np.diff(periodic).min()) <= 0:
+        raise ValueError("The offered rate must leave distinct nanosecond arrival times")
+    return {"poisson": scaled, "periodic": periodic}
+
+
 def summarize(rows):
     arrivals = np.array([row["arrival_ns"] for row in rows])
     starts = np.array([row["start_ns"] for row in rows])
@@ -100,6 +110,9 @@ def benchmark(args):
     records, streams = [], []
     configs = [("convnext_immediate", "convnext", 1, 0)]
     configs.extend((method, method, args.batch_cap, wait) for wait in args.wait_ms for method in BATCHED)
+    compare_spacing = args.compare_periodic_arrivals
+    patterns = ("poisson", "periodic") if compare_spacing else ("poisson",)
+    experiments = [(pattern, *config) for pattern in patterns for config in configs]
 
     for draw in range(1, 6):
         budget = evidence["calibration_budgets"][str(draw)]
@@ -112,10 +125,13 @@ def benchmark(args):
         synchronize(device)
 
         for rate in args.rates:
-            offsets = arrival_trace(len(ids), rate, [args.seed, draw, rate])
-            order = np.random.default_rng([args.seed, rate, draw]).permutation(len(configs))
+            seed = [args.seed, draw, rate]
+            traces = (paired_arrival_traces(len(ids), rate, seed) if compare_spacing
+                      else {"poisson": arrival_trace(len(ids), rate, seed)})
+            order = np.random.default_rng([args.seed, rate, draw]).permutation(len(experiments))
             for index in order:
-                label, method, cap, wait_ms = configs[index]
+                pattern, label, method, cap, wait_ms = experiments[index]
+                offsets = traces[pattern]
 
                 def infer(selection):
                     result = route(pixels[selection], method)
@@ -123,6 +139,8 @@ def benchmark(args):
                     return result
 
                 stream = {"draw": draw, "rate": rate, "policy": label, "timeout_ms": wait_ms}
+                if compare_spacing:
+                    stream["arrival_pattern"] = pattern
                 for row in replay_stream(offsets, cap, wait_ms * 1_000_000, infer):
                     item = row["index"]
                     records.append(stream | row | {"batch_cap": cap, "test_id": int(ids[item]),
@@ -137,9 +155,13 @@ def benchmark(args):
 
     summary = []
     for rate in args.rates:
-        for label, _, _, wait in configs:
-            selected = [r for r in records if r["rate"] == rate and r["policy"] == label and r["timeout_ms"] == wait]
-            summary.append({"rate": rate, "policy": label, "timeout_ms": wait, **summarize(selected)})
+        for pattern, label, _, _, wait in experiments:
+            selected = [r for r in records if r["rate"] == rate and r["policy"] == label and r["timeout_ms"] == wait
+                        and r.get("arrival_pattern", "poisson") == pattern]
+            row = {"rate": rate, "policy": label, "timeout_ms": wait, **summarize(selected)}
+            if compare_spacing:
+                row["arrival_pattern"] = pattern
+            summary.append(row)
     cpu = platform.processor()
     if platform.system() == "Darwin":
         cpu = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
@@ -152,6 +174,8 @@ def benchmark(args):
         "scope": "One warmed inference worker from scheduled arrival of decoded pixels to CPU prediction.",
         "streams": streams, "summary": summary,
     }
+    if compare_spacing:
+        report["arrival_model"] = "Seeded Poisson and evenly spaced open-loop arrivals at equal trace duration."
     return report, records
 
 
@@ -168,6 +192,8 @@ def main():
     parser.add_argument("--wait-ms", type=int, nargs="+", default=[10, 30])
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--compare-periodic-arrivals", action="store_true",
+                        help="Interleave Poisson and evenly spaced traces of equal duration")
     args = parser.parse_args()
     if (args.samples < max(4, args.batch_cap) or min(args.batch_cap, args.threads, args.seed + 1) < 1
             or any(min(values) < 1 or len(set(values)) != len(values) for values in (args.rates, args.wait_ms))):
