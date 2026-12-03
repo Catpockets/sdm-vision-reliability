@@ -31,6 +31,8 @@ the 71 errors count image–severity observations.
 The 25-label gate admitted 11 predictions across the five slices and all
 11 were correct. This track accepted at most four images in any glass-blur
 slice. Both tracks use the previously fitted rules.
+The [margin-guard replay](cifar100-margin-guard.md) tests whether clean-only
+confidence or top-two logit cutoffs can improve precision under this shift.
 
 ## Reproduce
 
