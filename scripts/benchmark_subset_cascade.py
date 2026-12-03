@@ -99,14 +99,19 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         batch = torch.stack([transform(Image.fromarray(image)) for image in pixels]).to(device)
         return fallback(batch).index_select(1, class_ids).argmax(1)
 
-    def route(pixels, method):
-        if method == "convnext" or (method == "temperature" and cutoff is None) or (method in ("sdm", "sdm_cached") and not region["found"]):
+    def route(pixels, method, allow_fallback=None):
+        always_fallback = (method == "temperature" and cutoff is None) or (
+            method in ("sdm", "sdm_cached") and not region["found"]
+        )
+        if method == "convnext" or (always_fallback and allow_fallback is None):
             return class_ids[convnext(pixels)].cpu().numpy(), np.ones(len(pixels), dtype=bool)
         inputs = torch.from_numpy(pixels).permute(0, 3, 1, 2).to(device)
         embeddings = model.embed((inputs.float() / 255 - mean) / std)
         logits = model.classifier(embeddings).cpu().numpy()
         predictions = logits.argmax(1)
-        if method == "temperature":
+        if always_fallback:
+            admitted = np.zeros(len(predictions), dtype=bool)
+        elif method == "temperature":
             confidence = functions["temperature_probabilities"](logits, frozen["temperature"]).max(1)
             admitted = admission_mask(confidence, cutoff)
         else:
@@ -118,6 +123,8 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
             probabilities, q_prime = sdm_values(functions, logits, distances, q, policy["cdfs"])
             admitted = functions["apply_high_reliability_region"](probabilities, q_prime, predictions, region)
         delegated = ~admitted
+        if allow_fallback is not None:
+            delegated &= allow_fallback()
         if delegated.any():
             predictions[delegated] = convnext(pixels[delegated]).cpu().numpy()
         return checkpoint_classes[predictions], delegated
@@ -167,6 +174,7 @@ def load_draw_sample(args, dataset, draw):
     if args.compare_sdm_cache:
         expected_masks["sdm_cached"] = expected_masks["sdm"]
     expected_labels = {method: np.where(mask, alternate, primary) for method, mask in expected_masks.items()}
+    expected_labels["resnet"] = primary
     return dataset.data[ids], ids, labels, expected_masks, expected_labels
 
 

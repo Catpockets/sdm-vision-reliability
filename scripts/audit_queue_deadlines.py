@@ -10,6 +10,7 @@ from pathlib import Path
 
 BASELINE = "convnext"
 POLICIES = ("convnext_immediate", BASELINE, "temperature", "sdm_cached")
+GUARDED_POLICIES = ("temperature_budgeted", "sdm_cached_budgeted")
 CONFIG = ("rate", "arrival_pattern", "batch_wait_ms", "policy", "response_deadline_ms")
 COUNTS = ("requests", "on_time", "baseline_on_time", "only_policy_on_time",
           "only_baseline_on_time", "correct_on_time", "correct", "fallback_calls")
@@ -61,7 +62,8 @@ def load_groups(content, samples):
     return groups
 
 
-def summarize(groups, samples, deadlines):
+def summarize(groups, samples, deadlines, *, budgeted=False):
+    policies = POLICIES + GUARDED_POLICIES if budgeted else POLICIES
     rows = []
     for (draw, rate, pattern), streams in sorted(groups.items()):
         reference_trace = None
@@ -77,12 +79,12 @@ def summarize(groups, samples, deadlines):
             ordered[policy, wait] = requests
 
         waits = sorted(wait for policy, wait in ordered if policy == BASELINE)
-        expected = {("convnext_immediate", 0)} | {(policy, wait) for policy in POLICIES[1:] for wait in waits}
+        expected = {("convnext_immediate", 0)} | {(policy, wait) for policy in policies[1:] for wait in waits}
         if not waits or expected != ordered.keys():
             raise ValueError(f"Missing comparable policies in draw {draw}/{rate}/{pattern}")
         for wait in waits:
             baseline = ordered[BASELINE, wait]
-            for policy in POLICIES:
+            for policy in policies:
                 requests = ordered[policy, 0 if policy == "convnext_immediate" else wait]
                 for deadline in deadlines:
                     rows.append({
@@ -125,7 +127,7 @@ def main():
     if (not actual_streams or actual_streams != reported_streams
             or len(reported_streams) != len(report["streams"])):
         raise ValueError("Request exports do not match the reported stream count")
-    rows = summarize(groups, report["samples"], args.deadlines_ms)
+    rows = summarize(groups, report["samples"], args.deadlines_ms, budgeted="response_deadline_ms" in report)
     args.output.write_text(json.dumps({
         "report_sha256": sha256(report_content).hexdigest(),
         "requests_sha256": sha256(content).hexdigest(),

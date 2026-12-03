@@ -36,7 +36,8 @@ def sleep_until(target_ns):
         remaining = target_ns - perf_counter_ns()
 
 
-def replay_stream(offsets, batch_cap, timeout_ns, infer, clock=perf_counter_ns, wait=sleep_until):
+def replay_stream(offsets, batch_cap, timeout_ns, infer, clock=perf_counter_ns, wait=sleep_until,
+                  *, with_arrivals=False):
     """Use wall-clock inference and an open-loop schedule independent of worker progress."""
     epoch = clock()
     arrivals = offsets + epoch
@@ -47,7 +48,8 @@ def replay_stream(offsets, batch_cap, timeout_ns, infer, clock=perf_counter_ns, 
         wait(target)
         start = clock()
         stop = min(cursor + batch_cap, np.searchsorted(arrivals, start, side="right"))
-        predictions, delegated = infer(slice(cursor, stop))
+        selection = slice(cursor, stop)
+        predictions, delegated = (infer(selection, arrivals[selection]) if with_arrivals else infer(selection))
         end = clock()
         for index, prediction, fallback in zip(range(cursor, stop), predictions, delegated, strict=True):
             arrival = arrivals[index]
@@ -76,6 +78,10 @@ def paired_arrival_traces(count, rate, seed):
     if min(np.diff(scaled).min(), np.diff(periodic).min()) <= 0:
         raise ValueError("The offered rate must leave distinct nanosecond arrival times")
     return {"poisson": scaled, "periodic": periodic}
+
+
+def remaining_budget(decision_ns, arrivals_ns, deadline_ms, reserve_ms):
+    return decision_ns - arrivals_ns <= (deadline_ms - reserve_ms) * 1_000_000
 
 
 def summarize(rows):
@@ -110,6 +116,10 @@ def benchmark(args):
     records, streams = [], []
     configs = [("convnext_immediate", "convnext", 1, 0)]
     configs.extend((method, method, args.batch_cap, wait) for wait in args.wait_ms for method in BATCHED)
+    compare_deadline = args.response_deadline_ms is not None
+    if compare_deadline:
+        configs.extend((f"{method}_budgeted", method, args.batch_cap, wait)
+                       for wait in args.wait_ms for method in ("temperature", "sdm_cached"))
     compare_spacing = args.compare_periodic_arrivals
     patterns = ("poisson", "periodic") if compare_spacing else ("poisson",)
     experiments = [(pattern, *config) for pattern in patterns for config in configs]
@@ -133,21 +143,45 @@ def benchmark(args):
                 pattern, label, method, cap, wait_ms = experiments[index]
                 offsets = traces[pattern]
 
-                def infer(selection):
-                    result = route(pixels[selection], method)
+                budgeted = label.endswith("_budgeted")
+                decision_age = None
+                batch_start = 0
+
+                def infer(selection, arrivals=None):
+                    nonlocal batch_start
+                    batch_start = selection.start
+
+                    def allow_fallback():
+                        nonlocal decision_age
+                        now = perf_counter_ns()
+                        decision_age = now - arrivals
+                        return remaining_budget(now, arrivals, args.response_deadline_ms, args.fallback_reserve_ms)
+
+                    result = route(pixels[selection], method, allow_fallback if budgeted else None)
                     synchronize(device)
                     return result
 
                 stream = {"draw": draw, "rate": rate, "policy": label, "timeout_ms": wait_ms}
                 if compare_spacing:
                     stream["arrival_pattern"] = pattern
-                for row in replay_stream(offsets, cap, wait_ms * 1_000_000, infer):
+                for row in replay_stream(offsets, cap, wait_ms * 1_000_000, infer, with_arrivals=budgeted):
                     item = row["index"]
-                    records.append(stream | row | {"batch_cap": cap, "test_id": int(ids[item]),
-                                                   "stream_requests": len(ids),
-                                                   "correct": int(row["prediction"] == labels[item]),
-                                                   "prediction_disagreement": int(row["prediction"] != predictions[method][item]),
-                                                   "routing_disagreement": int(row["fallback"] != masks[method][item])})
+                    wanted = masks[method][item]
+                    age = int(decision_age[item - batch_start]) if budgeted else -1
+                    withheld = budgeted and wanted and not remaining_budget(
+                        age, 0, args.response_deadline_ms, args.fallback_reserve_ms
+                    )
+                    expected_prediction = predictions["resnet" if withheld else method][item]
+                    record = stream | row | {
+                        "batch_cap": cap, "test_id": int(ids[item]), "stream_requests": len(ids),
+                        "correct": int(row["prediction"] == labels[item]),
+                        "prediction_disagreement": int(row["prediction"] != expected_prediction),
+                        "routing_disagreement": int(row["fallback"] != (wanted and not withheld)),
+                    }
+                    if compare_deadline:
+                        record.update(unguarded_fallback=int(wanted), withheld_fallback=int(withheld),
+                                      fallback_decision_age_ns=age)
+                    records.append(record)
                 last = records[-1]
                 streams.append(stream | {"drain_ms": (last["done_ns"] - last["arrival_ns"]) / 1e6,
                                          "realized_arrivals_per_second": float((len(ids) - 1) * 1e9 / offsets[-1])})
@@ -161,6 +195,10 @@ def benchmark(args):
             row = {"rate": rate, "policy": label, "timeout_ms": wait, **summarize(selected)}
             if compare_spacing:
                 row["arrival_pattern"] = pattern
+            if compare_deadline:
+                on_time = [r for r in selected if r["done_ns"] - r["arrival_ns"] <= args.response_deadline_ms * 1_000_000]
+                row.update(on_time=len(on_time), correct_on_time=sum(r["correct"] for r in on_time),
+                           withheld_fallback=sum(r["withheld_fallback"] for r in selected))
             summary.append(row)
     cpu = platform.processor()
     if platform.system() == "Darwin":
@@ -176,6 +214,8 @@ def benchmark(args):
     }
     if compare_spacing:
         report["arrival_model"] = "Seeded Poisson and evenly spaced open-loop arrivals at equal trace duration."
+    if compare_deadline:
+        report.update(response_deadline_ms=args.response_deadline_ms, fallback_reserve_ms=args.fallback_reserve_ms)
     return report, records
 
 
@@ -194,7 +234,12 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--compare-periodic-arrivals", action="store_true",
                         help="Interleave Poisson and evenly spaced traces of equal duration")
+    parser.add_argument("--response-deadline-ms", type=int,
+                        help="Add cascades that skip fallback when less than the reserve remains")
+    parser.add_argument("--fallback-reserve-ms", type=int, default=30)
     args = parser.parse_args()
+    if args.response_deadline_ms is not None and not 0 < args.fallback_reserve_ms < args.response_deadline_ms:
+        parser.error("The fallback reserve must be positive and smaller than the response deadline")
     if (args.samples < max(4, args.batch_cap) or min(args.batch_cap, args.threads, args.seed + 1) < 1
             or any(min(values) < 1 or len(set(values)) != len(values) for values in (args.rates, args.wait_ms))):
         parser.error("Use at least four samples, positive distinct rates and waits, a positive batch cap and a nonnegative seed")

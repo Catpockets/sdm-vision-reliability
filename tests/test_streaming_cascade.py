@@ -5,7 +5,9 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark_streaming_cascade import arrival_trace, next_dispatch, paired_arrival_traces, replay_stream
+from benchmark_streaming_cascade import (
+    arrival_trace, next_dispatch, paired_arrival_traces, remaining_budget, replay_stream,
+)
 
 
 class QueueTests(unittest.TestCase):
@@ -41,6 +43,29 @@ class QueueTests(unittest.TestCase):
         self.assertEqual([row["prediction"] for row in rows], [0, 1, 2, 3, 4])
         for row in rows:
             self.assertEqual(row["start_ns"] - row["arrival_ns"], row["busy_ns"] + row["fill_ns"])
+
+    def test_budget_uses_each_requests_arrival_and_includes_the_boundary(self):
+        decision = 100_000_000
+        arrivals = np.array([20_000_000, 30_000_000, 40_000_000])
+        np.testing.assert_array_equal(remaining_budget(decision, arrivals, 100, 30), [False, True, True])
+
+    def test_live_callback_gets_absolute_arrivals_for_its_batch(self):
+        now = 100
+        received = []
+
+        def clock():
+            return now
+
+        def wait(target):
+            nonlocal now
+            now = max(now, target)
+
+        def infer(selection, arrivals):
+            received.append(arrivals.tolist())
+            return np.arange(selection.start, selection.stop), np.zeros(len(arrivals), dtype=bool)
+
+        list(replay_stream(np.array([0, 3, 8]), 2, 4, infer, clock=clock, wait=wait, with_arrivals=True))
+        self.assertEqual(received, [[100, 103], [108]])
 
     def test_paired_arrivals_keep_duration_and_change_spacing(self):
         traces = paired_arrival_traces(128, 180, [42, 1, 180])
