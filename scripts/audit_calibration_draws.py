@@ -41,7 +41,7 @@ def describe_infeasibility(candidates, classes):
     }
 
 
-def evaluate_draw(namespace, calibration, test, positions, seed, *, diagnose_rules=False):
+def evaluate_draw(namespace, calibration, test, positions, seed, *, diagnose_rules=False, class_specific=False):
     cal = {key: values[positions] for key, values in calibration.items()}
     cdfs, region, cal_admitted, cal_probabilities, cal_q_prime = fit_sdm_rule(
         namespace, cal, cal["nearest_distance_squared"], cal["q"],
@@ -69,23 +69,34 @@ def evaluate_draw(namespace, calibration, test, positions, seed, *, diagnose_rul
         "test_global_temperature": make_baseline(cal, test, temperature, namespace),
         **{key: value for key, value in comparison.items() if key != "by_predicted_class"},
     }
-    if diagnose_rules and not region["found"]:
+    failed_shared = diagnose_rules and not region["found"]
+    if class_specific or failed_shared:
         classes = cal["logits"].shape[1]
-        candidates = list(cutoff_candidates(cal_probabilities, cal_q_prime, cal["targets"],
-                                            namespace["TARGET_ALPHA"], namespace["upstream_empirical_quantile"]))
+        candidates = cutoff_candidates(cal_probabilities, cal_q_prime, cal["targets"],
+                                       namespace["TARGET_ALPHA"], namespace["upstream_empirical_quantile"])
+        if failed_shared:
+            candidates = list(candidates)
         gates = local_gates(candidates, classes, MIN_LOCAL_SUPPORT)
         local_cal = local_admitted(cal_predictions, cal_q_prime, cal_probabilities[cal_pos, cal_predictions], gates)
         local_test = local_admitted(test_predictions, q_prime, probabilities[test_pos, test_predictions], gates)
         local_matches = match_by_predicted_class(cal_predictions, cal_confidence, local_cal, classes)
         local_comparison = compare_matched_selection(test_predictions, test_predictions == test["targets"],
                                                      test_confidence, local_test, local_matches)
-        result["failure_analysis"] = {
-            **describe_infeasibility(candidates, classes),
-            "class_specific_gates": {str(label): gate for label, gate in enumerate(gates) if gate is not None},
-            "calibration_class_specific_admitted": int(local_cal.sum()),
-            "test_class_specific": local_comparison["test_sdm"],
-            "test_exact_count_temperature": local_comparison["test_exact_count_temperature"],
-        }
+        local_gates_by_class = {str(label): gate for label, gate in enumerate(gates) if gate is not None}
+        if failed_shared:
+            result["failure_analysis"] = {
+                **describe_infeasibility(candidates, classes),
+                "class_specific_gates": local_gates_by_class,
+                "calibration_class_specific_admitted": int(local_cal.sum()),
+                "test_class_specific": local_comparison["test_sdm"],
+                "test_exact_count_temperature": local_comparison["test_exact_count_temperature"],
+            }
+        if class_specific:
+            result["class_specific_selection"] = {
+                "gates": local_gates_by_class,
+                "calibration_admitted": int(local_cal.sum()),
+                **{key: value for key, value in local_comparison.items() if key != "by_predicted_class"},
+            }
     return result, admitted
 
 
