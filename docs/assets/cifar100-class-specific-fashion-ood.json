@@ -1,0 +1,255 @@
+{
+  "inference_receipt": {
+    "checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+    "calibration_artifacts_sha256": {
+      "best_checkpoint.pt": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+      "split_indices.npz": "2f64b2c021b9c5dbb606a7f65c893676a44fa67f239fca5175d5fb190bb64254",
+      "reference_outputs.npz": "f49c6efe960273e33467234187a4c1671ce267c14a2b1957dcddf766fec6fb36",
+      "calibration_enlarged_outputs.npz": "6833c36254971fd6077f8d50bc770b9dc07a86da1c0c9907f752baa72083d88f"
+    },
+    "test_files_sha256": {
+      "t10k-images-idx3-ubyte": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+      "t10k-labels-idx1-ubyte": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+    },
+    "preprocessing": "Convert grayscale to RGB, then use the frozen CIFAR ConvNeXt transform",
+    "inference_driver_sha256": "45367d8e0655f64a892c0b0ace08aecf6bf476589dd049cab36e5242a9caca07",
+    "device": "mps",
+    "batch_size": 128
+  },
+  "fashion_export_sha256": "30df041ba72525482bac998da8f035b01aaa64181490b9619d221f9397b2c691",
+  "verified_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "class_specific_report_sha256": "1570d036945ec19d6d7a424b7c7da583b6cafb026c4d26a70ccab9f3b49e8878",
+  "clean_examples": 10000,
+  "fashion_mnist_examples": 10000,
+  "tracks": {
+    "standard_25": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "fashion_mnist_false_admissions": 0,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 274,
+            "correct_admitted": 274
+          },
+          "fashion_mnist_false_admissions": 0,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {}
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 301,
+            "correct_admitted": 298
+          },
+          "fashion_mnist_false_admissions": 3,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {
+            "20": 3
+          }
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8509,
+            "correct_admitted": 8089
+          },
+          "fashion_mnist_false_admissions": 2286,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {
+            "2": 1,
+            "5": 8,
+            "8": 4,
+            "9": 46,
+            "10": 1,
+            "11": 3,
+            "12": 40,
+            "13": 1,
+            "15": 11,
+            "16": 134,
+            "17": 7,
+            "18": 20,
+            "20": 19,
+            "22": 40,
+            "25": 12,
+            "26": 1,
+            "27": 13,
+            "28": 23,
+            "29": 11,
+            "33": 7,
+            "35": 11,
+            "37": 45,
+            "39": 181,
+            "40": 51,
+            "41": 8,
+            "42": 53,
+            "44": 4,
+            "45": 1,
+            "46": 723,
+            "47": 1,
+            "48": 3,
+            "50": 1,
+            "58": 6,
+            "59": 1,
+            "61": 5,
+            "62": 1,
+            "66": 3,
+            "67": 10,
+            "69": 2,
+            "72": 2,
+            "76": 15,
+            "79": 1,
+            "81": 39,
+            "84": 31,
+            "85": 239,
+            "86": 86,
+            "87": 26,
+            "88": 7,
+            "91": 1,
+            "94": 27,
+            "97": 3,
+            "98": 74,
+            "99": 223
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 0.0,
+          "expected_fashion_mnist_false_admissions": 0.0
+        },
+        "temperature": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 1.0,
+          "expected_fashion_mnist_false_admissions": 2.0
+        }
+      }
+    },
+    "enlarged_100": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "fashion_mnist_false_admissions": 0,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 3889,
+            "correct_admitted": 3878
+          },
+          "fashion_mnist_false_admissions": 7,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {
+            "9": 1,
+            "39": 1,
+            "99": 5
+          }
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 3858,
+            "correct_admitted": 3807
+          },
+          "fashion_mnist_false_admissions": 280,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {
+            "9": 12,
+            "16": 17,
+            "20": 3,
+            "22": 11,
+            "27": 3,
+            "29": 1,
+            "37": 9,
+            "39": 58,
+            "40": 2,
+            "42": 15,
+            "44": 1,
+            "50": 1,
+            "81": 3,
+            "84": 2,
+            "85": 103,
+            "86": 18,
+            "87": 7,
+            "94": 3,
+            "99": 11
+          }
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8488,
+            "correct_admitted": 8073
+          },
+          "fashion_mnist_false_admissions": 2245,
+          "fashion_mnist_false_admissions_by_cifar_prediction": {
+            "2": 1,
+            "5": 8,
+            "8": 4,
+            "9": 45,
+            "10": 1,
+            "11": 3,
+            "12": 40,
+            "13": 1,
+            "15": 11,
+            "16": 133,
+            "17": 7,
+            "18": 20,
+            "20": 18,
+            "22": 40,
+            "25": 12,
+            "26": 1,
+            "27": 13,
+            "28": 22,
+            "29": 9,
+            "33": 7,
+            "35": 11,
+            "37": 44,
+            "39": 176,
+            "40": 48,
+            "41": 7,
+            "42": 52,
+            "44": 4,
+            "45": 1,
+            "46": 711,
+            "47": 1,
+            "48": 3,
+            "50": 1,
+            "58": 6,
+            "61": 5,
+            "62": 1,
+            "66": 3,
+            "67": 10,
+            "69": 2,
+            "72": 2,
+            "76": 14,
+            "79": 1,
+            "81": 39,
+            "84": 31,
+            "85": 235,
+            "86": 85,
+            "87": 26,
+            "88": 7,
+            "91": 1,
+            "94": 26,
+            "97": 3,
+            "98": 72,
+            "99": 221
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 11.0,
+          "expected_fashion_mnist_false_admissions": 6.0
+        },
+        "temperature": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 51.0,
+          "expected_fashion_mnist_false_admissions": 261.0
+        }
+      }
+    }
+  }
+}

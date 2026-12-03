@@ -29,7 +29,7 @@ def expected_at_clean_count(clean_scores, clean_correct, ood_scores, count):
     )
 
 
-def matched_diagnostic(clean_predictions, clean_correct, clean_scores, ood_predictions, ood_scores, target):
+def matched_diagnostic(clean_predictions, clean_correct, clean_scores, ood_predictions, ood_scores, target, *, ood_name="svhn"):
     expected_errors = expected_false_admissions = 0.0
     for label in np.unique(clean_predictions[target]):
         clean = clean_predictions == label
@@ -43,11 +43,11 @@ def matched_diagnostic(clean_predictions, clean_correct, clean_scores, ood_predi
     return {
         "clean_admitted": int(target.sum()),
         "expected_clean_errors": expected_errors,
-        "expected_svhn_false_admissions": expected_false_admissions,
+        f"expected_{ood_name}_false_admissions": expected_false_admissions,
     }
 
 
-def evaluate_track(track, rule, clean_replay, ood_replay, labels):
+def evaluate_track(track, rule, clean_replay, ood_replay, labels, *, ood_name="svhn"):
     clean_predictions, clean_scores, clean_masks = clean_replay
     ood_predictions, ood_scores, ood_masks = ood_replay
     clean_correct = clean_predictions == labels
@@ -66,8 +66,8 @@ def evaluate_track(track, rule, clean_replay, ood_replay, labels):
         classes, counts = np.unique(ood_predictions[ood_mask], return_counts=True)
         frozen[name] = {
             "clean": accepted_counts(clean_mask, clean_correct),
-            "svhn_false_admissions": int(ood_mask.sum()),
-            "svhn_false_admissions_by_cifar_prediction": dict(zip(classes.astype(str), counts.tolist(), strict=True)),
+            f"{ood_name}_false_admissions": int(ood_mask.sum()),
+            f"{ood_name}_false_admissions_by_cifar_prediction": dict(zip(classes.astype(str), counts.tolist(), strict=True)),
         }
     diagnostic = {}
     for name, clean_score, ood_score in (
@@ -75,7 +75,7 @@ def evaluate_track(track, rule, clean_replay, ood_replay, labels):
         ("temperature", clean_temperature, ood_temperature),
     ):
         diagnostic[name] = matched_diagnostic(
-            clean_predictions, clean_correct, clean_score, ood_predictions, ood_score, clean_masks[track]
+            clean_predictions, clean_correct, clean_score, ood_predictions, ood_score, clean_masks[track], ood_name=ood_name
         )
     return {"frozen": frozen, "retrospective_at_class_specific_clean_counts": diagnostic}
 
