@@ -5,6 +5,8 @@ slices with 100 calibration labels per class. It reached at least 95%
 observed precision in 70 slices, including 63 with at least 100 admissions.
 The original shared SDM rule had zero admissions. All five precision misses
 were under glass blur, where precision ranged from 80.26% to 92.94%.
+The [paired glass-blur audit](cifar100-glass-blur-errors.md) traces these misses
+back to the clean images and shows which classes absorbed the errors.
 
 | Calibration labels per class | Frozen rule | Slices with admissions | Slices at 95% precision or above | Slices at 95% precision or above with at least 100 admissions |
 | ---: | --- | ---: | ---: | ---: |

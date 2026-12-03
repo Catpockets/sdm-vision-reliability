@@ -1,0 +1,1655 @@
+{
+  "class_specific_report_sha256": "1570d036945ec19d6d7a424b7c7da583b6cafb026c4d26a70ccab9f3b49e8878",
+  "verified_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "test_file_sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "examples_per_condition": 10000,
+  "clean_admissions_by_predicted_class": {
+    "standard_25": [
+      {
+        "predicted_class": 8,
+        "predicted": 97,
+        "admitted": 69,
+        "correct_admitted": 69
+      },
+      {
+        "predicted_class": 20,
+        "predicted": 103,
+        "admitted": 56,
+        "correct_admitted": 56
+      },
+      {
+        "predicted_class": 41,
+        "predicted": 99,
+        "admitted": 70,
+        "correct_admitted": 70
+      },
+      {
+        "predicted_class": 48,
+        "predicted": 107,
+        "admitted": 79,
+        "correct_admitted": 79
+      }
+    ],
+    "enlarged_100": [
+      {
+        "predicted_class": 0,
+        "predicted": 102,
+        "admitted": 59,
+        "correct_admitted": 59
+      },
+      {
+        "predicted_class": 1,
+        "predicted": 103,
+        "admitted": 68,
+        "correct_admitted": 68
+      },
+      {
+        "predicted_class": 2,
+        "predicted": 93,
+        "admitted": 25,
+        "correct_admitted": 25
+      },
+      {
+        "predicted_class": 3,
+        "predicted": 103,
+        "admitted": 22,
+        "correct_admitted": 22
+      },
+      {
+        "predicted_class": 4,
+        "predicted": 107,
+        "admitted": 25,
+        "correct_admitted": 25
+      },
+      {
+        "predicted_class": 5,
+        "predicted": 102,
+        "admitted": 28,
+        "correct_admitted": 28
+      },
+      {
+        "predicted_class": 6,
+        "predicted": 97,
+        "admitted": 62,
+        "correct_admitted": 62
+      },
+      {
+        "predicted_class": 7,
+        "predicted": 93,
+        "admitted": 40,
+        "correct_admitted": 40
+      },
+      {
+        "predicted_class": 8,
+        "predicted": 97,
+        "admitted": 81,
+        "correct_admitted": 81
+      },
+      {
+        "predicted_class": 9,
+        "predicted": 104,
+        "admitted": 75,
+        "correct_admitted": 74
+      },
+      {
+        "predicted_class": 12,
+        "predicted": 105,
+        "admitted": 42,
+        "correct_admitted": 42
+      },
+      {
+        "predicted_class": 13,
+        "predicted": 95,
+        "admitted": 38,
+        "correct_admitted": 38
+      },
+      {
+        "predicted_class": 14,
+        "predicted": 101,
+        "admitted": 57,
+        "correct_admitted": 57
+      },
+      {
+        "predicted_class": 15,
+        "predicted": 103,
+        "admitted": 71,
+        "correct_admitted": 71
+      },
+      {
+        "predicted_class": 16,
+        "predicted": 100,
+        "admitted": 30,
+        "correct_admitted": 30
+      },
+      {
+        "predicted_class": 17,
+        "predicted": 100,
+        "admitted": 62,
+        "correct_admitted": 62
+      },
+      {
+        "predicted_class": 18,
+        "predicted": 93,
+        "admitted": 28,
+        "correct_admitted": 28
+      },
+      {
+        "predicted_class": 19,
+        "predicted": 91,
+        "admitted": 38,
+        "correct_admitted": 38
+      },
+      {
+        "predicted_class": 20,
+        "predicted": 103,
+        "admitted": 71,
+        "correct_admitted": 71
+      },
+      {
+        "predicted_class": 21,
+        "predicted": 100,
+        "admitted": 72,
+        "correct_admitted": 72
+      },
+      {
+        "predicted_class": 22,
+        "predicted": 104,
+        "admitted": 61,
+        "correct_admitted": 61
+      },
+      {
+        "predicted_class": 24,
+        "predicted": 99,
+        "admitted": 64,
+        "correct_admitted": 64
+      },
+      {
+        "predicted_class": 26,
+        "predicted": 107,
+        "admitted": 49,
+        "correct_admitted": 48
+      },
+      {
+        "predicted_class": 27,
+        "predicted": 99,
+        "admitted": 25,
+        "correct_admitted": 25
+      },
+      {
+        "predicted_class": 28,
+        "predicted": 99,
+        "admitted": 54,
+        "correct_admitted": 53
+      },
+      {
+        "predicted_class": 29,
+        "predicted": 98,
+        "admitted": 49,
+        "correct_admitted": 49
+      },
+      {
+        "predicted_class": 30,
+        "predicted": 97,
+        "admitted": 38,
+        "correct_admitted": 37
+      },
+      {
+        "predicted_class": 31,
+        "predicted": 90,
+        "admitted": 47,
+        "correct_admitted": 47
+      },
+      {
+        "predicted_class": 32,
+        "predicted": 103,
+        "admitted": 41,
+        "correct_admitted": 41
+      },
+      {
+        "predicted_class": 34,
+        "predicted": 99,
+        "admitted": 60,
+        "correct_admitted": 60
+      },
+      {
+        "predicted_class": 36,
+        "predicted": 98,
+        "admitted": 53,
+        "correct_admitted": 53
+      },
+      {
+        "predicted_class": 37,
+        "predicted": 104,
+        "admitted": 32,
+        "correct_admitted": 32
+      },
+      {
+        "predicted_class": 38,
+        "predicted": 100,
+        "admitted": 42,
+        "correct_admitted": 42
+      },
+      {
+        "predicted_class": 39,
+        "predicted": 96,
+        "admitted": 81,
+        "correct_admitted": 81
+      },
+      {
+        "predicted_class": 40,
+        "predicted": 97,
+        "admitted": 39,
+        "correct_admitted": 39
+      },
+      {
+        "predicted_class": 41,
+        "predicted": 99,
+        "admitted": 76,
+        "correct_admitted": 76
+      },
+      {
+        "predicted_class": 42,
+        "predicted": 108,
+        "admitted": 59,
+        "correct_admitted": 58
+      },
+      {
+        "predicted_class": 43,
+        "predicted": 99,
+        "admitted": 69,
+        "correct_admitted": 69
+      },
+      {
+        "predicted_class": 44,
+        "predicted": 98,
+        "admitted": 19,
+        "correct_admitted": 19
+      },
+      {
+        "predicted_class": 45,
+        "predicted": 103,
+        "admitted": 34,
+        "correct_admitted": 33
+      },
+      {
+        "predicted_class": 48,
+        "predicted": 107,
+        "admitted": 86,
+        "correct_admitted": 86
+      },
+      {
+        "predicted_class": 50,
+        "predicted": 104,
+        "admitted": 22,
+        "correct_admitted": 22
+      },
+      {
+        "predicted_class": 51,
+        "predicted": 102,
+        "admitted": 48,
+        "correct_admitted": 48
+      },
+      {
+        "predicted_class": 53,
+        "predicted": 105,
+        "admitted": 71,
+        "correct_admitted": 71
+      },
+      {
+        "predicted_class": 54,
+        "predicted": 105,
+        "admitted": 35,
+        "correct_admitted": 35
+      },
+      {
+        "predicted_class": 56,
+        "predicted": 102,
+        "admitted": 56,
+        "correct_admitted": 56
+      },
+      {
+        "predicted_class": 57,
+        "predicted": 99,
+        "admitted": 46,
+        "correct_admitted": 46
+      },
+      {
+        "predicted_class": 58,
+        "predicted": 102,
+        "admitted": 76,
+        "correct_admitted": 76
+      },
+      {
+        "predicted_class": 60,
+        "predicted": 109,
+        "admitted": 24,
+        "correct_admitted": 24
+      },
+      {
+        "predicted_class": 62,
+        "predicted": 101,
+        "admitted": 24,
+        "correct_admitted": 24
+      },
+      {
+        "predicted_class": 63,
+        "predicted": 101,
+        "admitted": 38,
+        "correct_admitted": 38
+      },
+      {
+        "predicted_class": 64,
+        "predicted": 85,
+        "admitted": 29,
+        "correct_admitted": 29
+      },
+      {
+        "predicted_class": 65,
+        "predicted": 109,
+        "admitted": 27,
+        "correct_admitted": 27
+      },
+      {
+        "predicted_class": 66,
+        "predicted": 106,
+        "admitted": 52,
+        "correct_admitted": 52
+      },
+      {
+        "predicted_class": 68,
+        "predicted": 100,
+        "admitted": 23,
+        "correct_admitted": 23
+      },
+      {
+        "predicted_class": 69,
+        "predicted": 97,
+        "admitted": 48,
+        "correct_admitted": 48
+      },
+      {
+        "predicted_class": 70,
+        "predicted": 90,
+        "admitted": 24,
+        "correct_admitted": 24
+      },
+      {
+        "predicted_class": 73,
+        "predicted": 92,
+        "admitted": 16,
+        "correct_admitted": 16
+      },
+      {
+        "predicted_class": 74,
+        "predicted": 99,
+        "admitted": 23,
+        "correct_admitted": 23
+      },
+      {
+        "predicted_class": 75,
+        "predicted": 100,
+        "admitted": 65,
+        "correct_admitted": 65
+      },
+      {
+        "predicted_class": 76,
+        "predicted": 100,
+        "admitted": 63,
+        "correct_admitted": 63
+      },
+      {
+        "predicted_class": 77,
+        "predicted": 98,
+        "admitted": 33,
+        "correct_admitted": 33
+      },
+      {
+        "predicted_class": 78,
+        "predicted": 103,
+        "admitted": 29,
+        "correct_admitted": 28
+      },
+      {
+        "predicted_class": 79,
+        "predicted": 102,
+        "admitted": 54,
+        "correct_admitted": 54
+      },
+      {
+        "predicted_class": 80,
+        "predicted": 94,
+        "admitted": 42,
+        "correct_admitted": 42
+      },
+      {
+        "predicted_class": 81,
+        "predicted": 110,
+        "admitted": 58,
+        "correct_admitted": 57
+      },
+      {
+        "predicted_class": 82,
+        "predicted": 98,
+        "admitted": 74,
+        "correct_admitted": 74
+      },
+      {
+        "predicted_class": 83,
+        "predicted": 96,
+        "admitted": 30,
+        "correct_admitted": 30
+      },
+      {
+        "predicted_class": 84,
+        "predicted": 98,
+        "admitted": 31,
+        "correct_admitted": 31
+      },
+      {
+        "predicted_class": 85,
+        "predicted": 100,
+        "admitted": 54,
+        "correct_admitted": 54
+      },
+      {
+        "predicted_class": 86,
+        "predicted": 96,
+        "admitted": 59,
+        "correct_admitted": 59
+      },
+      {
+        "predicted_class": 87,
+        "predicted": 102,
+        "admitted": 52,
+        "correct_admitted": 52
+      },
+      {
+        "predicted_class": 88,
+        "predicted": 99,
+        "admitted": 50,
+        "correct_admitted": 49
+      },
+      {
+        "predicted_class": 89,
+        "predicted": 99,
+        "admitted": 75,
+        "correct_admitted": 75
+      },
+      {
+        "predicted_class": 90,
+        "predicted": 100,
+        "admitted": 52,
+        "correct_admitted": 52
+      },
+      {
+        "predicted_class": 91,
+        "predicted": 98,
+        "admitted": 50,
+        "correct_admitted": 50
+      },
+      {
+        "predicted_class": 92,
+        "predicted": 101,
+        "admitted": 29,
+        "correct_admitted": 29
+      },
+      {
+        "predicted_class": 93,
+        "predicted": 99,
+        "admitted": 46,
+        "correct_admitted": 46
+      },
+      {
+        "predicted_class": 94,
+        "predicted": 107,
+        "admitted": 61,
+        "correct_admitted": 61
+      },
+      {
+        "predicted_class": 95,
+        "predicted": 99,
+        "admitted": 38,
+        "correct_admitted": 38
+      },
+      {
+        "predicted_class": 97,
+        "predicted": 100,
+        "admitted": 57,
+        "correct_admitted": 57
+      },
+      {
+        "predicted_class": 99,
+        "predicted": 97,
+        "admitted": 33,
+        "correct_admitted": 31
+      }
+    ]
+  },
+  "glass_blur": {
+    "glass_blur_s1": {
+      "standard_25": {
+        "full_correct": 3506,
+        "admitted": {
+          "admitted": 4,
+          "correct_admitted": 4
+        },
+        "admitted_errors_within_superclass": 0,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 41,
+            "predicted": 45,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 95,
+            "admitted": 3,
+            "correct_admitted": 3
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 4,
+          "correct_admitted": 4
+        },
+        "new_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 4,
+            "correct_admitted": 4
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": []
+      },
+      "enlarged_100": {
+        "full_correct": 3506,
+        "admitted": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "admitted_errors_within_superclass": 13,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 4,
+            "predicted": 159,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 6,
+            "predicted": 84,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 7,
+            "predicted": 125,
+            "admitted": 10,
+            "correct_admitted": 10
+          },
+          {
+            "predicted_class": 14,
+            "predicted": 115,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 27,
+            "predicted": 175,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 28,
+            "predicted": 67,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 29,
+            "predicted": 122,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 34,
+            "predicted": 18,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 39,
+            "predicted": 24,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 41,
+            "predicted": 45,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 42,
+            "predicted": 929,
+            "admitted": 50,
+            "correct_admitted": 34
+          },
+          {
+            "predicted_class": 45,
+            "predicted": 102,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 95,
+            "admitted": 7,
+            "correct_admitted": 7
+          },
+          {
+            "predicted_class": 51,
+            "predicted": 40,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 62,
+            "predicted": 254,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 63,
+            "predicted": 340,
+            "admitted": 7,
+            "correct_admitted": 7
+          },
+          {
+            "predicted_class": 74,
+            "predicted": 34,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 75,
+            "predicted": 100,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 79,
+            "predicted": 198,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 82,
+            "predicted": 318,
+            "admitted": 52,
+            "correct_admitted": 51
+          },
+          {
+            "predicted_class": 85,
+            "predicted": 55,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 90,
+            "predicted": 44,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 93,
+            "predicted": 33,
+            "admitted": 1,
+            "correct_admitted": 1
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 142,
+          "correct_admitted": 128
+        },
+        "new_admissions": {
+          "admitted": 9,
+          "correct_admitted": 6
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 14,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 3,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 134,
+            "correct_admitted": 134
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": [
+          {
+            "true_class": 4,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 27,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 34,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 43,
+            "predicted_class": 42,
+            "errors": 10
+          },
+          {
+            "true_class": 57,
+            "predicted_class": 82,
+            "errors": 1
+          },
+          {
+            "true_class": 88,
+            "predicted_class": 42,
+            "errors": 3
+          }
+        ]
+      }
+    },
+    "glass_blur_s2": {
+      "standard_25": {
+        "full_correct": 3496,
+        "admitted": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "admitted_errors_within_superclass": 0,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 41,
+            "predicted": 54,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 103,
+            "admitted": 2,
+            "correct_admitted": 2
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "new_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 3,
+            "correct_admitted": 3
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": []
+      },
+      "enlarged_100": {
+        "full_correct": 3496,
+        "admitted": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "admitted_errors_within_superclass": 14,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 4,
+            "predicted": 163,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 6,
+            "predicted": 94,
+            "admitted": 5,
+            "correct_admitted": 5
+          },
+          {
+            "predicted_class": 7,
+            "predicted": 130,
+            "admitted": 9,
+            "correct_admitted": 9
+          },
+          {
+            "predicted_class": 14,
+            "predicted": 107,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 28,
+            "predicted": 63,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 29,
+            "predicted": 116,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 34,
+            "predicted": 17,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 41,
+            "predicted": 54,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 42,
+            "predicted": 868,
+            "admitted": 52,
+            "correct_admitted": 36
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 103,
+            "admitted": 5,
+            "correct_admitted": 5
+          },
+          {
+            "predicted_class": 62,
+            "predicted": 271,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 63,
+            "predicted": 303,
+            "admitted": 9,
+            "correct_admitted": 9
+          },
+          {
+            "predicted_class": 74,
+            "predicted": 37,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 75,
+            "predicted": 87,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 79,
+            "predicted": 204,
+            "admitted": 5,
+            "correct_admitted": 5
+          },
+          {
+            "predicted_class": 82,
+            "predicted": 320,
+            "admitted": 49,
+            "correct_admitted": 48
+          },
+          {
+            "predicted_class": 88,
+            "predicted": 68,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 89,
+            "predicted": 32,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 91,
+            "predicted": 88,
+            "admitted": 1,
+            "correct_admitted": 1
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 142,
+          "correct_admitted": 128
+        },
+        "new_admissions": {
+          "admitted": 9,
+          "correct_admitted": 6
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 16,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 1,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 133,
+            "correct_admitted": 133
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": [
+          {
+            "true_class": 34,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 38,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 43,
+            "predicted_class": 42,
+            "errors": 11
+          },
+          {
+            "true_class": 57,
+            "predicted_class": 82,
+            "errors": 1
+          },
+          {
+            "true_class": 88,
+            "predicted_class": 42,
+            "errors": 3
+          }
+        ]
+      }
+    },
+    "glass_blur_s3": {
+      "standard_25": {
+        "full_correct": 3776,
+        "admitted": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "admitted_errors_within_superclass": 0,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 48,
+            "predicted": 90,
+            "admitted": 3,
+            "correct_admitted": 3
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "new_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 3,
+            "correct_admitted": 3
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": []
+      },
+      "enlarged_100": {
+        "full_correct": 3776,
+        "admitted": {
+          "admitted": 170,
+          "correct_admitted": 158
+        },
+        "admitted_errors_within_superclass": 11,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 4,
+            "predicted": 222,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 6,
+            "predicted": 98,
+            "admitted": 6,
+            "correct_admitted": 6
+          },
+          {
+            "predicted_class": 7,
+            "predicted": 122,
+            "admitted": 12,
+            "correct_admitted": 12
+          },
+          {
+            "predicted_class": 14,
+            "predicted": 87,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 17,
+            "predicted": 102,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 18,
+            "predicted": 213,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 19,
+            "predicted": 62,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 24,
+            "predicted": 39,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 27,
+            "predicted": 180,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 28,
+            "predicted": 59,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 29,
+            "predicted": 107,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 30,
+            "predicted": 29,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 31,
+            "predicted": 11,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 40,
+            "predicted": 113,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 41,
+            "predicted": 50,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 42,
+            "predicted": 534,
+            "admitted": 36,
+            "correct_admitted": 25
+          },
+          {
+            "predicted_class": 44,
+            "predicted": 78,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 45,
+            "predicted": 105,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 90,
+            "admitted": 4,
+            "correct_admitted": 4
+          },
+          {
+            "predicted_class": 51,
+            "predicted": 44,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 62,
+            "predicted": 242,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 63,
+            "predicted": 348,
+            "admitted": 7,
+            "correct_admitted": 7
+          },
+          {
+            "predicted_class": 65,
+            "predicted": 35,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 70,
+            "predicted": 102,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 74,
+            "predicted": 41,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 75,
+            "predicted": 89,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 79,
+            "predicted": 167,
+            "admitted": 4,
+            "correct_admitted": 4
+          },
+          {
+            "predicted_class": 80,
+            "predicted": 42,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 82,
+            "predicted": 328,
+            "admitted": 50,
+            "correct_admitted": 49
+          },
+          {
+            "predicted_class": 88,
+            "predicted": 94,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 89,
+            "predicted": 54,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 90,
+            "predicted": 49,
+            "admitted": 4,
+            "correct_admitted": 4
+          },
+          {
+            "predicted_class": 91,
+            "predicted": 83,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 93,
+            "predicted": 45,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 97,
+            "predicted": 33,
+            "admitted": 1,
+            "correct_admitted": 1
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 163,
+          "correct_admitted": 154
+        },
+        "new_admissions": {
+          "admitted": 7,
+          "correct_admitted": 4
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 11,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 1,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 158,
+            "correct_admitted": 158
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": [
+          {
+            "true_class": 43,
+            "predicted_class": 42,
+            "errors": 9
+          },
+          {
+            "true_class": 57,
+            "predicted_class": 82,
+            "errors": 1
+          },
+          {
+            "true_class": 88,
+            "predicted_class": 42,
+            "errors": 2
+          }
+        ]
+      }
+    },
+    "glass_blur_s4": {
+      "standard_25": {
+        "full_correct": 2189,
+        "admitted": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admitted_errors_within_superclass": 0,
+        "admissions_by_predicted_class": [],
+        "shared_with_clean_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "new_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": []
+      },
+      "enlarged_100": {
+        "full_correct": 2189,
+        "admitted": {
+          "admitted": 76,
+          "correct_admitted": 61
+        },
+        "admitted_errors_within_superclass": 15,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 6,
+            "predicted": 81,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 7,
+            "predicted": 126,
+            "admitted": 3,
+            "correct_admitted": 3
+          },
+          {
+            "predicted_class": 14,
+            "predicted": 94,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 42,
+            "predicted": 991,
+            "admitted": 30,
+            "correct_admitted": 15
+          },
+          {
+            "predicted_class": 44,
+            "predicted": 86,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 77,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 62,
+            "predicted": 234,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 75,
+            "predicted": 79,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 79,
+            "predicted": 220,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 82,
+            "predicted": 421,
+            "admitted": 36,
+            "correct_admitted": 36
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 75,
+          "correct_admitted": 61
+        },
+        "new_admissions": {
+          "admitted": 1,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 15,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 61,
+            "correct_admitted": 61
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": [
+          {
+            "true_class": 43,
+            "predicted_class": 42,
+            "errors": 7
+          },
+          {
+            "true_class": 88,
+            "predicted_class": 42,
+            "errors": 5
+          },
+          {
+            "true_class": 97,
+            "predicted_class": 42,
+            "errors": 3
+          }
+        ]
+      }
+    },
+    "glass_blur_s5": {
+      "standard_25": {
+        "full_correct": 2435,
+        "admitted": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "admitted_errors_within_superclass": 0,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 48,
+            "predicted": 67,
+            "admitted": 1,
+            "correct_admitted": 1
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "new_admissions": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 1,
+            "correct_admitted": 1
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": []
+      },
+      "enlarged_100": {
+        "full_correct": 2435,
+        "admitted": {
+          "admitted": 80,
+          "correct_admitted": 70
+        },
+        "admitted_errors_within_superclass": 9,
+        "admissions_by_predicted_class": [
+          {
+            "predicted_class": 6,
+            "predicted": 87,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 7,
+            "predicted": 133,
+            "admitted": 6,
+            "correct_admitted": 6
+          },
+          {
+            "predicted_class": 28,
+            "predicted": 36,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 42,
+            "predicted": 674,
+            "admitted": 25,
+            "correct_admitted": 16
+          },
+          {
+            "predicted_class": 48,
+            "predicted": 67,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 62,
+            "predicted": 223,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 63,
+            "predicted": 300,
+            "admitted": 2,
+            "correct_admitted": 2
+          },
+          {
+            "predicted_class": 75,
+            "predicted": 82,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 80,
+            "predicted": 20,
+            "admitted": 1,
+            "correct_admitted": 1
+          },
+          {
+            "predicted_class": 82,
+            "predicted": 373,
+            "admitted": 40,
+            "correct_admitted": 39
+          }
+        ],
+        "shared_with_clean_admissions": {
+          "admitted": 76,
+          "correct_admitted": 68
+        },
+        "new_admissions": {
+          "admitted": 4,
+          "correct_admitted": 2
+        },
+        "admissions_by_prediction_transition": {
+          "clean_correct_prediction_flipped": {
+            "admitted": 10,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_retained": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_wrong_prediction_changed": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "clean_correct_prediction_retained": {
+            "admitted": 70,
+            "correct_admitted": 70
+          }
+        },
+        "admitted_errors_by_true_and_predicted_class": [
+          {
+            "true_class": 43,
+            "predicted_class": 42,
+            "errors": 7
+          },
+          {
+            "true_class": 57,
+            "predicted_class": 82,
+            "errors": 1
+          },
+          {
+            "true_class": 88,
+            "predicted_class": 42,
+            "errors": 1
+          },
+          {
+            "true_class": 97,
+            "predicted_class": 42,
+            "errors": 1
+          }
+        ]
+      }
+    }
+  },
+  "image_error_recurrence": {
+    "standard_25": [
+      10000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enlarged_100": [
+      9966,
+      17,
+      7,
+      2,
+      6,
+      2
+    ]
+  }
+}

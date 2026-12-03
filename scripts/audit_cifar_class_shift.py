@@ -52,18 +52,17 @@ def eligible_by_score(predictions, confidence, gates):
     return confidence >= score_min[predictions]
 
 
-def evaluate_slice(experiment, rules, path, labels):
+def replay_slice(experiment, rules, path):
     namespace = experiment.ns
     with np.load(path, allow_pickle=False) as arrays:
         logits = arrays["logits"]
         predictions = logits.argmax(1)
-        correct = predictions == labels
         scores = {}
-        candidate = np.zeros(len(labels), dtype=bool)
+        candidate = np.zeros(len(predictions), dtype=bool)
         for name, rule in rules.items():
             key = f"{name}__sdm_identity"
-            confidence, shared = read_mask(arrays, key, len(labels))
-            temperature, global_temperature = read_mask(arrays, f"{name}__temperature", len(labels))
+            confidence, shared = read_mask(arrays, key, len(predictions))
+            temperature, global_temperature = read_mask(arrays, f"{name}__temperature", len(predictions))
             for policy in (key, f"{name}__temperature"):
                 if not np.array_equal(predictions, arrays[f"{policy}__prediction"]):
                     raise ValueError(f"Prediction alignment changed in {path.name}")
@@ -75,10 +74,10 @@ def evaluate_slice(experiment, rules, path, labels):
             query = namespace["normalize_embeddings"](arrays["embeddings"][candidate_ids])
             nearest, q = streamed_signals(namespace, query, predictions[candidate_ids])
 
-    rows = {}
+    masks = {}
     for name, rule in rules.items():
-        confidence, shared, temperature, global_temperature, possible = scores[name]
-        local_mask = np.zeros(len(labels), dtype=bool)
+        confidence, _, _, _, possible = scores[name]
+        local_mask = np.zeros(len(predictions), dtype=bool)
         if possible.any():
             keep = possible[candidate_ids]
             ids = candidate_ids[keep]
@@ -91,6 +90,17 @@ def evaluate_slice(experiment, rules, path, labels):
                                        err_msg=f"{path.name} {name} SDM confidence replay")
             q_prime = namespace["rescaled_similarity"](q[keep], confidence[ids])
             local_mask[ids] = local_admitted(predictions[ids], q_prime, confidence[ids], rule["gates"])
+        masks[name] = local_mask
+    return predictions, scores, masks
+
+
+def evaluate_slice(experiment, rules, path, labels):
+    predictions, scores, masks = replay_slice(experiment, rules, path)
+    correct = predictions == labels
+    rows = {}
+    for name, rule in rules.items():
+        _, shared, temperature, global_temperature, possible = scores[name]
+        local_mask = masks[name]
         comparison = compare_matched_selection(predictions, correct, temperature, local_mask,
                                                rule["calibration_temperature_matches"])
         rows[name] = {
