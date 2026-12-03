@@ -65,6 +65,20 @@ def cached_sdm_signals(functions):
     return signals
 
 
+def scatter_admissions(size, positions, admitted):
+    """Treat unscored positions as ineligible for fallback."""
+    result = np.ones(size, dtype=bool)
+    result[positions] = admitted
+    return result
+
+
+def select_score_rows(embeddings, positions, use_slice):
+    if use_slice and positions[-1] - positions[0] + 1 == len(positions):
+        return embeddings[int(positions[0]):int(positions[-1]) + 1]
+    selected = torch.as_tensor(positions, device=embeddings.device)
+    return embeddings.index_select(0, selected)
+
+
 def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compare_cache=False):
     path = folder / "checkpoint.pt"
     verify_file(path, receipt["sha256"][f"draw-{draw}/checkpoint.pt"])
@@ -99,7 +113,7 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         batch = torch.stack([transform(Image.fromarray(image)) for image in pixels]).to(device)
         return fallback(batch).index_select(1, class_ids).argmax(1)
 
-    def route(pixels, method, allow_fallback=None, should_skip_scores=None):
+    def route(pixels, method, allow_fallback=None, should_skip_scores=None, score_candidates=None, *, use_score_slice=False):
         always_fallback = (method == "temperature" and cutoff is None) or (
             method in ("sdm", "sdm_cached") and not region["found"]
         )
@@ -111,19 +125,32 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         predictions = logits.argmax(1)
         if method == "resnet" or (should_skip_scores is not None and not always_fallback and should_skip_scores()):
             return checkpoint_classes[predictions], np.zeros(len(pixels), dtype=bool)
+        positions = None
         if always_fallback:
             admitted = np.zeros(len(predictions), dtype=bool)
         elif method == "temperature":
             confidence = functions["temperature_probabilities"](logits, frozen["temperature"]).max(1)
             admitted = admission_mask(confidence, cutoff)
         else:
+            if score_candidates is not None:
+                candidates = score_candidates()
+                if not candidates.any():
+                    return checkpoint_classes[predictions], np.zeros(len(pixels), dtype=bool)
+                if not candidates.all():
+                    positions = np.flatnonzero(candidates)
+            score_logits, score_predictions = logits, predictions
+            if positions is not None:
+                embeddings = select_score_rows(embeddings, positions, use_score_slice)
+                score_logits, score_predictions = logits[positions], predictions[positions]
             if method == "sdm_cached":
-                distances, q = cached_signals(embeddings, predictions)
+                distances, q = cached_signals(embeddings, score_predictions)
             else:
                 normalized = functions["normalize_embeddings"](embeddings.cpu().numpy())
-                distances, q = streamed_signals(functions, normalized, predictions)
-            probabilities, q_prime = sdm_values(functions, logits, distances, q, policy["cdfs"])
-            admitted = functions["apply_high_reliability_region"](probabilities, q_prime, predictions, region)
+                distances, q = streamed_signals(functions, normalized, score_predictions)
+            probabilities, q_prime = sdm_values(functions, score_logits, distances, q, policy["cdfs"])
+            admitted = functions["apply_high_reliability_region"](probabilities, q_prime, score_predictions, region)
+            if positions is not None:
+                admitted = scatter_admissions(len(pixels), positions, admitted)
         delegated = ~admitted
         if allow_fallback is not None:
             delegated &= allow_fallback()

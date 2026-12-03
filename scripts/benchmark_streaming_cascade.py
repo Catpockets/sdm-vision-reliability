@@ -108,16 +108,22 @@ def summarize(rows):
     }
 
 
-def stream_configs(batch_cap, waits, reserves, resnet, skip_expired=False):
+def stream_configs(batch_cap, waits, reserves, resnet, skip_expired=False, eligible_only=False, score_suffix=False):
     configs = [("convnext_immediate", "convnext", 1, 0, None)]
     methods = BATCHED + (("resnet",) if resnet else ())
     configs.extend((method, method, batch_cap, wait, None) for wait in waits for method in methods)
     configs.extend((guarded_policy_label(method, reserve, len(reserves) > 1), method, batch_cap, wait, reserve)
                    for wait in waits for reserve in reserves for method in ("temperature", "sdm_cached"))
+    guarded_sdm = [config for config in configs if config[1] == "sdm_cached" and config[4] is not None]
     if skip_expired:
         configs.extend((f"{label}_skip_expired", method, cap, wait, reserve)
-                       for label, method, cap, wait, reserve in list(configs)
-                       if method == "sdm_cached" and reserve is not None)
+                       for label, method, cap, wait, reserve in guarded_sdm)
+    if eligible_only:
+        configs.extend((f"{label}_eligible_only", method, cap, wait, reserve)
+                       for label, method, cap, wait, reserve in guarded_sdm)
+    if score_suffix:
+        configs.extend((f"{label}_score_suffix", method, cap, wait, reserve)
+                       for label, method, cap, wait, reserve in guarded_sdm)
     return configs
 
 
@@ -131,7 +137,9 @@ def benchmark(args):
     compare_deadline = args.response_deadline_ms is not None
     reserves = args.fallback_reserve_ms if compare_deadline else []
     multiple_reserves = len(reserves) > 1
-    configs = stream_configs(args.batch_cap, args.wait_ms, reserves, args.include_resnet_only, args.compare_skip_expired)
+    configs = stream_configs(args.batch_cap, args.wait_ms, reserves, args.include_resnet_only,
+                             args.compare_skip_expired, args.compare_score_eligible, args.compare_score_suffix)
+    track_score_age = args.compare_score_eligible or args.compare_score_suffix
     compare_spacing = args.compare_periodic_arrivals
     patterns = ("poisson", "periodic") if compare_spacing else ("poisson",)
     experiments = [(pattern, *config) for pattern in patterns for config in configs]
@@ -161,11 +169,13 @@ def benchmark(args):
                 decision_age = None
                 batch_start = 0
                 score_skipped = False
+                score_age = None
 
                 def infer(selection, arrivals=None):
-                    nonlocal batch_start, score_skipped
+                    nonlocal batch_start, score_skipped, score_age
                     batch_start = selection.start
                     score_skipped = False
+                    score_age = None
 
                     def allow_fallback():
                         nonlocal decision_age
@@ -178,8 +188,17 @@ def benchmark(args):
                         score_skipped = not allow_fallback().any()
                         return score_skipped
 
+                    def eligible_for_scoring():
+                        nonlocal score_age
+                        eligible = allow_fallback()
+                        score_age = decision_age
+                        return eligible
+
                     shortcut = skip_before_scoring if label.endswith("_skip_expired") else None
-                    result = route(pixels[selection], method, allow_fallback if budgeted else None, shortcut)
+                    use_slice = label.endswith("_score_suffix")
+                    candidates = eligible_for_scoring if use_slice or label.endswith("_eligible_only") else None
+                    result = route(pixels[selection], method, allow_fallback if budgeted else None, shortcut,
+                                   candidates, use_score_slice=use_slice)
                     synchronize(device)
                     return result
 
@@ -207,6 +226,12 @@ def benchmark(args):
                                       fallback_decision_age_ns=age)
                     if args.compare_skip_expired:
                         record["routing_score_skipped"] = int(score_skipped)
+                    if track_score_age:
+                        initial_age = int(score_age[item - batch_start]) if score_age is not None else -1
+                        record["score_decision_age_ns"] = initial_age
+                        record["ineligible_before_scoring"] = int(initial_age >= 0 and not remaining_budget(
+                            initial_age, 0, args.response_deadline_ms, reserve
+                        ))
                     records.append(record)
                 last = records[-1]
                 streams.append(stream | {"drain_ms": (last["done_ns"] - last["arrival_ns"]) / 1e6,
@@ -229,6 +254,8 @@ def benchmark(args):
                            withheld_fallback=sum(r["withheld_fallback"] for r in selected))
             if args.compare_skip_expired:
                 row["routing_scores_skipped"] = sum(r["routing_score_skipped"] for r in selected)
+            if track_score_age:
+                row["ineligible_before_scoring"] = sum(r["ineligible_before_scoring"] for r in selected)
             summary.append(row)
     cpu = platform.processor()
     if platform.system() == "Darwin":
@@ -254,6 +281,10 @@ def benchmark(args):
         report["include_resnet_only"] = True
     if args.compare_skip_expired:
         report["compare_skip_expired"] = True
+    if args.compare_score_eligible:
+        report["compare_score_eligible"] = True
+    if args.compare_score_suffix:
+        report["compare_score_suffix"] = True
     return report, records
 
 
@@ -279,9 +310,13 @@ def main():
                         help="Include ResNet without confidence scoring or fallback")
     parser.add_argument("--compare-skip-expired", action="store_true",
                         help="Compare guarded SDM to skipping SDM scores when no request can use fallback")
+    parser.add_argument("--compare-score-eligible", action="store_true",
+                        help="Compare guarded SDM to scoring only requests with remaining fallback budget")
+    parser.add_argument("--compare-score-suffix", action="store_true",
+                        help="Slice contiguous eligible rows before scoring rather than gathering embeddings")
     args = parser.parse_args()
-    if args.compare_skip_expired and args.response_deadline_ms is None:
-        parser.error("Comparing expired batches requires a response deadline")
+    if (args.compare_skip_expired or args.compare_score_eligible or args.compare_score_suffix) and args.response_deadline_ms is None:
+        parser.error("Comparing score shortcuts requires a response deadline")
     reserves = args.fallback_reserve_ms
     if args.response_deadline_ms is not None and (
         not 0 < min(reserves) <= max(reserves) < args.response_deadline_ms or len(set(reserves)) != len(reserves)
