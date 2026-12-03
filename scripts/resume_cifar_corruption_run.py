@@ -53,7 +53,67 @@ def save_condition(folder, condition, arrays, individual, rows):
     temporary.replace(metrics)
 
 
-def continue_run(backbone, run, data, output, device, batch_size):
+def infer_with_threads(model, loader, device, backbone, threads=None):
+    previous = torch.get_num_threads()
+    if threads is None or threads == previous:
+        return infer(model, loader, device, backbone)
+    torch.set_num_threads(threads)
+    try:
+        return infer(model, loader, device, backbone)
+    finally:
+        torch.set_num_threads(previous)
+
+
+def verify_inference_threads(experiment, data, sample, device, backbone, batch_size, threads):
+    family, severity, _ = sample
+    dataset = CorruptionSlice(data / "CIFAR-100-C", family, severity, experiment.transform)
+    loader = DataLoader(Subset(dataset, np.arange(min(batch_size, len(dataset)))), batch_size=batch_size)
+    ordinary = infer_with_threads(experiment.model, loader, device, backbone)
+    limited = infer_with_threads(experiment.model, loader, device, backbone, threads)
+    if ordinary.keys() != limited.keys() or any(not np.array_equal(ordinary[key], limited[key]) for key in ordinary):
+        raise ValueError("Inference outputs changed with the requested thread count")
+    print(f"Verified identical inference outputs with {torch.get_num_threads()} and {threads} host threads", flush=True)
+
+
+def cache_exact_neighbors(namespace):
+    original = namespace["exact_squared_l2_neighbors"]
+    reference = namespace["reference_embeddings"]
+    device = namespace["DEVICE"]
+    support = torch.as_tensor(reference, dtype=torch.float32, device=device)
+    squared_norm = support.square().sum(1)
+
+    @torch.inference_mode()
+    def cached(reference_values, query_values, *, neighbors, batch_size=192):
+        if reference_values is not reference:
+            return original(reference_values, query_values, neighbors=neighbors, batch_size=batch_size)
+        distances, indices = [], []
+        for start in range(0, len(query_values), batch_size):
+            query = torch.as_tensor(query_values[start:start + batch_size], dtype=torch.float32, device=device)
+            squared = (query.square().sum(1, keepdim=True)
+                       + squared_norm.unsqueeze(0) - 2 * query @ support.T).clamp_min_(0)
+            near, ids = torch.topk(squared, k=min(neighbors, len(support)), dim=1, largest=False, sorted=True)
+            distances.append(near.cpu())
+            indices.append(ids.cpu())
+        return torch.cat(distances).numpy(), torch.cat(indices).numpy()
+
+    return cached
+
+
+def verify_and_cache_neighbors(experiment, output, first_condition):
+    with np.load(output / f"{first_condition}_outputs.npz", allow_pickle=False) as archive:
+        sample = {key: archive[key][:512] for key in ("logits", "embeddings")}
+    original = experiment.methods(sample)
+    experiment.ns["exact_squared_l2_neighbors"] = cache_exact_neighbors(experiment.ns)
+    cached = experiment.methods(sample)
+    if original.keys() != cached.keys() or any(
+        not np.array_equal(left, right)
+        for key in original for left, right in zip(original[key], cached[key], strict=True)
+    ):
+        raise ValueError("Cached neighbor search changed probabilities or decisions")
+    print("Verified exact policy parity for cached neighbor search on 512 saved patches", flush=True)
+
+
+def continue_run(backbone, run, data, output, device, batch_size, inference_threads=None, cache_neighbors=False):
     completed = output / "experiment_metadata.json"
     if completed.exists():
         raise FileExistsError("This benchmark already has a completion receipt")
@@ -82,6 +142,11 @@ def continue_run(backbone, run, data, output, device, batch_size):
         if key != "frozen_at" and json.loads(json.dumps(value)) != frozen.get(key):
             raise ValueError(f"Restored frozen policy disagrees on {key}")
 
+    if inference_threads is not None:
+        verify_inference_threads(experiment, data, grid[0], device, backbone, batch_size, inference_threads)
+    if cache_neighbors:
+        verify_and_cache_neighbors(experiment, output, grid[0][2])
+
     for family, severity, condition in grid:
         if valid_saved_slice(output, condition, policies, records, fine, coarse):
             print(f"Verified saved {condition}", flush=True)
@@ -89,7 +154,7 @@ def continue_run(backbone, run, data, output, device, batch_size):
         dataset = CorruptionSlice(data / "CIFAR-100-C", family, severity, experiment.transform)
         indices = np.arange(len(dataset))
         loader = DataLoader(Subset(dataset, indices), batch_size=batch_size)
-        arrays = infer(experiment.model, loader, device, backbone)
+        arrays = infer_with_threads(experiment.model, loader, device, backbone, inference_threads)
         arrays["dataset_indices"] = indices
         validate_population(arrays, fine)
         base = {"backbone": backbone, "checkpoint_sha256": frozen["checkpoint_sha256"],
@@ -112,7 +177,15 @@ def main():
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
     parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--inference-threads", type=int,
+                        help="Limit host threads during inference after checking exact output parity")
+    parser.add_argument("--cache-exact-neighbors", action="store_true",
+                        help="Reuse ConvNeXt SDM reference tensors after verifying policy parity")
     args = parser.parse_args()
+    if args.cache_exact_neighbors and args.backbone != "convnext":
+        parser.error("Cached exact neighbors apply to the ConvNeXt identity adaptor")
+    if args.inference_threads is not None and args.inference_threads < 1:
+        parser.error("Inference threads must be positive")
     if args.batch_size < 1:
         parser.error("Batch size must be positive")
     lock = args.output_dir / ".corruption-resume.lock"
@@ -122,7 +195,7 @@ def main():
         except BlockingIOError as error:
             raise RuntimeError("A recovery worker already holds this benchmark lock") from error
         continue_run(args.backbone, args.run_dir, args.data_root, args.output_dir,
-                     torch.device(args.device), args.batch_size)
+                     torch.device(args.device), args.batch_size, args.inference_threads, args.cache_exact_neighbors)
 
 
 

@@ -168,6 +168,13 @@ thresholds. It reuses a corruption slice only when its metrics and per-image
 export reconcile against the official test population. Missing or damaged
 slices are recomputed, with atomic replacement of the score and metrics
 files. The completion receipt is written after every requested slice passes.
+When preprocessing competes with other workloads, `--inference-threads 1`
+limits host inference threads after a bitwise comparison on a batch of
+real images. Calibration replay and score evaluation keep their original
+thread setting. The ConvNeXt option `--cache-exact-neighbors` retains the
+reference embeddings and norms on the accelerator. Before using it,
+the recovery driver compares probabilities, classifications, and
+admissions on 512 saved patches against the original search.
 
 ### Reconcile a full grid from multiple receipts
 
@@ -188,3 +195,6 @@ both backbones and `--plot /path/to/new-figure.png` for the comparison figure.
 
 The [complete ResNet report](cifar-resnet-complete-grid.md) covers every
 corruption family and severity for both label spaces.
+
+The [complete two-backbone comparison](cifar-convnext-complete-grid.md) links
+the full ConvNeXt and ResNet reports across all 75 slices.
