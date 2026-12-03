@@ -33,6 +33,8 @@ operating points with different realized test coverage.
 
 The [archived 20-epoch comparisons](archived-matched-coverage.md) apply the same protocol to MNIST, Fashion-MNIST, KMNIST, and EMNIST Balanced.
 
+The [calibration redraw study](calibration-draw-sensitivity.md) measures how often each checkpoint forms a rule as different 25-, 50-, and 75-label subsets are selected.
+
 ## Reproduce
 
 Run the [one-epoch audit](cifar10-svhn-one-epoch.md#reproduce) with

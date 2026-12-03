@@ -1,10 +1,11 @@
 # SDM vision reliability research write-up draft
 
-**Preliminary clean-data analysis, November 29, 2026.** The original six-classifier
+**Preliminary analysis, November 30, 2026.** The original six-classifier
 analysis is documented in the [October 20 snapshot](assets/clean-results-2026-10-20.json)
 and [October 29 verification](assets/clean-results-2026-10-29.json). Section 3.7
 adds five randomized CIFAR-100 class-subset experiments and tests whether selective
-prediction can reduce inference cost in a two-stage cascade. The
+prediction can reduce inference cost in a two-stage cascade. Section 3.8
+examines calibration transfer and serving on PathMNIST. Section 3.9 reports the full CIFAR corruption grid and SVHN far-OOD evaluation. The
 [analysis plan](experiment-design.md) records the evidence boundaries for each result.
 
 ## Abstract
@@ -25,8 +26,14 @@ ten-class CIFAR-100 tasks, SDM reached 98.5–100% precision at 23.4–52.8% cov
 when it admitted predictions, and abstained on every image in one draw. At the same
 fallback-call budget, a temperature-softmax cascade performed at least as well in
 every retrospective comparison. Live inference showed a batched-throughput benefit,
-while streaming latency depended on worker backlog and batching. These clean results
-leave reliability under corruption and far-OOD inputs open.
+while streaming latency depended on worker backlog and batching. In a separate
+PathMNIST center-shift benchmark, class-specific SDM selected high-precision
+subsets and target-center labels changed coverage in both directions. A compact
+ResNet-18 handled the test patches more accurately than its same-seed cascades
+and had the lowest tail latency in the batched high-rate runs. Across 75 CIFAR-100-C
+conditions, the frozen SDM gates admitted nothing. Enlarged ConvNeXt SDM scores
+separated CIFAR from SVHN better than temperature scores. The learned ResNet
+scores showed the opposite result.
 
 ## 1. Introduction
 
@@ -46,8 +53,9 @@ a learned adaptor applied to ResNet representations and the identity-adaptor
 formulation in the ConvNeXt notebooks. They are not interchangeable estimator
 variants or a controlled adaptor ablation.
 
-The evaluation extends from clean classification to a planned fixed set of
-corruptions and a separate far-OOD dataset. We use 95% accuracy on admitted
+The evaluation includes clean classification, targeted corruptions, and a
+PathMNIST center shift. The full matched corruption and far-OOD campaign is
+described in Section 2.4. We use 95% accuracy on admitted
 predictions as an empirical target. We do not assume that meeting that target on
 calibration data guarantees it on a changed input distribution. Published-method
 background and the project's reading references are maintained in the
@@ -135,17 +143,18 @@ condition on the fitted rule and do not capture training-seed variability or
 provide guarantees under shift. The original comparisons use one backbone seed
 per dataset. The subset follow-up pairs each class draw with one training seed.
 
-### 2.4 Remaining shift evaluation
+### 2.4 Matched corruption and far-OOD evaluation
 
-The full matched protocol evaluates 15 standard CIFAR-100-C corruptions at five
-severities and SVHN test images as far-OOD for each CIFAR model. Checkpoints,
-representations, calibration identities and rules must be verified before those
-results enter the write-up. CIFAR-100-C derives from official test images, so its
+The full matched evaluation uses 15 CIFAR-100-C corruptions at five severities
+and the full SVHN test split as far-OOD for each CIFAR checkpoint. We verify
+the checkpoints, representations and calibration identities and freeze
+the original rules before evaluation. CIFAR-100-C derives from official test images, so its
 slices reuse base image identities and are not independent replicated trials.
 SVHN far-OOD is evaluated using false-admission rates and ID-versus-OOD AUROC,
 not CIFAR classification accuracy. ResNet validation and ConvNeXt official test
-are their respective ID references. No shifted result or conclusion is supplied
-in this draft.
+are their respective ID references. The targeted ten-class CIFAR corruption
+checks in Section 4 and the PathMNIST center-shift experiment in Section 3.8
+use separate protocols.
 
 ### 2.5 Random class subsets and two-stage inference
 
@@ -178,7 +187,7 @@ of up to eight at a 10 or 30 ms deadline. This timing also includes batch-fill
 and worker-backlog wait. The streaming SDM path caches the exact reference
 calculations and preserves the verified routing decisions.
 
-## 3. Preliminary clean results
+## 3. Preliminary results
 
 ### 3.1 Temperature scaling improves ECE and NLL without changing accuracy
 
@@ -562,6 +571,142 @@ replays. The batch shortcut and partial scoring remain separate benchmark
 options. [Partial scoring experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/61) ·
 [Mixed-batch and live evidence](assets/cifar-eligible-score-evidence.json)
 
+### 3.8 PathMNIST center shift, compact models, and live routing
+
+PathMNIST's official test split comes from a second center. We held out 6,505
+patches from that split and reserved 675 for target-center calibration. Source
+calibration came from the official validation split. For each of three training
+seeds and two training budgets, both calibration origins used three draws with
+equal budgets of 25 or 50 labels per class. All policies for a given backbone
+used the same source reference bank and evaluation cohort. Exact pixel
+screening found zero matches to the development sets.
+[Equal-budget protocol](pathmnist-center-calibration.md) ·
+[Training sensitivity](pathmnist-backbone-sensitivity.md)
+
+The shared SDM rule admitted no patches in 72 calibration fits.
+Class-specific SDM admitted patches in 70 fits and achieved at least 95%
+observed precision in each nonempty fit. Switching to target-center
+calibration widened coverage in 21 of 36 matched fits and narrowed it in
+15. The patch-level fits share one target center and reuse both calibration
+and evaluation examples.
+
+We then trained a compact and a standard ResNet-18 on the same 6,750 source
+patches for 16 epochs per seed. Compact-only beat standard-only for all
+three same-seed model pairs. The same-seed SDM cascades skipped 430–1,414
+standard-model calls, and compact-only returned 10–236 more correct
+predictions in all 36 fits. Across all nine compact/standard pairings, the
+SDM cascade beat compact-only in 24 of 108 fits. At exactly matched held-out
+admission counts within each predicted class, the SDM cascade beat
+retrospective temperature routing 13 times, tied 94 times, and lost once.
+The retrospective control uses held-out score ranks to match the call
+budget. [Accuracy and call-count replay](pathmnist-compact-cascade.md)
+
+![PathMNIST standalone accuracy by seed, single-request p95 by device, and batched MPS p95 by arrival rate](assets/pathmnist-paper-evidence.png)
+
+**Figure 6.** Panel A compares the standalone backbones on all 6,505 held-out
+patches. Panel B shows warmed p95 for each path on CPU and MPS using one
+request in flight. Panel C shows the two MPS repeats with an eight-request
+batch cap and an 8 ms deadline. Circles and diamonds identify the two
+repeats. The latency panels use the seed-42 model pair and the same frozen
+target-center calibration policy.
+
+On a single request, SDM and frozen temperature routed around 11.9% and 14.6%
+of standard-model calls, respectively. Both had higher p95 than standard-only
+on CPU and MPS. With arrivals paced at 60, 240, and 750 patches/s, we also
+measured queueing and batch-fill wait. At 60 arrivals/s, batch size stayed at
+one and the deadline added about 10 ms of p95 fill time. At 750 arrivals/s,
+batching reduced backlog for both cascades. The batched compact-only path
+had the lowest p95 in both repeats, at 11.74–12.07 ms. Neither cascade beat
+both standalone paths in either repeat at any tested rate and batch setting.
+The queue results use the controlled MPS rerun following sleep and wake
+interruptions in the initial sweeps.
+[Single-request benchmark](pathmnist-single-request-latency.md) ·
+[Live arrival benchmark](pathmnist-batch-fill-latency.md) ·
+[Reconciled data](assets/pathmnist-paper-evidence.json)
+
+### 3.9 Full-label CIFAR corruption and SVHN far-OOD
+
+Both seed-42 backbones were evaluated on every CIFAR-100-C slice with
+10,000 test images per slice. The frozen SDM gates admitted nothing for
+either backbone. Fine-label ResNet temperature scaling reached 95%
+observed precision in two of 75 slices. ConvNeXt temperature scaling
+reached that target in one slice with 25 calibration labels per class
+and three with 100. At severity-five Gaussian noise, precision fell to
+5.89% for fine-label ResNet and 16.89% for the enlarged ConvNeXt policy.
+The enlarged ConvNeXt SDM score had lower grouped AURC in 27 slices,
+while temperature had lower AURC in 48. At 25 labels per class,
+temperature had lower AURC in all 75. [Full paired corruption report](https://github.com/Catpockets/sdm-vision-reliability/blob/858a88a7993b9faea29143999ddaa7ed8bfe8c12/docs/cifar-convnext-complete-grid.md)
+
+Coverage-at-95% diagnostics show a divergence between the ranking and the
+frozen rule. The enlarged ConvNeXt SDM ranking reached 95% observed test
+precision with at least 100 admissions in 71 of 75 corruption slices. The
+corresponding temperature score did so in 36 slices. At severity-five
+Gaussian noise the SDM ranking's largest qualifying subset contained 184
+images, while its frozen rule still admitted zero. These diagnostic cutoffs
+use held-out labels. [Risk–coverage and calibration evidence](https://github.com/Catpockets/sdm-vision-reliability/blob/27e105e9e1a4707e00a5afbeafe88d5ab0f22243/docs/cifar100-risk-coverage.md)
+
+On all 26,032 SVHN test images, enlarged ConvNeXt SDM ranked in-distribution
+CIFAR above SVHN with AUROC .897, compared with .809 for temperature. At
+25% diagnostic CIFAR coverage it admitted 2 SVHN images, while temperature
+admitted 1,851. Fine-label ResNet went in the other direction, with 242
+SVHN images admitted by the learned SDM score and 45 by temperature at
+the same diagnostic coverage. The diagnostic cutoffs use clean evaluation
+scores. The frozen SDM policies admitted zero CIFAR and SVHN images, so
+the useful score separation came from the ranking comparison.
+[Full SVHN report](https://github.com/Catpockets/sdm-vision-reliability/blob/8c7ea02bd3c5e1ee6f8721883afe80a76eeed194/docs/cifar-far-ood-results.md)
+
+### 3.10 One-epoch CIFAR-10 and in-distribution SVHN
+
+In a separate one-epoch ConvNeXt-Tiny run for each dataset, CIFAR-10 reached
+95.75% top-1 on 10,000 official test images and SVHN reached 94.46% on
+26,032 official test images. With 100 calibration labels per class, frozen
+SDM admitted 4,055 CIFAR-10 predictions with two errors (40.55% coverage)
+and 3,442 SVHN predictions with nine errors (13.22% coverage). At its own
+frozen operating point, temperature softmax admitted 99.90% of CIFAR-10
+and 96.14% of SVHN at 95.82% and 96.22% precision, respectively. Temperature
+softmax had lower NLL and ECE at both budgets. The audit rebuilt the SDM
+rules from calibration embeddings and matched all test admissions.
+[One-epoch report](https://github.com/Catpockets/sdm-vision-reliability/blob/122d6e2e49f9802a9cf91dce1b5dc5ff9ddb0304/docs/cifar10-svhn-one-epoch.md)
+
+Matching the test admission count inside each predicted class reduced the
+precision gap. At 100 calibration labels per class, SDM and temperature
+softmax made two and four errors among 4,055 CIFAR-10 admissions, and nine
+and 16 errors among 3,442 SVHN admissions. The smaller calibration budget
+showed the same absolute SDM advantage on both datasets. Separately, frozen
+temperature thresholds that matched every class count on calibration admitted
+148–940 more predictions on test. Results use one training seed.
+[Coverage-matched analysis](https://github.com/Catpockets/sdm-vision-reliability/blob/d3309e48382ece7655c55b6d17187c253261466e/docs/cifar10-svhn-matched-coverage.md)
+
+Applying the same test-count comparison to the archived 20-epoch runs yielded
+four nonempty comparisons. MNIST and KMNIST tied temperature softmax on errors
+at both calibration budgets. Fashion-MNIST and EMNIST Balanced had zero frozen
+SDM admissions at both budgets. The CIFAR-10 and SVHN result therefore varies
+across tasks. These runs used one training seed per dataset and different
+training budgets across datasets.
+[Archived comparisons](https://github.com/Catpockets/sdm-vision-reliability/blob/3b95a748b8a8f1e3d96ffe609c1523ae5a726db4/docs/archived-matched-coverage.md)
+
+### 3.11 Calibration-subset sensitivity on CIFAR-10 and SVHN
+
+Across 30 nested redraws from each fixed calibration pool, the numbers of
+nonempty SDM rules at 25, 50, and 75 labels per class were 16, 23, and 24
+for CIFAR-10 and 15, 25, and 30 for SVHN. Six CIFAR-10 rules disappeared
+between 50 and 75 labels, even though seven others formed. At matched test
+counts within each predicted class, SDM made fewer errors than temperature
+softmax in all 133 nonempty comparisons. Among draws with zero SDM
+admissions, the separately calibrated global temperature cutoff reached
+95% held-out precision in 27 of 27 CIFAR-10 draws and 14 of 20 SVHN draws.
+Draws share their calibration pool, checkpoint, and official test set.
+[Calibration-subset study](https://github.com/Catpockets/sdm-vision-reliability/blob/a3d472c02768ab8a2a2a5c4dfa03b80f1ac49e9e/docs/calibration-draw-sensitivity.md)
+
+In 40 of the 47 failed shared-rule fits, every class passed at some cutoff,
+while none passed jointly at a single cutoff. Separate class rules with at
+least 20 retained calibration examples recovered admissions in 41 draws, at
+4.26–50.21% test coverage and at least 99.55% test precision. At matched
+counts by predicted class, class-specific SDM made fewer errors than temperature
+in 32 draws, tied in seven, and made more errors in two. This uses the same
+fixed calibration pools, checkpoints, and test splits.
+[Class-specific recovery study](https://github.com/Catpockets/sdm-vision-reliability/blob/29427f4b210f77dce2c075b06b838dc4c091b5d0/docs/calibration-rule-recovery.md)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -717,19 +862,23 @@ paused campaign.
 
 ## 6. Remaining results and final conclusion
 
-CIFAR-10 and in-distribution SVHN results remain incomplete. EMNIST is now
-verified and included; the paused campaign must not be resumed as part of a
-write-up-only update. Full corruption/OOD runs must supply frozen-rule reliability,
-coverage, confidently wrong rates and separate far-OOD admissions. The remaining
-corruption/OOD displays and final results gate are specified in the
-[analysis plan](experiment-design.md#results-tables-and-figure-plan).
+The planned 20-epoch CIFAR-10 and in-distribution SVHN experiments remain
+open. Section 3.10 reports the audited one-epoch results. EMNIST is verified
+and included. The completed CIFAR-100-C and SVHN far-OOD audit supplies the
+frozen-rule coverage, admitted precision, and OOD admission counts for the
+two existing CIFAR-100 checkpoints. The [analysis plan](experiment-design.md#results-tables-and-figure-plan)
+records the remaining experiments.
 
 Temperature scaling lowers ECE and NLL on the completed clean tasks. Identity
 SDM can select high-precision predictions on some ten-class CIFAR-100 subsets,
 with limited coverage. The cascade comparison found small accuracy differences
 and no consistent streaming latency advantage over equally batched ConvNeXt.
-The corruption and far-OOD evaluations are still needed to assess behavior under
-distribution shift.
+The PathMNIST center-shift results show that the choice of standalone
+backbone can outweigh the choice of confidence router. Selective precision,
+full-coverage accuracy, and end-to-end latency measure separate outcomes.
+The full CIFAR shift results show that frozen admission can fail even when
+rank discrimination improves. The observed results cover two fixed checkpoints
+and one far-OOD population.
 
 ## Reproducibility appendix
 
@@ -738,6 +887,17 @@ The published evidence can be checked from a repository checkout using
 This reconciles published counts and tradeoffs and checks the format of the
 recorded source hashes. Rebuilding the outputs from their original inputs
 uses the receipt-specific commands below.
+
+The PathMNIST figure and headline counts can be rebuilt from committed
+prediction and timing summaries with no dataset or checkpoints. The collector
+reconciles cascade counts, re-computes timing percentiles from the compressed
+per-request exports, and records each input hash.
+
+```bash
+python scripts/collect_pathmnist_paper_evidence.py \
+  --output /tmp/pathmnist-paper-evidence.json --plot /tmp/pathmnist-paper-evidence.png
+python -m unittest discover -s tests -p test_published_pathmnist_evidence.py
+```
 
 The [November 29 cascade evidence](assets/cifar-cascade-2026-11-29.json) binds
 the aggregate rows to six source receipt hashes. The
