@@ -539,6 +539,18 @@ on time and 416 overall, compared with 125 and 402 for ResNet alone, out of
 host. [Reserve sweep](https://github.com/Catpockets/sdm-vision-reliability/pull/57) ·
 [Counts and observed tradeoffs](assets/cifar-reserve-sweep-evidence.json)
 
+A further experiment skipped cached SDM score computation when no request in a
+batch could still use ConvNeXt under the fallback budget. In matched batches
+with fallback disabled, the shortcut returned the same saved ResNet
+predictions and saved a median 0.67, 0.85 and 1.00 ms per batch at sizes 1, 4
+and 8 for draws with a shared SDM region. The live 180-arrivals/s replay
+showed mixed deadline outcomes, including a repeat in which the shortcut never
+activated. At 360 arrivals/s, the shortcut activated for 31 Poisson requests
+and 11 periodic requests. These runs establish the cost of the skipped
+computation. End-to-end deadline outcomes varied with the queue.
+[Expired-batch experiment](https://github.com/Catpockets/sdm-vision-reliability/pull/59) ·
+[Live and matched-batch evidence](assets/cifar-expired-score-evidence.json)
+
 ## 4. Failure analysis and limitations
 
 Three distinct behaviors must remain separate: the model's label accuracy,
@@ -743,6 +755,19 @@ python scripts/audit_queue_deadlines.py --run /path/to/repeat --output /path/to/
 python scripts/collect_reserve_paper_evidence.py \
   --audits /path/to/initial-audit.json /path/to/repeat-audit.json \
   --output /path/to/cifar-reserve-sweep-evidence.json
+```
+
+The [expired-batch evidence](assets/cifar-expired-score-evidence.json) records
+two matched 180-arrivals/s runs, a 360-arrivals/s stress run, and a separate
+benchmark on identical batches with fallback disabled. Use the
+[collector](../scripts/collect_expired_score_paper_evidence.py) with the three
+`streaming.json` reports and the paired CSV emitted by
+`scripts/benchmark_expired_score_cost.py`.
+
+```bash
+python scripts/collect_expired_score_paper_evidence.py \
+  --runs /path/to/initial/streaming.json /path/to/repeat/streaming.json /path/to/stress/streaming.json \
+  --direct-pairs /path/to/forced-expiry-pairs.csv --output /path/to/cifar-expired-score-evidence.json
 ```
 
 The [corruption evidence](assets/cifar-corruption-evidence.json) records source
