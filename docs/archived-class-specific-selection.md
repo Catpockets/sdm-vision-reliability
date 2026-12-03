@@ -23,6 +23,8 @@ and Ankle boot, with only Trouser supported at the smaller budget. Across
 all eight exact-count comparisons, class-specific SDM made fewer errors in
 three and tied in five. The per-class temperature rules matched all SDM
 admission counts on calibration, and the resulting test counts differed.
+The [calibration-redraw study](archived-calibration-redraws.md) tests how
+this recovery varies with the labeled examples.
 
 The [original archived report](archived-matched-coverage.md) contains the
 separately fitted global temperature rules. At 100 labels per class, those
