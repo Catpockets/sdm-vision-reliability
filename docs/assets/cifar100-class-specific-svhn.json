@@ -1,0 +1,252 @@
+{
+  "checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+  "metric_source_sha256": "2c306eaf6677e7c48d40b7cdc1340138f2864f9d5a59acf1195c8aed58b1e5d2",
+  "calibration_artifacts_sha256": {
+    "best_checkpoint.pt": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+    "split_indices.npz": "2f64b2c021b9c5dbb606a7f65c893676a44fa67f239fca5175d5fb190bb64254",
+    "reference_outputs.npz": "f49c6efe960273e33467234187a4c1671ce267c14a2b1957dcddf766fec6fb36",
+    "calibration_enlarged_outputs.npz": "6833c36254971fd6077f8d50bc770b9dc07a86da1c0c9907f752baa72083d88f"
+  },
+  "verified_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "minimum_class_calibration_support": 20,
+  "far_ood_report_sha256": "94eae5c7c06e2505db0e7edaa69d90e4e849bc6cf200a8fb32b7c956584799a4",
+  "class_specific_report_sha256": "1570d036945ec19d6d7a424b7c7da583b6cafb026c4d26a70ccab9f3b49e8878",
+  "official_svhn_test_sha256": "cdce80dfb2a2c4c6160906d0bd7c68ec5a99d7ca4831afa54f09182025b6a75b",
+  "clean_examples": 10000,
+  "svhn_examples": 26032,
+  "tracks": {
+    "standard_25": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "svhn_false_admissions": 0,
+          "svhn_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 274,
+            "correct_admitted": 274
+          },
+          "svhn_false_admissions": 0,
+          "svhn_false_admissions_by_cifar_prediction": {}
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 301,
+            "correct_admitted": 298
+          },
+          "svhn_false_admissions": 0,
+          "svhn_false_admissions_by_cifar_prediction": {}
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8509,
+            "correct_admitted": 8089
+          },
+          "svhn_false_admissions": 9807,
+          "svhn_false_admissions_by_cifar_prediction": {
+            "0": 9,
+            "3": 8,
+            "6": 1,
+            "8": 2,
+            "9": 31,
+            "10": 39,
+            "14": 1,
+            "16": 527,
+            "18": 50,
+            "21": 17,
+            "22": 108,
+            "23": 5104,
+            "25": 2,
+            "28": 219,
+            "29": 1,
+            "30": 6,
+            "31": 49,
+            "33": 455,
+            "36": 8,
+            "37": 9,
+            "39": 2,
+            "40": 8,
+            "44": 5,
+            "50": 9,
+            "51": 13,
+            "54": 5,
+            "55": 4,
+            "57": 12,
+            "61": 30,
+            "63": 1,
+            "65": 3,
+            "66": 39,
+            "69": 84,
+            "70": 1,
+            "71": 3,
+            "72": 23,
+            "75": 70,
+            "76": 16,
+            "77": 1,
+            "78": 42,
+            "79": 129,
+            "80": 19,
+            "82": 6,
+            "83": 21,
+            "84": 4,
+            "86": 5,
+            "87": 16,
+            "91": 1,
+            "92": 1,
+            "94": 188,
+            "95": 6,
+            "96": 2,
+            "99": 2392
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 0.0,
+          "expected_svhn_false_admissions": 0.0
+        },
+        "temperature": {
+          "clean_admitted": 274,
+          "expected_clean_errors": 1.0,
+          "expected_svhn_false_admissions": 0.0
+        }
+      }
+    },
+    "enlarged_100": {
+      "frozen": {
+        "shared_sdm": {
+          "clean": {
+            "admitted": 0,
+            "correct_admitted": 0
+          },
+          "svhn_false_admissions": 0,
+          "svhn_false_admissions_by_cifar_prediction": {}
+        },
+        "class_specific_sdm": {
+          "clean": {
+            "admitted": 3889,
+            "correct_admitted": 3878
+          },
+          "svhn_false_admissions": 32,
+          "svhn_false_admissions_by_cifar_prediction": {
+            "94": 1,
+            "99": 31
+          }
+        },
+        "class_matched_temperature": {
+          "clean": {
+            "admitted": 3858,
+            "correct_admitted": 3807
+          },
+          "svhn_false_admissions": 733,
+          "svhn_false_admissions_by_cifar_prediction": {
+            "0": 1,
+            "3": 3,
+            "8": 1,
+            "9": 8,
+            "16": 59,
+            "18": 6,
+            "21": 6,
+            "22": 24,
+            "28": 24,
+            "30": 1,
+            "31": 1,
+            "37": 2,
+            "40": 1,
+            "51": 1,
+            "57": 1,
+            "66": 2,
+            "69": 12,
+            "75": 7,
+            "79": 2,
+            "80": 1,
+            "83": 1,
+            "86": 1,
+            "87": 3,
+            "92": 1,
+            "94": 15,
+            "99": 549
+          }
+        },
+        "global_temperature": {
+          "clean": {
+            "admitted": 8488,
+            "correct_admitted": 8073
+          },
+          "svhn_false_admissions": 9655,
+          "svhn_false_admissions_by_cifar_prediction": {
+            "0": 8,
+            "3": 8,
+            "6": 1,
+            "8": 2,
+            "9": 27,
+            "10": 39,
+            "14": 1,
+            "16": 515,
+            "18": 48,
+            "21": 17,
+            "22": 107,
+            "23": 5044,
+            "25": 2,
+            "28": 211,
+            "29": 1,
+            "30": 6,
+            "31": 48,
+            "33": 438,
+            "36": 8,
+            "37": 9,
+            "39": 2,
+            "40": 8,
+            "44": 4,
+            "50": 9,
+            "51": 12,
+            "54": 5,
+            "55": 3,
+            "57": 12,
+            "61": 30,
+            "63": 1,
+            "65": 3,
+            "66": 38,
+            "69": 81,
+            "70": 1,
+            "71": 3,
+            "72": 21,
+            "75": 68,
+            "76": 16,
+            "77": 1,
+            "78": 39,
+            "79": 120,
+            "80": 19,
+            "82": 6,
+            "83": 20,
+            "84": 4,
+            "86": 5,
+            "87": 16,
+            "92": 1,
+            "94": 182,
+            "95": 6,
+            "96": 2,
+            "99": 2377
+          }
+        }
+      },
+      "retrospective_at_class_specific_clean_counts": {
+        "sdm_confidence": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 11.0,
+          "expected_svhn_false_admissions": 26.0
+        },
+        "temperature": {
+          "clean_admitted": 3889,
+          "expected_clean_errors": 51.0,
+          "expected_svhn_false_admissions": 627.0
+        }
+      }
+    }
+  }
+}
