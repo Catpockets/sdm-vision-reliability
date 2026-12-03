@@ -27,6 +27,7 @@ TRAIN_SEED = 42
 TRAIN_SPLIT_SEED = 42
 EPOCHS = 16
 LOCAL_MIN_SUPPORT = 10
+MODEL_WIDTHS = {"standard": (64, 128, 256, 512), "compact": (16, 32, 64, 128)}
 
 
 def balanced_ids(labels, count, seed):
@@ -132,7 +133,7 @@ def load_split(archive, key, size):
     return images, labels
 
 
-def run(data, output, device, *, train_seed=TRAIN_SEED, train_per_class=TRAIN_PER_CLASS):
+def run(data, output, device, *, train_seed=TRAIN_SEED, train_per_class=TRAIN_PER_CLASS, backbone="standard"):
     with data.open("rb") as stream:
         if hashlib.file_digest(stream, "md5").hexdigest() != DATASET_MD5:
             raise ValueError("Expected the official 28px PathMNIST archive")
@@ -145,7 +146,8 @@ def run(data, output, device, *, train_seed=TRAIN_SEED, train_per_class=TRAIN_PE
         del train_images, train_labels
         print(f"Training from scratch on {len(labels)} source patches for {EPOCHS} epochs.", flush=True)
         model, normalization = train_resnet(model_pixels(images), labels, CLASS_COUNT, device,
-                                            epochs=EPOCHS, seed=train_seed, batch_size=128)
+                                            epochs=EPOCHS, seed=train_seed, batch_size=128,
+                                            widths=MODEL_WIDTHS[backbone])
         checkpoint = output / "checkpoint.pt"
         torch.save({"model": model.state_dict(), "mean": normalization.mean.cpu(), "std": normalization.std.cpu()},
                    checkpoint)
@@ -197,6 +199,8 @@ def run(data, output, device, *, train_seed=TRAIN_SEED, train_per_class=TRAIN_PE
         "splits_sha256": fingerprint(output / "splits.npz"), "device": str(device),
         "train_seed": train_seed, "epochs": EPOCHS, "train_per_class": train_per_class,
         "train_split_seed": TRAIN_SPLIT_SEED, "reference_per_class": TRAIN_PER_CLASS,
+        "backbone": backbone, "model_widths": list(MODEL_WIDTHS[backbone]),
+        "model_parameters": sum(parameter.numel() for parameter in model.parameters()),
         "pool_per_class": POOL_PER_CLASS, "calibration_per_class": {"standard": STANDARD, "enlarged": ENLARGED},
         "evaluation": summarize_admissions(predictions, evaluation["targets"], np.ones(len(predictions), dtype=bool), excluded),
         "target_accepted_accuracy": TARGET, "local_minimum_support": LOCAL_MIN_SUPPORT,
@@ -212,9 +216,10 @@ def main():
     parser.add_argument("--train-seed", type=int, default=TRAIN_SEED, help="Seed for model training")
     parser.add_argument("--train-per-class", type=int, default=TRAIN_PER_CLASS,
                         help=f"Source training patches per class, at least {TRAIN_PER_CLASS}")
+    parser.add_argument("--backbone", choices=MODEL_WIDTHS, default="standard")
     args = parser.parse_args()
     run(args.data, args.output, torch.device(args.device),
-        train_seed=args.train_seed, train_per_class=args.train_per_class)
+        train_seed=args.train_seed, train_per_class=args.train_per_class, backbone=args.backbone)
 
 
 if __name__ == "__main__":

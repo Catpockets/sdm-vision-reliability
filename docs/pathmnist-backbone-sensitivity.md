@@ -68,3 +68,6 @@ See the [model summaries](assets/pathmnist/backbone-models.csv) and [all policy
 measurements](assets/pathmnist/backbone-sensitivity.csv). Each runner output
 also includes frozen thresholds, held-out predictions, and per-class admission
 counts. Each model summary includes the data, checkpoint, and split hashes.
+
+The [compact-model cascade experiment](pathmnist-compact-cascade.md) uses the
+750-per-class standard models as the second stage.
