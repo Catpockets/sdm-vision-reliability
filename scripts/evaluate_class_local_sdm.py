@@ -18,16 +18,17 @@ SUPPORT_LEVELS = (1, 20)
 
 def local_gates(candidates, class_count, minimum_support):
     """Choose each class's lowest feasible cutoff under the original lower-tail rule."""
-    gates = []
-    for label in range(class_count):
-        gate = next((
-            {"q_prime_min": row["cutoff"], "score_min": row["classes"][label]["lower_tail_score"],
-             "calibration_support": row["classes"][label]["retained"]}
-            for row in candidates
-            if row["classes"][label]["status"] == "pass"
-            and row["classes"][label]["retained"] >= minimum_support
-        ), None)
-        gates.append(gate)
+    gates = [None] * class_count
+    remaining = set(range(class_count))
+    for row in candidates:
+        for label in tuple(remaining):
+            candidate = row["classes"][label]
+            if candidate["status"] == "pass" and candidate["retained"] >= minimum_support:
+                gates[label] = {"q_prime_min": row["cutoff"], "score_min": candidate["lower_tail_score"],
+                                "calibration_support": candidate["retained"]}
+                remaining.remove(label)
+        if not remaining:
+            break
     return gates
 
 

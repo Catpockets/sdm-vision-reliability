@@ -27,7 +27,7 @@ class ClassLocalTests(unittest.TestCase):
         candidates = list(cutoff_candidates(
             probabilities, similarity, labels, .95, namespace["upstream_empirical_quantile"]
         ))
-        gates = local_gates(candidates, 2, 1)
+        gates = local_gates(iter(candidates), 2, 1)
         self.assertEqual([gate["q_prime_min"] for gate in gates], [1., 2.])
         self.assertEqual([gate["calibration_support"] for gate in gates], [1, 1])
         self.assertEqual(local_gates(candidates, 2, 2), [None, None])

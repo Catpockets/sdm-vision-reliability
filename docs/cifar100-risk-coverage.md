@@ -5,6 +5,8 @@ and 100 admissions in **71 of 75** corruption slices. Its calibration-frozen
 rule admitted zero predictions across the same grid. The score ranking
 identified small high-precision subsets under shift, while the rule fitted
 on clean calibration data did not select those subsets.
+A [follow-up replay](cifar100-class-specific-shift.md) evaluates rules fitted
+separately for each class using the same clean calibration data.
 
 | Calibration labels per class | Score | Clean coverage at 95% | Clean ECE | Corruption slices with any 95% coverage | Slices with at least 100 admissions at 95% |
 |---:|---|---:|---:|---:|---:|
