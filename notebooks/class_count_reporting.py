@@ -1,4 +1,4 @@
-"""Class-count plotting for a single explicitly identified SDM protocol (#35)."""
+"""Class-count plotting for a single explicitly identified SDM protocol (#97)."""
 from pathlib import Path
 
 import numpy as np

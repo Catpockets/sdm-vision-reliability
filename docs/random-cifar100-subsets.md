@@ -1,6 +1,8 @@
 # Five random ten-class CIFAR-100 experiments
 
-Issue [#35](https://github.com/Catpockets/sdm-vision-reliability/issues/35).
+Class-count follow-up: [#97](https://github.com/Catpockets/sdm-vision-reliability/issues/97).
+The earlier ConvNeXt protocol retains issue-35 identifiers in its cached metadata.
+This campaign is separate from the ResNet notebooks merged under #35/#36.
 
 The five notebooks in `notebooks/random_cifar100_10class/` each train a fresh
 ImageNet-pretrained ConvNeXt-Tiny classifier on ten randomly selected CIFAR-100
@@ -160,3 +162,8 @@ completion label, but no aggregate mean. Companion `precision_K*.png` figures
 retain precision, Wilson intervals, coverage and admitted counts. Summary CSVs
 include nonempty-trial counts, and the all-results CSV links each row to its
 source metadata. Do not treat undefined precision as 0 or 100%.
+
+These ConvNeXt results use all selected official test images and disjoint image
+indices. Unlike the separately merged ResNet subset analysis, this protocol does
+not exclude exact duplicate pixels across official splits. Do not mix their
+denominators or present these as the screened ResNet results.

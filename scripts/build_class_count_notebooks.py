@@ -1,4 +1,4 @@
-"""Notebook entry points for the class-count campaign (#35)."""
+"""Notebook entry points for the class-count campaign (#97)."""
 import json
 from pathlib import Path
 from build_random_subset_notebooks import cell
