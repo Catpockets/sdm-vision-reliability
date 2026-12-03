@@ -24,6 +24,23 @@ CONDITIONS = (("clean", 0),) + tuple(
     for severity in (1, 3, 5)
 )
 
+PANELS = {
+    "original": CONDITIONS,
+    "transfer": (("clean", 0),) + tuple(
+        (corruption, severity)
+        for corruption in ("shot_noise", "impulse_noise", "jpeg_compression")
+        for severity in (3, 5)
+    ),
+}
+
+
+def frozen_conditions(frozen):
+    """Accept only the protocol panels, each with the required clean replay."""
+    conditions = tuple(tuple(condition) for condition in frozen["conditions"])
+    if conditions not in PANELS.values():
+        raise ValueError("Unexpected frozen corruption panel")
+    return conditions
+
 
 class CheckpointPixels:
     """Apply the checkpoint normalization to already-cropped CIFAR inputs."""
@@ -77,7 +94,7 @@ def admission_routes(scores, predictions, track, frozen):
     return routes
 
 
-def score_draw(subsets, number, draw, plan, receipt, frozen, data, corruption_root, screening, device):
+def score_draw(subsets, number, draw, plan, receipt, frozen, data, corruption_root, screening, device, conditions):
     key = f"draw-{number}/test_predictions.npz"
     test_hash = verify_file(subsets / key, receipt["sha256"][key])
     if test_hash != screening["source_artifact_sha256"][key]:
@@ -101,7 +118,7 @@ def score_draw(subsets, number, draw, plan, receipt, frozen, data, corruption_ro
     )
     model, pixels = load_primary(subsets, receipt, number, draw, plan["training"], device)
     rows, individuals = [], {"dataset_indices": ids, "fine_labels": fine_labels[ids], "excluded": seen}
-    for corruption, severity in CONDITIONS:
+    for corruption, severity in conditions:
         images = (data.data[ids] if not severity else
                   corruption_images(corruption_root, corruption, severity, ids, fine_labels))
         logits, embeddings = predict(model, pixels, np.ascontiguousarray(images.transpose(0, 3, 1, 2)))
@@ -127,7 +144,7 @@ def score_draw(subsets, number, draw, plan, receipt, frozen, data, corruption_ro
     return rows, individuals
 
 
-def run(subsets, routing_path, screening_path, data_root, corruption_root, output, device):
+def run(subsets, routing_path, screening_path, data_root, corruption_root, output, device, conditions=CONDITIONS):
     receipt = json.loads((subsets / "verified-results.json").read_text())
     plan_path = subsets / "plan.json"
     plan_hash = verify_file(plan_path, receipt["sha256"]["plan.json"])
@@ -141,13 +158,13 @@ def run(subsets, routing_path, screening_path, data_root, corruption_root, outpu
     output.mkdir(parents=True, exist_ok=False)
     frozen_path = output / "frozen-policies.json"
     atomic_json(frozen_path, {"draws": frozen, "subset_plan_sha256": plan_hash,
-                              "routing_sha256": fingerprint(routing_path), "conditions": CONDITIONS})
+                              "routing_sha256": fingerprint(routing_path), "conditions": conditions})
 
     # Freeze every cutoff before opening any clean or corrupted test inputs.
     screening = json.loads(screening_path.read_text())
     if screening["source_plan_sha256"] != plan_hash or screening["training_candidate"] != receipt["candidate"]:
         raise ValueError("Expected the screening receipt for these subset runs")
-    inputs = {f"{name}.npy" for name, severity in CONDITIONS if severity} | {"labels.npy"}
+    inputs = {f"{name}.npy" for name, severity in conditions if severity} | {"labels.npy"}
     corruption_hashes = {name: fingerprint(corruption_root / name) for name in sorted(inputs)}
     data = CIFAR100(data_root, train=False, download=False)
     rows, prediction_hashes = [], {}
@@ -155,13 +172,13 @@ def run(subsets, routing_path, screening_path, data_root, corruption_root, outpu
         if [data.classes[i] for i in draw["class_ids"]] != draw["class_names"]:
             raise ValueError(f"Test class map mismatch in draw {number}")
         draw_rows, individuals = score_draw(
-            subsets, number, draw, plan, receipt, frozen[str(number)], data, corruption_root, screening, device
+            subsets, number, draw, plan, receipt, frozen[str(number)], data, corruption_root, screening, device, conditions
         )
         rows.extend(draw_rows)
         path = output / f"draw-{number}.npz"
         np.savez_compressed(path, **individuals)
         prediction_hashes[path.name] = fingerprint(path)
-        print(f"Verified clean replay and scored six corruption conditions for draw {number}.", flush=True)
+        print(f"Verified clean replay and scored {len(conditions) - 1} corruption conditions for draw {number}.", flush=True)
     write_csv(output / "selective.csv", rows)
     atomic_json(output / "results.json", {
         "frozen_policies_sha256": fingerprint(frozen_path),
@@ -177,9 +194,10 @@ def main():
     for arg in ("subsets", "routing-evidence", "screened-evidence", "data-root", "corruption-root", "output"):
         parser.add_argument(f"--{arg}", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
+    parser.add_argument("--panel", choices=tuple(PANELS), default="original")
     args = parser.parse_args()
     run(args.subsets, args.routing_evidence, args.screened_evidence, args.data_root,
-        args.corruption_root, args.output, torch.device(args.device))
+        args.corruption_root, args.output, torch.device(args.device), PANELS[args.panel])
 
 
 if __name__ == "__main__":

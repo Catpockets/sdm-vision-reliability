@@ -136,6 +136,13 @@ saved primary and full-cascade corruption outputs, their routing receipt, and
 the matching ConvNeXt split export. Results include the number of overrides,
 the resulting fallback calls, and paired gains and losses for each policy.
 
+For the transfer experiment, pass `--panel transfer` to
+`evaluate_class_local_corruption.py` to select clean inputs and shot noise,
+impulse noise and JPEG compression at severities 3 and 5. The cascade and
+override evaluators read the panel from the saved receipt. Pass the original
+`frozen-guard.json` via `--frozen-guard` to require the exact same cutoff and
+validation split.
+
 ## Research Question
 
 Can SDM-based uncertainty estimation improve the reliability of multi-class vision models under distribution shift and out-of-distribution conditions?

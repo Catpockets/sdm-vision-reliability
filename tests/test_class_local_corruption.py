@@ -1,5 +1,6 @@
 from pathlib import Path
 from types import SimpleNamespace
+import json
 import sys
 import unittest
 from unittest.mock import patch
@@ -7,10 +8,17 @@ from unittest.mock import patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from evaluate_class_local_corruption import admission_routes, corruption_images
+from evaluate_class_local_corruption import PANELS, admission_routes, corruption_images, frozen_conditions
 
 
 class ClassLocalCorruptionTests(unittest.TestCase):
+    def test_frozen_panels_round_trip_and_require_the_clean_replay(self):
+        for panel in PANELS.values():
+            frozen = json.loads(json.dumps({"conditions": panel}))
+            self.assertEqual(frozen_conditions(frozen), panel)
+        with self.assertRaisesRegex(ValueError, "frozen corruption panel"):
+            frozen_conditions({"conditions": PANELS["transfer"][1:]})
+
     def test_corruption_selects_original_ids_at_severity_offset_and_checks_labels(self):
         images = np.arange(12).reshape(6, 2)
         clean_labels = np.array([8, 3, 9])
