@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from audit_calibration_draws import DRAW_BUDGETS, balanced_draws, summarize_draws
+from audit_calibration_draws import DRAW_BUDGETS, balanced_draws, describe_infeasibility, summarize_draws
 
 
 class CalibrationDrawTests(unittest.TestCase):
@@ -36,6 +36,19 @@ class CalibrationDrawTests(unittest.TestCase):
         self.assertEqual(result["sdm_fewer_expected_errors"], 1)
         self.assertEqual(result["temperature_fewer_expected_errors"], 1)
         self.assertEqual(result["empty_sdm_with_global_temperature_at_95_precision"], 1)
+
+    def test_infeasibility_distinguishes_incompatible_cutoffs_from_an_impossible_class(self):
+        passing = {"status": "pass", "lower_tail_score": .97, "retained": 20}
+        low = {"status": "low_score", "lower_tail_score": .89, "retained": 20}
+        missing = {"status": "missing_support", "lower_tail_score": None, "retained": 0}
+        candidates = [{"passing_classes": 1, "classes": [passing, low]},
+                      {"passing_classes": 1, "classes": [missing, passing]}]
+        incompatible = describe_infeasibility(candidates, 2)
+        self.assertEqual(incompatible, {"classes_without_any_passing_cutoff": [],
+                                        "most_classes_passing_together": 1,
+                                        "best_all_class_lower_tail_score": .89})
+        impossible = describe_infeasibility(candidates[:1], 2)
+        self.assertEqual(impossible["classes_without_any_passing_cutoff"], [1])
 
 
 if __name__ == "__main__":

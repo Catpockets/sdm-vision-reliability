@@ -164,7 +164,7 @@ def fit_sdm_rule(namespace, calibration, distances, q):
     q_prime = namespace["rescaled_similarity"](q, probabilities[np.arange(len(predictions)), predictions])
     region = namespace["fit_high_reliability_region"](probabilities, q_prime, labels)
     admitted = namespace["apply_high_reliability_region"](probabilities, q_prime, predictions, region)
-    return cdfs, region, admitted
+    return cdfs, region, admitted, probabilities, q_prime
 
 
 def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs=1, normalization=None,
@@ -280,7 +280,7 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
         counts = accepted_counts(admitted, correct)
         found = regions[track]["region_found_on_calibration"] == "True"
         if replay_sdm:
-            cdfs, cal_region, cal_admitted = fit_sdm_rule(namespace, cal, cal_distances[mask], cal_q[mask])
+            cdfs, cal_region, cal_admitted, _, _ = fit_sdm_rule(namespace, cal, cal_distances[mask], cal_q[mask])
             verify_close(namespace["conservative_distance_quantile"](nearest, cdfs), distances,
                          f"{track} replayed test distance quantiles")
             test_q_prime = namespace["rescaled_similarity"](similarity, sdm[position, predictions])
