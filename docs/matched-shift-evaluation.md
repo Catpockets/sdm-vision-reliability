@@ -147,3 +147,6 @@ outline, use the [experiment design and analysis plan](experiment-design.md).
 The [full SVHN results](cifar-far-ood-results.md) compare the two completed
 CIFAR checkpoints and report both frozen false admissions and diagnostic
 cutoffs at matched clean coverage.
+
+The [full-label corruption results](cifar-full-label-corruption-results.md) cover
+Gaussian noise, contrast, and JPEG compression at all five severities.
