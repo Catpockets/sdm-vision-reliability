@@ -58,3 +58,6 @@ request timings and route decisions. [MPS summary](assets/pathmnist/live-single-
 [MPS requests](assets/pathmnist/live-single-mps.csv.gz),
 [CPU summary](assets/pathmnist/live-single-cpu.json),
 [CPU requests](assets/pathmnist/live-single-cpu.csv.gz)
+
+The [batch-fill follow-up](pathmnist-batch-fill-latency.md) adds a live producer
+and measures queueing at three arrival rates.
