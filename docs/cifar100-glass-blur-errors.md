@@ -33,6 +33,8 @@ The 25-label gate admitted 11 predictions across the five slices and all
 slice. Both tracks use the previously fitted rules.
 The [margin-guard replay](cifar100-margin-guard.md) tests whether clean-only
 confidence or top-two logit cutoffs can improve precision under this shift.
+The [backbone-agreement replay](cifar100-backbone-agreement.md) tests whether
+a second frozen model can catch the admitted errors.
 
 ## Reproduce
 

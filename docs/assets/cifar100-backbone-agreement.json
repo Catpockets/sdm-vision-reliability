@@ -1,0 +1,3911 @@
+{
+  "convnext_checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+  "resnet_checkpoint_sha256": "31fa29350e3fb3277520fa2ade5e31f728c90838ae2e9a5ee1dba7690b4b19d7",
+  "convnext_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "resnet_grid_sha256": "46ba04b13453e60bb49ae9e2300212b1cafc7635f23dd08dc7fb333be63cb1b3",
+  "class_specific_report_sha256": "1570d036945ec19d6d7a424b7c7da583b6cafb026c4d26a70ccab9f3b49e8878",
+  "test_file_sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "examples_per_condition": 10000,
+  "conditions": {
+    "gaussian_noise_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 70,
+          "correct_admitted": 70
+        },
+        "fine_agreement": {
+          "admitted": 67,
+          "correct_admitted": 67,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 68,
+          "correct_admitted": 68,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 560,
+          "correct_admitted": 558
+        },
+        "fine_agreement": {
+          "admitted": 510,
+          "correct_admitted": 509,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 524,
+          "correct_admitted": 523,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      }
+    },
+    "gaussian_noise_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 19,
+          "correct_admitted": 19
+        },
+        "fine_agreement": {
+          "admitted": 18,
+          "correct_admitted": 18,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 18,
+          "correct_admitted": 18,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 169,
+          "correct_admitted": 169
+        },
+        "fine_agreement": {
+          "admitted": 155,
+          "correct_admitted": 155,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 158,
+          "correct_admitted": 158,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "gaussian_noise_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 5,
+          "correct_admitted": 5
+        },
+        "fine_agreement": {
+          "admitted": 5,
+          "correct_admitted": 5,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 5,
+          "correct_admitted": 5,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 55,
+          "correct_admitted": 55
+        },
+        "fine_agreement": {
+          "admitted": 52,
+          "correct_admitted": 52,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 52,
+          "correct_admitted": 52,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "gaussian_noise_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "fine_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 29,
+          "correct_admitted": 29
+        },
+        "fine_agreement": {
+          "admitted": 26,
+          "correct_admitted": 26,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 27,
+          "correct_admitted": 27,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "gaussian_noise_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "fine_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 14,
+          "correct_admitted": 14
+        },
+        "fine_agreement": {
+          "admitted": 10,
+          "correct_admitted": 10,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 12,
+          "correct_admitted": 12,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "shot_noise_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 110,
+          "correct_admitted": 109
+        },
+        "fine_agreement": {
+          "admitted": 101,
+          "correct_admitted": 100,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 103,
+          "correct_admitted": 102,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1089,
+          "correct_admitted": 1083
+        },
+        "fine_agreement": {
+          "admitted": 1025,
+          "correct_admitted": 1021,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1037,
+          "correct_admitted": 1032,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 4
+      }
+    },
+    "shot_noise_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 42,
+          "correct_admitted": 42
+        },
+        "fine_agreement": {
+          "admitted": 37,
+          "correct_admitted": 37,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 38,
+          "correct_admitted": 38,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 430,
+          "correct_admitted": 428
+        },
+        "fine_agreement": {
+          "admitted": 397,
+          "correct_admitted": 396,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 406,
+          "correct_admitted": 404,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 1
+      }
+    },
+    "shot_noise_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 5,
+          "correct_admitted": 5
+        },
+        "fine_agreement": {
+          "admitted": 4,
+          "correct_admitted": 4,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 4,
+          "correct_admitted": 4,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 106,
+          "correct_admitted": 106
+        },
+        "fine_agreement": {
+          "admitted": 101,
+          "correct_admitted": 101,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 102,
+          "correct_admitted": 102,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "shot_noise_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 2,
+          "correct_admitted": 2
+        },
+        "fine_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 64,
+          "correct_admitted": 64
+        },
+        "fine_agreement": {
+          "admitted": 55,
+          "correct_admitted": 55,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 56,
+          "correct_admitted": 56,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "shot_noise_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "fine_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 23,
+          "correct_admitted": 23
+        },
+        "fine_agreement": {
+          "admitted": 21,
+          "correct_admitted": 21,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 21,
+          "correct_admitted": 21,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "impulse_noise_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 157,
+          "correct_admitted": 157
+        },
+        "fine_agreement": {
+          "admitted": 150,
+          "correct_admitted": 150,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 152,
+          "correct_admitted": 152,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1299,
+          "correct_admitted": 1296
+        },
+        "fine_agreement": {
+          "admitted": 1205,
+          "correct_admitted": 1203,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1225,
+          "correct_admitted": 1223,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 2
+      }
+    },
+    "impulse_noise_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 85,
+          "correct_admitted": 85
+        },
+        "fine_agreement": {
+          "admitted": 79,
+          "correct_admitted": 79,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 79,
+          "correct_admitted": 79,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 531,
+          "correct_admitted": 528
+        },
+        "fine_agreement": {
+          "admitted": 440,
+          "correct_admitted": 437,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 453,
+          "correct_admitted": 450,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "impulse_noise_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 51,
+          "correct_admitted": 51
+        },
+        "fine_agreement": {
+          "admitted": 44,
+          "correct_admitted": 44,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 45,
+          "correct_admitted": 45,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 279,
+          "correct_admitted": 277
+        },
+        "fine_agreement": {
+          "admitted": 202,
+          "correct_admitted": 200,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 220,
+          "correct_admitted": 218,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 2
+      }
+    },
+    "impulse_noise_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 16,
+          "correct_admitted": 16
+        },
+        "fine_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 85,
+          "correct_admitted": 84
+        },
+        "fine_agreement": {
+          "admitted": 36,
+          "correct_admitted": 35,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 43,
+          "correct_admitted": 42,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      }
+    },
+    "impulse_noise_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "fine_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 24,
+          "correct_admitted": 24
+        },
+        "fine_agreement": {
+          "admitted": 10,
+          "correct_admitted": 10,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 10,
+          "correct_admitted": 10,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "defocus_blur_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 270,
+          "correct_admitted": 270
+        },
+        "fine_agreement": {
+          "admitted": 263,
+          "correct_admitted": 263,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 267,
+          "correct_admitted": 267,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3843,
+          "correct_admitted": 3832
+        },
+        "fine_agreement": {
+          "admitted": 3677,
+          "correct_admitted": 3668,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3731,
+          "correct_admitted": 3721,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 9
+      }
+    },
+    "defocus_blur_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "fine_agreement": {
+          "admitted": 244,
+          "correct_admitted": 244,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 246,
+          "correct_admitted": 246,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3576,
+          "correct_admitted": 3563
+        },
+        "fine_agreement": {
+          "admitted": 3377,
+          "correct_admitted": 3366,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3423,
+          "correct_admitted": 3411,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 12.0,
+            "min_errors": 12,
+            "max_errors": 12
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "defocus_blur_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 204,
+          "correct_admitted": 204
+        },
+        "fine_agreement": {
+          "admitted": 178,
+          "correct_admitted": 178,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 179,
+          "correct_admitted": 179,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3009,
+          "correct_admitted": 2994
+        },
+        "fine_agreement": {
+          "admitted": 2681,
+          "correct_admitted": 2667,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2747,
+          "correct_admitted": 2733,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 14
+      }
+    },
+    "defocus_blur_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 144,
+          "correct_admitted": 144
+        },
+        "fine_agreement": {
+          "admitted": 100,
+          "correct_admitted": 100,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 103,
+          "correct_admitted": 103,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2212,
+          "correct_admitted": 2200
+        },
+        "fine_agreement": {
+          "admitted": 1848,
+          "correct_admitted": 1838,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1896,
+          "correct_admitted": 1886,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "defocus_blur_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 62,
+          "correct_admitted": 62
+        },
+        "fine_agreement": {
+          "admitted": 34,
+          "correct_admitted": 34,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 39,
+          "correct_admitted": 39,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1149,
+          "correct_admitted": 1143
+        },
+        "fine_agreement": {
+          "admitted": 868,
+          "correct_admitted": 864,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 907,
+          "correct_admitted": 903,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "both_backbones_wrong": 5
+      }
+    },
+    "glass_blur_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 4,
+          "correct_admitted": 4
+        },
+        "fine_agreement": {
+          "admitted": 4,
+          "correct_admitted": 4,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 4,
+          "correct_admitted": 4,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "fine_agreement": {
+          "admitted": 138,
+          "correct_admitted": 122,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 17.0,
+            "min_errors": 17,
+            "max_errors": 17
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 140,
+          "correct_admitted": 123,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 17.0,
+            "min_errors": 17,
+            "max_errors": 17
+          }
+        },
+        "both_backbones_wrong": 16
+      }
+    },
+    "glass_blur_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "fine_agreement": {
+          "admitted": 3,
+          "correct_admitted": 3,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3,
+          "correct_admitted": 3,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "fine_agreement": {
+          "admitted": 143,
+          "correct_admitted": 126,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 17.0,
+            "min_errors": 17,
+            "max_errors": 17
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 144,
+          "correct_admitted": 127,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 17.0,
+            "min_errors": 17,
+            "max_errors": 17
+          }
+        },
+        "both_backbones_wrong": 17
+      }
+    },
+    "glass_blur_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "fine_agreement": {
+          "admitted": 3,
+          "correct_admitted": 3,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3,
+          "correct_admitted": 3,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 170,
+          "correct_admitted": 158
+        },
+        "fine_agreement": {
+          "admitted": 159,
+          "correct_admitted": 147,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 12.0,
+            "min_errors": 12,
+            "max_errors": 12
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 162,
+          "correct_admitted": 150,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 12.0,
+            "min_errors": 12,
+            "max_errors": 12
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "glass_blur_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "fine_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 0,
+          "correct_admitted": 0,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 76,
+          "correct_admitted": 61
+        },
+        "fine_agreement": {
+          "admitted": 75,
+          "correct_admitted": 60,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 15.0,
+            "min_errors": 15,
+            "max_errors": 15
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 75,
+          "correct_admitted": 60,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 15.0,
+            "min_errors": 15,
+            "max_errors": 15
+          }
+        },
+        "both_backbones_wrong": 15
+      }
+    },
+    "glass_blur_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "fine_agreement": {
+          "admitted": 1,
+          "correct_admitted": 1,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1,
+          "correct_admitted": 1,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 80,
+          "correct_admitted": 70
+        },
+        "fine_agreement": {
+          "admitted": 76,
+          "correct_admitted": 66,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 77,
+          "correct_admitted": 67,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "motion_blur_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 211,
+          "correct_admitted": 211
+        },
+        "fine_agreement": {
+          "admitted": 203,
+          "correct_admitted": 203,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 203,
+          "correct_admitted": 203,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3055,
+          "correct_admitted": 3039
+        },
+        "fine_agreement": {
+          "admitted": 2853,
+          "correct_admitted": 2840,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 13.0,
+            "min_errors": 13,
+            "max_errors": 13
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2897,
+          "correct_admitted": 2884,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 14.0,
+            "min_errors": 14,
+            "max_errors": 14
+          }
+        },
+        "both_backbones_wrong": 15
+      }
+    },
+    "motion_blur_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 148,
+          "correct_admitted": 148
+        },
+        "fine_agreement": {
+          "admitted": 135,
+          "correct_admitted": 135,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 136,
+          "correct_admitted": 136,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2256,
+          "correct_admitted": 2243
+        },
+        "fine_agreement": {
+          "admitted": 2059,
+          "correct_admitted": 2049,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2091,
+          "correct_admitted": 2081,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "motion_blur_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 84,
+          "correct_admitted": 83
+        },
+        "fine_agreement": {
+          "admitted": 70,
+          "correct_admitted": 69,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 70,
+          "correct_admitted": 69,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 1
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1531,
+          "correct_admitted": 1525
+        },
+        "fine_agreement": {
+          "admitted": 1356,
+          "correct_admitted": 1350,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1379,
+          "correct_admitted": 1373,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 6
+      }
+    },
+    "motion_blur_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 83,
+          "correct_admitted": 82
+        },
+        "fine_agreement": {
+          "admitted": 72,
+          "correct_admitted": 71,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 72,
+          "correct_admitted": 71,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1515,
+          "correct_admitted": 1512
+        },
+        "fine_agreement": {
+          "admitted": 1342,
+          "correct_admitted": 1339,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1364,
+          "correct_admitted": 1361,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "motion_blur_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 50,
+          "correct_admitted": 50
+        },
+        "fine_agreement": {
+          "admitted": 41,
+          "correct_admitted": 41,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 41,
+          "correct_admitted": 41,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 954,
+          "correct_admitted": 951
+        },
+        "fine_agreement": {
+          "admitted": 823,
+          "correct_admitted": 821,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 840,
+          "correct_admitted": 838,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "zoom_blur_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 186,
+          "correct_admitted": 186
+        },
+        "fine_agreement": {
+          "admitted": 169,
+          "correct_admitted": 169,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 169,
+          "correct_admitted": 169,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2829,
+          "correct_admitted": 2816
+        },
+        "fine_agreement": {
+          "admitted": 2591,
+          "correct_admitted": 2580,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2648,
+          "correct_admitted": 2637,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "zoom_blur_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 165,
+          "correct_admitted": 165
+        },
+        "fine_agreement": {
+          "admitted": 141,
+          "correct_admitted": 141,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 141,
+          "correct_admitted": 141,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2648,
+          "correct_admitted": 2635
+        },
+        "fine_agreement": {
+          "admitted": 2355,
+          "correct_admitted": 2345,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2408,
+          "correct_admitted": 2398,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "zoom_blur_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 142,
+          "correct_admitted": 142
+        },
+        "fine_agreement": {
+          "admitted": 102,
+          "correct_admitted": 102,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 103,
+          "correct_admitted": 103,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2256,
+          "correct_admitted": 2244
+        },
+        "fine_agreement": {
+          "admitted": 1920,
+          "correct_admitted": 1911,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1970,
+          "correct_admitted": 1961,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "zoom_blur_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 123,
+          "correct_admitted": 123
+        },
+        "fine_agreement": {
+          "admitted": 71,
+          "correct_admitted": 71,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 74,
+          "correct_admitted": 74,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1956,
+          "correct_admitted": 1944
+        },
+        "fine_agreement": {
+          "admitted": 1576,
+          "correct_admitted": 1566,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1627,
+          "correct_admitted": 1617,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "zoom_blur_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 81,
+          "correct_admitted": 81
+        },
+        "fine_agreement": {
+          "admitted": 41,
+          "correct_admitted": 41,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 46,
+          "correct_admitted": 46,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1485,
+          "correct_admitted": 1472
+        },
+        "fine_agreement": {
+          "admitted": 1151,
+          "correct_admitted": 1140,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1193,
+          "correct_admitted": 1182,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "snow_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 232,
+          "correct_admitted": 232
+        },
+        "fine_agreement": {
+          "admitted": 225,
+          "correct_admitted": 225,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 228,
+          "correct_admitted": 228,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2625,
+          "correct_admitted": 2617
+        },
+        "fine_agreement": {
+          "admitted": 2479,
+          "correct_admitted": 2472,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2517,
+          "correct_admitted": 2509,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "both_backbones_wrong": 7
+      }
+    },
+    "snow_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 168,
+          "correct_admitted": 168
+        },
+        "fine_agreement": {
+          "admitted": 162,
+          "correct_admitted": 162,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 166,
+          "correct_admitted": 166,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1637,
+          "correct_admitted": 1634
+        },
+        "fine_agreement": {
+          "admitted": 1471,
+          "correct_admitted": 1468,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1511,
+          "correct_admitted": 1508,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "snow_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 187,
+          "correct_admitted": 187
+        },
+        "fine_agreement": {
+          "admitted": 184,
+          "correct_admitted": 184,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 185,
+          "correct_admitted": 185,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1869,
+          "correct_admitted": 1862
+        },
+        "fine_agreement": {
+          "admitted": 1732,
+          "correct_admitted": 1727,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1763,
+          "correct_admitted": 1758,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 6
+      }
+    },
+    "snow_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 168,
+          "correct_admitted": 168
+        },
+        "fine_agreement": {
+          "admitted": 162,
+          "correct_admitted": 162,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 165,
+          "correct_admitted": 165,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1732,
+          "correct_admitted": 1724
+        },
+        "fine_agreement": {
+          "admitted": 1571,
+          "correct_admitted": 1565,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1609,
+          "correct_admitted": 1602,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "both_backbones_wrong": 6
+      }
+    },
+    "snow_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 145,
+          "correct_admitted": 145
+        },
+        "fine_agreement": {
+          "admitted": 133,
+          "correct_admitted": 133,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 137,
+          "correct_admitted": 137,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1357,
+          "correct_admitted": 1350
+        },
+        "fine_agreement": {
+          "admitted": 1178,
+          "correct_admitted": 1172,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1222,
+          "correct_admitted": 1216,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 7
+      }
+    },
+    "frost_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 237,
+          "correct_admitted": 237
+        },
+        "fine_agreement": {
+          "admitted": 230,
+          "correct_admitted": 230,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 235,
+          "correct_admitted": 235,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2885,
+          "correct_admitted": 2874
+        },
+        "fine_agreement": {
+          "admitted": 2703,
+          "correct_admitted": 2692,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2740,
+          "correct_admitted": 2729,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 11
+      }
+    },
+    "frost_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 204,
+          "correct_admitted": 204
+        },
+        "fine_agreement": {
+          "admitted": 192,
+          "correct_admitted": 192,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 197,
+          "correct_admitted": 197,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2232,
+          "correct_admitted": 2221
+        },
+        "fine_agreement": {
+          "admitted": 2024,
+          "correct_admitted": 2014,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2068,
+          "correct_admitted": 2058,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "frost_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 156,
+          "correct_admitted": 156
+        },
+        "fine_agreement": {
+          "admitted": 146,
+          "correct_admitted": 146,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 149,
+          "correct_admitted": 149,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1506,
+          "correct_admitted": 1492
+        },
+        "fine_agreement": {
+          "admitted": 1289,
+          "correct_admitted": 1278,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1340,
+          "correct_admitted": 1328,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 13
+      }
+    },
+    "frost_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 157,
+          "correct_admitted": 157
+        },
+        "fine_agreement": {
+          "admitted": 146,
+          "correct_admitted": 146,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 150,
+          "correct_admitted": 150,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1436,
+          "correct_admitted": 1417
+        },
+        "fine_agreement": {
+          "admitted": 1257,
+          "correct_admitted": 1240,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 17.0,
+            "min_errors": 17,
+            "max_errors": 17
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1294,
+          "correct_admitted": 1276,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 18.0,
+            "min_errors": 18,
+            "max_errors": 18
+          }
+        },
+        "both_backbones_wrong": 18
+      }
+    },
+    "frost_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 121,
+          "correct_admitted": 120
+        },
+        "fine_agreement": {
+          "admitted": 110,
+          "correct_admitted": 110,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 115,
+          "correct_admitted": 114,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1037,
+          "correct_admitted": 1012
+        },
+        "fine_agreement": {
+          "admitted": 862,
+          "correct_admitted": 840,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 20.0,
+            "min_errors": 20,
+            "max_errors": 20
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 895,
+          "correct_admitted": 871,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 20.0,
+            "min_errors": 20,
+            "max_errors": 20
+          }
+        },
+        "both_backbones_wrong": 23
+      }
+    },
+    "fog_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 272,
+          "correct_admitted": 272
+        },
+        "fine_agreement": {
+          "admitted": 263,
+          "correct_admitted": 263,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 269,
+          "correct_admitted": 269,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3824,
+          "correct_admitted": 3814
+        },
+        "fine_agreement": {
+          "admitted": 3657,
+          "correct_admitted": 3648,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3709,
+          "correct_admitted": 3699,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 9
+      }
+    },
+    "fog_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "fine_agreement": {
+          "admitted": 248,
+          "correct_admitted": 248,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 253,
+          "correct_admitted": 253,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3519,
+          "correct_admitted": 3510
+        },
+        "fine_agreement": {
+          "admitted": 3288,
+          "correct_admitted": 3281,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3360,
+          "correct_admitted": 3352,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "both_backbones_wrong": 8
+      }
+    },
+    "fog_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 237,
+          "correct_admitted": 237
+        },
+        "fine_agreement": {
+          "admitted": 221,
+          "correct_admitted": 221,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 232,
+          "correct_admitted": 232,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3144,
+          "correct_admitted": 3135
+        },
+        "fine_agreement": {
+          "admitted": 2913,
+          "correct_admitted": 2907,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2983,
+          "correct_admitted": 2976,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "both_backbones_wrong": 7
+      }
+    },
+    "fog_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 188,
+          "correct_admitted": 188
+        },
+        "fine_agreement": {
+          "admitted": 177,
+          "correct_admitted": 177,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 184,
+          "correct_admitted": 184,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2443,
+          "correct_admitted": 2433
+        },
+        "fine_agreement": {
+          "admitted": 2186,
+          "correct_admitted": 2177,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2250,
+          "correct_admitted": 2241,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 9
+      }
+    },
+    "fog_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 107,
+          "correct_admitted": 107
+        },
+        "fine_agreement": {
+          "admitted": 99,
+          "correct_admitted": 99,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 101,
+          "correct_admitted": 101,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1187,
+          "correct_admitted": 1181
+        },
+        "fine_agreement": {
+          "admitted": 977,
+          "correct_admitted": 972,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1012,
+          "correct_admitted": 1006,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 5
+      }
+    },
+    "brightness_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 274,
+          "correct_admitted": 274
+        },
+        "fine_agreement": {
+          "admitted": 267,
+          "correct_admitted": 267,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 273,
+          "correct_admitted": 273,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3885,
+          "correct_admitted": 3875
+        },
+        "fine_agreement": {
+          "admitted": 3719,
+          "correct_admitted": 3710,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3773,
+          "correct_admitted": 3764,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 9
+      }
+    },
+    "brightness_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 266,
+          "correct_admitted": 266
+        },
+        "fine_agreement": {
+          "admitted": 258,
+          "correct_admitted": 258,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 264,
+          "correct_admitted": 264,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3753,
+          "correct_admitted": 3745
+        },
+        "fine_agreement": {
+          "admitted": 3576,
+          "correct_admitted": 3568,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3633,
+          "correct_admitted": 3625,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "both_backbones_wrong": 8
+      }
+    },
+    "brightness_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 254,
+          "correct_admitted": 254
+        },
+        "fine_agreement": {
+          "admitted": 246,
+          "correct_admitted": 246,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 252,
+          "correct_admitted": 252,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3560,
+          "correct_admitted": 3549
+        },
+        "fine_agreement": {
+          "admitted": 3376,
+          "correct_admitted": 3366,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3438,
+          "correct_admitted": 3427,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "brightness_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 238,
+          "correct_admitted": 237
+        },
+        "fine_agreement": {
+          "admitted": 229,
+          "correct_admitted": 228,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 235,
+          "correct_admitted": 234,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3335,
+          "correct_admitted": 3323
+        },
+        "fine_agreement": {
+          "admitted": 3132,
+          "correct_admitted": 3121,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3196,
+          "correct_admitted": 3185,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "brightness_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 193,
+          "correct_admitted": 192
+        },
+        "fine_agreement": {
+          "admitted": 185,
+          "correct_admitted": 184,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 190,
+          "correct_admitted": 189,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 1.0,
+            "min_errors": 1,
+            "max_errors": 1
+          }
+        },
+        "both_backbones_wrong": 1
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2743,
+          "correct_admitted": 2733
+        },
+        "fine_agreement": {
+          "admitted": 2514,
+          "correct_admitted": 2505,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2578,
+          "correct_admitted": 2568,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 10.0,
+            "min_errors": 10,
+            "max_errors": 10
+          }
+        },
+        "both_backbones_wrong": 9
+      }
+    },
+    "contrast_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 272,
+          "correct_admitted": 272
+        },
+        "fine_agreement": {
+          "admitted": 263,
+          "correct_admitted": 263,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 269,
+          "correct_admitted": 269,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3831,
+          "correct_admitted": 3819
+        },
+        "fine_agreement": {
+          "admitted": 3657,
+          "correct_admitted": 3647,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3709,
+          "correct_admitted": 3698,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "contrast_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "fine_agreement": {
+          "admitted": 234,
+          "correct_admitted": 234,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 251,
+          "correct_admitted": 251,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3514,
+          "correct_admitted": 3501
+        },
+        "fine_agreement": {
+          "admitted": 3148,
+          "correct_admitted": 3136,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 3253,
+          "correct_admitted": 3240,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "contrast_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 235,
+          "correct_admitted": 235
+        },
+        "fine_agreement": {
+          "admitted": 209,
+          "correct_admitted": 209,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 227,
+          "correct_admitted": 227,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3218,
+          "correct_admitted": 3207
+        },
+        "fine_agreement": {
+          "admitted": 2679,
+          "correct_admitted": 2669,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2816,
+          "correct_admitted": 2805,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "contrast_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 213,
+          "correct_admitted": 213
+        },
+        "fine_agreement": {
+          "admitted": 174,
+          "correct_admitted": 174,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 197,
+          "correct_admitted": 197,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2722,
+          "correct_admitted": 2712
+        },
+        "fine_agreement": {
+          "admitted": 1974,
+          "correct_admitted": 1964,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2125,
+          "correct_admitted": 2115,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "contrast_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 132,
+          "correct_admitted": 132
+        },
+        "fine_agreement": {
+          "admitted": 79,
+          "correct_admitted": 79,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 98,
+          "correct_admitted": 98,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1317,
+          "correct_admitted": 1304
+        },
+        "fine_agreement": {
+          "admitted": 531,
+          "correct_admitted": 524,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 626,
+          "correct_admitted": 619,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 13
+      }
+    },
+    "elastic_transform_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 216,
+          "correct_admitted": 216
+        },
+        "fine_agreement": {
+          "admitted": 206,
+          "correct_admitted": 206,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 208,
+          "correct_admitted": 208,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3019,
+          "correct_admitted": 3006
+        },
+        "fine_agreement": {
+          "admitted": 2813,
+          "correct_admitted": 2801,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2871,
+          "correct_admitted": 2859,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 12
+      }
+    },
+    "elastic_transform_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 207,
+          "correct_admitted": 207
+        },
+        "fine_agreement": {
+          "admitted": 198,
+          "correct_admitted": 198,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 200,
+          "correct_admitted": 200,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 3051,
+          "correct_admitted": 3040
+        },
+        "fine_agreement": {
+          "admitted": 2828,
+          "correct_admitted": 2818,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2878,
+          "correct_admitted": 2868,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 11.0,
+            "min_errors": 11,
+            "max_errors": 11
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "elastic_transform_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 164,
+          "correct_admitted": 164
+        },
+        "fine_agreement": {
+          "admitted": 153,
+          "correct_admitted": 153,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 153,
+          "correct_admitted": 153,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2416,
+          "correct_admitted": 2409
+        },
+        "fine_agreement": {
+          "admitted": 2203,
+          "correct_admitted": 2197,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2241,
+          "correct_admitted": 2235,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 6
+      }
+    },
+    "elastic_transform_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 66,
+          "correct_admitted": 66
+        },
+        "fine_agreement": {
+          "admitted": 64,
+          "correct_admitted": 64,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 65,
+          "correct_admitted": 65,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1127,
+          "correct_admitted": 1122
+        },
+        "fine_agreement": {
+          "admitted": 1051,
+          "correct_admitted": 1048,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1064,
+          "correct_admitted": 1059,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 4
+      }
+    },
+    "elastic_transform_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 32,
+          "correct_admitted": 32
+        },
+        "fine_agreement": {
+          "admitted": 32,
+          "correct_admitted": 32,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 32,
+          "correct_admitted": 32,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 448,
+          "correct_admitted": 445
+        },
+        "fine_agreement": {
+          "admitted": 431,
+          "correct_admitted": 429,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 438,
+          "correct_admitted": 435,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 2
+      }
+    },
+    "pixelate_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 226,
+          "correct_admitted": 226
+        },
+        "fine_agreement": {
+          "admitted": 225,
+          "correct_admitted": 225,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 226,
+          "correct_admitted": 226,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 2848,
+          "correct_admitted": 2837
+        },
+        "fine_agreement": {
+          "admitted": 2723,
+          "correct_admitted": 2714,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2767,
+          "correct_admitted": 2758,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 9.0,
+            "min_errors": 9,
+            "max_errors": 9
+          }
+        },
+        "both_backbones_wrong": 10
+      }
+    },
+    "pixelate_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 154,
+          "correct_admitted": 154
+        },
+        "fine_agreement": {
+          "admitted": 153,
+          "correct_admitted": 153,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 154,
+          "correct_admitted": 154,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1743,
+          "correct_admitted": 1735
+        },
+        "fine_agreement": {
+          "admitted": 1683,
+          "correct_admitted": 1676,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1706,
+          "correct_admitted": 1699,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 6.0,
+            "min_errors": 6,
+            "max_errors": 6
+          }
+        },
+        "both_backbones_wrong": 7
+      }
+    },
+    "pixelate_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 104,
+          "correct_admitted": 104
+        },
+        "fine_agreement": {
+          "admitted": 104,
+          "correct_admitted": 104,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 104,
+          "correct_admitted": 104,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1248,
+          "correct_admitted": 1239
+        },
+        "fine_agreement": {
+          "admitted": 1207,
+          "correct_admitted": 1199,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1220,
+          "correct_admitted": 1212,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 8.0,
+            "min_errors": 8,
+            "max_errors": 8
+          }
+        },
+        "both_backbones_wrong": 8
+      }
+    },
+    "pixelate_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 36,
+          "correct_admitted": 36
+        },
+        "fine_agreement": {
+          "admitted": 36,
+          "correct_admitted": 36,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 36,
+          "correct_admitted": 36,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 505,
+          "correct_admitted": 500
+        },
+        "fine_agreement": {
+          "admitted": 485,
+          "correct_admitted": 482,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 489,
+          "correct_admitted": 485,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "pixelate_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 2,
+          "correct_admitted": 2
+        },
+        "fine_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 2,
+          "correct_admitted": 2,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 171,
+          "correct_admitted": 171
+        },
+        "fine_agreement": {
+          "admitted": 161,
+          "correct_admitted": 161,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 161,
+          "correct_admitted": 161,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      }
+    },
+    "jpeg_compression_s1": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 133,
+          "correct_admitted": 133
+        },
+        "fine_agreement": {
+          "admitted": 132,
+          "correct_admitted": 132,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 133,
+          "correct_admitted": 133,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 1410,
+          "correct_admitted": 1403
+        },
+        "fine_agreement": {
+          "admitted": 1343,
+          "correct_admitted": 1337,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 1359,
+          "correct_admitted": 1353,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 7.0,
+            "min_errors": 7,
+            "max_errors": 7
+          }
+        },
+        "both_backbones_wrong": 7
+      }
+    },
+    "jpeg_compression_s2": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 78,
+          "correct_admitted": 78
+        },
+        "fine_agreement": {
+          "admitted": 75,
+          "correct_admitted": 75,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 75,
+          "correct_admitted": 75,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 803,
+          "correct_admitted": 798
+        },
+        "fine_agreement": {
+          "admitted": 765,
+          "correct_admitted": 761,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 780,
+          "correct_admitted": 775,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 4
+      }
+    },
+    "jpeg_compression_s3": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 67,
+          "correct_admitted": 67
+        },
+        "fine_agreement": {
+          "admitted": 67,
+          "correct_admitted": 67,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 67,
+          "correct_admitted": 67,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 661,
+          "correct_admitted": 657
+        },
+        "fine_agreement": {
+          "admitted": 633,
+          "correct_admitted": 630,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 3.0,
+            "min_errors": 3,
+            "max_errors": 3
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 642,
+          "correct_admitted": 638,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 4.0,
+            "min_errors": 4,
+            "max_errors": 4
+          }
+        },
+        "both_backbones_wrong": 3
+      }
+    },
+    "jpeg_compression_s4": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 53,
+          "correct_admitted": 53
+        },
+        "fine_agreement": {
+          "admitted": 53,
+          "correct_admitted": 53,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 53,
+          "correct_admitted": 53,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 501,
+          "correct_admitted": 496
+        },
+        "fine_agreement": {
+          "admitted": 484,
+          "correct_admitted": 480,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 490,
+          "correct_admitted": 485,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 5.0,
+            "min_errors": 5,
+            "max_errors": 5
+          }
+        },
+        "both_backbones_wrong": 4
+      }
+    },
+    "jpeg_compression_s5": {
+      "standard_25": {
+        "baseline": {
+          "admitted": 48,
+          "correct_admitted": 48
+        },
+        "fine_agreement": {
+          "admitted": 48,
+          "correct_admitted": 48,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 48,
+          "correct_admitted": 48,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 0.0,
+            "min_errors": 0,
+            "max_errors": 0
+          }
+        },
+        "both_backbones_wrong": 0
+      },
+      "enlarged_100": {
+        "baseline": {
+          "admitted": 391,
+          "correct_admitted": 389
+        },
+        "fine_agreement": {
+          "admitted": 373,
+          "correct_admitted": 372,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "superclass_agreement": {
+          "admitted": 375,
+          "correct_admitted": 374,
+          "matched_sdm_confidence_errors": {
+            "expected_errors": 2.0,
+            "min_errors": 2,
+            "max_errors": 2
+          }
+        },
+        "both_backbones_wrong": 1
+      }
+    }
+  }
+}
