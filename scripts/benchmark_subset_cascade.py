@@ -139,10 +139,7 @@ def summarize_requests(rows):
             "prediction_disagreements": sum(row["prediction_disagreements"] for row in rows)}
 
 
-@torch.inference_mode()
-def benchmark(args):
-    device = torch.device(args.device)
-    torch.set_num_threads(args.threads)
+def load_benchmark_inputs(args, device):
     receipt = json.loads((args.subsets / "verified-results.json").read_text())
     routing_path = args.routing / "routing.json"
     routing_hash = verify_file(routing_path, args.routing_sha256)
@@ -150,31 +147,42 @@ def benchmark(args):
     verify_file(args.subsets / "plan.json", evidence["primary_plan_sha256"])
     fallback = load_fallback(args.convnext_checkpoint, evidence["fallback_checkpoint_sha256"], device)
     dataset = CIFAR100(args.data, train=False, download=False)
-    targets = np.asarray(dataset.targets)
+    return receipt, evidence, fallback, dataset, routing_hash
+
+
+def load_draw_sample(args, dataset, draw):
+    with np.load(args.routing / f"draw-{draw}.npz") as replay:
+        if args.samples > len(replay["dataset_indices"]):
+            raise ValueError("Sample count exceeds the eligible test cohort")
+        order = np.random.default_rng(args.seed + draw).permutation(len(replay["dataset_indices"]))[:args.samples]
+        ids = replay["dataset_indices"][order]
+        labels = replay["fine_labels"][order]
+        np.testing.assert_array_equal(np.asarray(dataset.targets)[ids], labels)
+        primary = replay["primary_fine_prediction"][order]
+        alternate = replay["fallback_fine_prediction"][order]
+        primary_masks = {"sdm": replay[f"{args.track}_sdm_primary"][order],
+                         "temperature": replay[f"{args.track}_temperature_frozen_budget_primary"][order]}
+    expected_masks = {"convnext": np.ones(len(ids), dtype=bool),
+                      **{method: ~mask for method, mask in primary_masks.items()}}
+    if args.compare_sdm_cache:
+        expected_masks["sdm_cached"] = expected_masks["sdm"]
+    expected_labels = {method: np.where(mask, alternate, primary) for method, mask in expected_masks.items()}
+    return dataset.data[ids], ids, labels, expected_masks, expected_labels
+
+
+@torch.inference_mode()
+def benchmark(args):
+    device = torch.device(args.device)
+    torch.set_num_threads(args.threads)
+    receipt, evidence, fallback, dataset, routing_hash = load_benchmark_inputs(args, device)
     records, samples = [], {}
     methods = POLICIES + ("sdm_cached",) if args.compare_sdm_cache else POLICIES
 
     for draw in range(1, 6):
         budget = evidence["calibration_budgets"][str(draw)]
         route = prepare_routes(args.subsets / f"draw-{draw}", draw, budget, args.track, receipt, fallback, device, args.compare_sdm_cache)
-        with np.load(args.routing / f"draw-{draw}.npz") as replay:
-            if args.samples > len(replay["dataset_indices"]):
-                raise ValueError("Sample count exceeds the eligible test cohort")
-            order = np.random.default_rng(args.seed + draw).permutation(len(replay["dataset_indices"]))[:args.samples]
-            ids = replay["dataset_indices"][order]
-            labels = replay["fine_labels"][order]
-            np.testing.assert_array_equal(targets[ids], labels)
-            primary = replay["primary_fine_prediction"][order]
-            alternate = replay["fallback_fine_prediction"][order]
-            primary_masks = {"sdm": replay[f"{args.track}_sdm_primary"][order],
-                             "temperature": replay[f"{args.track}_temperature_frozen_budget_primary"][order]}
-        expected_masks = {"convnext": np.ones(len(ids), dtype=bool),
-                          **{method: ~mask for method, mask in primary_masks.items()}}
-        if args.compare_sdm_cache:
-            expected_masks["sdm_cached"] = expected_masks["sdm"]
-        expected_labels = {method: np.where(mask, alternate, primary) for method, mask in expected_masks.items()}
+        pixels, ids, labels, expected_masks, expected_labels = load_draw_sample(args, dataset, draw)
         samples[draw] = ids.tolist()
-        pixels = dataset.data[ids]
 
         for size in args.batch_sizes:
             batches = [slice(start, start + size) for start in range(0, len(ids), size)]
