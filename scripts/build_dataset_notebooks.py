@@ -188,7 +188,6 @@ else:
     standard_mask = np.tile(np.arange(100) < 25, 100)''', '''# Match by original dataset indices, so membership survives unequal class sizes.
 standard_mask = np.isin(calibration_100_indices, calibration_25_indices)''')
     replace('463f20b7', 'print({name:', '''np.savez_compressed(RUN_DIR / "reference_outputs.npz", **reference, dataset_indices=train_indices)
-np.savez_compressed(RUN_DIR / "calibration_outputs.npz", **calibration_all, dataset_indices=calibration_100_indices)
 print({name:''')
     replace('545aa824', 'One more neighbor than the 375/class support maximum', 'One more neighbor than the largest observed true-class support')
     neighbor_text = ''.join(cells['14d4ec9e']['source'])
@@ -218,6 +217,11 @@ def similarity_distance_signals(query_embeddings, query_predictions, batch_size=
     similarity_text = similarity_text[:start] + """calibration_neighbor_distances, calibration_neighbor_indices, calibration_q_all = similarity_distance_signals(
     calibration_embeddings, calibration_all["predictions"]
 )
+# Preserve the results of the device-specific search for CPU rule replay.
+np.savez_compressed(
+    RUN_DIR / "calibration_outputs.npz", **calibration_all, dataset_indices=calibration_100_indices,
+    nearest_distance_squared=calibration_neighbor_distances[:, 0], q=calibration_q_all,
+)
 """ + similarity_text[stop:]
     put(similarity_cell['id'], similarity_text)
     put('85ef06d2', '''# First access to the official test split: all model/calibration choices are frozen.
@@ -237,7 +241,12 @@ print({"official_test_examples": len(test["targets"]), "loaded_after_freeze": Tr
     replace('recall-coverage-explanation', 'for the balanced full ' + title + ' test set it equals top-1 accuracy.', 'for balanced test classes it equals top-1 accuracy. For imbalanced test data, macro recall can differ from accuracy.')
     replace('ee85a9a4', '"test_index": np.arange(len(test["targets"]))', '"test_index": test_indices')
     replace('ee85a9a4', '"split_sizes": {"train_reference": 37_500, "validation": 2_500, "standard_calibration": 2_500, "enlarged_calibration": 10_000, "test": 10_000}', '''"split_sizes": {"train_reference": len(train_indices), "validation": len(validation_indices), "standard_calibration": len(calibration_25_indices), "enlarged_calibration": len(calibration_100_indices), "test": len(test_indices)}''')
-    replace('ee85a9a4', '    "config": CONFIG,', '    "config": CONFIG,\n    "dataset_source": SPEC.source_url,\n    "class_names": CLASS_NAMES,\n    "status": "pipeline_check" if SMOKE else "complete_benchmark",\n    "split_manifest": str(RUN_DIR / "split_indices.npz"),')
+    replace('ee85a9a4', '    "config": CONFIG,', '''    "config": CONFIG,
+    "dataset_source": SPEC.source_url,
+    "class_names": CLASS_NAMES,
+    "status": "pipeline_check" if SMOKE else "complete_benchmark",
+    "split_manifest": str(RUN_DIR / "split_indices.npz"),
+    "embedding_normalization": {"global_mean": float(embedding_mean), "global_sample_std": float(embedding_std)},''')
     # Save the same plot families in addition to displaying them.
     replace('b54c5f75', 'plt.tight_layout()\nplt.show()', 'plt.tight_layout()\nfig.savefig(RUN_DIR / "risk_coverage_and_hr.png", dpi=160)\nplt.show()')
     for cell in notebook['cells']:

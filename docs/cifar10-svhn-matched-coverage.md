@@ -36,8 +36,9 @@ The [archived 20-epoch comparisons](archived-matched-coverage.md) apply the same
 ## Reproduce
 
 Run the [one-epoch audit](cifar10-svhn-one-epoch.md#reproduce) with
-`--match-coverage` and a fresh output path. This option uses the recorded
-backend to reconstruct the SDM calibration rules and verify the original
-admissions before comparing policies. The [machine-readable results](assets/cifar10-svhn-matched-coverage.json)
+`--match-coverage` and a fresh output path. This option replays the SDM rules
+and verifies the original admissions before comparing policies. It uses the
+saved calibration signals when present and otherwise reruns the calibration
+search on the recorded backend. The [machine-readable results](assets/cifar10-svhn-matched-coverage.json)
 include the thresholds, calibration and test counts by predicted class, and
 source artifact hashes.

@@ -1,4 +1,4 @@
-"""Audit full-population, one-epoch ConvNeXt runs for CIFAR-10 and in-distribution SVHN."""
+"""Audit a full ConvNeXt notebook run or the original one-epoch CIFAR-10 and SVHN pair."""
 
 import argparse
 import csv
@@ -79,6 +79,23 @@ def make_baseline(calibration, test, temperature, namespace):
                                                    test["predictions"] == test["targets"])}
 
 
+def saved_calibration_signals(archive, count, max_q):
+    keys = ("nearest_distance_squared", "q")
+    present = [key for key in keys if key in archive]
+    if not present:
+        return None
+    if len(present) != len(keys):
+        raise ValueError("Incomplete saved calibration signals")
+    distances, q = (archive[key] for key in keys)
+    for values in (distances, q):
+        if (values.shape != (count,) or values.dtype != np.float32
+                or not np.isfinite(values).all() or np.any(values < 0)):
+            raise ValueError("Invalid saved calibration signals")
+    if np.any(q > max_q) or np.any(q != np.floor(q)):
+        raise ValueError("Invalid saved calibration similarity counts")
+    return distances, q
+
+
 def replay_calibration(dataset, device, reference, calibration, normalization):
     embeddings = torch.as_tensor(reference["embeddings"], dtype=torch.float32)
     mean = embeddings.mean()
@@ -88,15 +105,14 @@ def replay_calibration(dataset, device, reference, calibration, normalization):
         mean, std = normalization
     namespace = notebook_definitions(NOTEBOOKS[dataset], (
         "exact_squared_l2_neighbors", "consecutive_correct_match_count", "similarity_distance_signals",
-        "build_class_distance_cdfs", "conservative_distance_quantile",
     ), {
-        "np": np, "torch": torch, "DEVICE": device, "NUM_CLASSES": DATASETS[dataset].classes, "reference": reference,
+        "np": np, "torch": torch, "DEVICE": device, "reference": reference,
         "reference_embeddings": ((embeddings - mean) / std).numpy(),
         "neighbors": int(np.bincount(reference["targets"]).max()) + 1,
     })
     query = (torch.as_tensor(calibration["embeddings"], dtype=torch.float32) - mean) / std
     distances, _, similarities = namespace["similarity_distance_signals"](query.numpy(), calibration["predictions"])
-    return namespace, distances[:, 0], similarities
+    return distances[:, 0], similarities
 
 
 def top_count_errors(scores, correct, count):
@@ -138,8 +154,9 @@ def compare_matched_selection(predictions, correct, temperature_scores, sdm_admi
     }
 
 
-def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs=1, normalization=None):
-    replay_sdm = replay_sdm or match_coverage
+def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs=1, normalization=None,
+          rebuild_neighbors=False):
+    replay_sdm = replay_sdm or match_coverage or rebuild_neighbors
     names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
              "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
              "temperature_fits_full.csv", "test_hr_metrics_full.csv", "test_reliability_metrics_full.csv")
@@ -179,24 +196,33 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
     with np.load(paths["split_indices.npz"], allow_pickle=False) as manifest:
         splits = dict(manifest)
     verify_splits(splits, train_labels, classes)
-    with np.load(paths["reference_outputs.npz"], allow_pickle=False) as reference:
+    with np.load(paths["reference_outputs.npz"], allow_pickle=False) as reference, \
+            np.load(paths["calibration_outputs.npz"], allow_pickle=False) as exported, \
+            np.load(paths["test_outputs.npz"], allow_pickle=False) as final:
         checkpoint_policy(reference, splits["train"], train_labels[splits["train"]], "reference",
                           classes=classes, embeddings=True)
-        if replay_sdm:
-            replay_reference = {key: reference[key] for key in ("embeddings", "targets", "predictions")}
-
-    with np.load(paths["calibration_outputs.npz"], allow_pickle=False) as exported, \
-            np.load(paths["test_outputs.npz"], allow_pickle=False) as final:
         checkpoint_policy(exported, splits["enlarged"], train_labels[splits["enlarged"]], "calibration",
                           classes=classes, embeddings=True)
         checkpoint_policy(final, np.arange(test_n), labels, "test", classes=classes)
         calibration = {key: exported[key] for key in ("logits", "predictions", "targets")}
         test = {key: final[key] for key in ("logits", "predictions", "targets", "probabilities")}
         if replay_sdm:
-            device = torch.device(config["device"])
-            search, cal_distances, cal_q = replay_calibration(
-                dataset, device, replay_reference, {**calibration, "embeddings": exported["embeddings"]}, normalization,
-            )
+            max_q = np.bincount(train_labels[splits["train"]], minlength=classes).max()
+            saved_signals = saved_calibration_signals(exported, large, max_q)
+            if saved_signals is None or rebuild_neighbors:
+                if normalization is None and "embedding_normalization" in metadata:
+                    stats = metadata["embedding_normalization"]
+                    normalization = (stats["global_mean"], stats["global_sample_std"])
+                replay_reference = {key: reference[key] for key in ("embeddings", "targets", "predictions")}
+                cal_distances, cal_q = replay_calibration(
+                    dataset, torch.device(config["device"]), replay_reference,
+                    {**calibration, "embeddings": exported["embeddings"]}, normalization,
+                )
+                if saved_signals is not None and not all(np.array_equal(a, b) for a, b in
+                                                         zip((cal_distances, cal_q), saved_signals, strict=True)):
+                    raise ValueError("Rebuilt neighbors disagree with saved calibration signals")
+            else:
+                cal_distances, cal_q = saved_signals
     rows = read_csv(paths["test_individual_results_full.csv.gz"])
     for name, actual in (("test_index", np.arange(test_n)), ("true_class_id", labels),
                          ("predicted_class_id", test["predictions"])):
@@ -241,8 +267,8 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
         counts = accepted_counts(admitted, correct)
         found = regions[track]["region_found_on_calibration"] == "True"
         if replay_sdm:
-            cdfs = search["build_class_distance_cdfs"](cal_distances[mask], cal_q[mask], cal["targets"])
-            quantile = search["conservative_distance_quantile"]
+            cdfs = namespace["build_class_distance_cdfs"](cal_distances[mask], cal_q[mask], cal["targets"], classes)
+            quantile = namespace["conservative_distance_quantile"]
             cal_probs = namespace["sdm_activation"](cal["logits"], cal_q[mask], quantile(cal_distances[mask], cdfs))
             cal_confidence = cal_probs[np.arange(len(cal_probs)), cal["predictions"]]
             rescale = namespace["rescaled_similarity"]
@@ -316,17 +342,34 @@ def audit(root, data, dataset, replay_sdm=False, *, match_coverage=False, epochs
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cifar10", required=True, type=Path)
-    parser.add_argument("--svhn", required=True, type=Path)
-    parser.add_argument("--data", required=True, type=Path, help="Directory containing the CIFAR-10 and SVHN dataset roots")
+    parser.add_argument("--cifar10", type=Path)
+    parser.add_argument("--svhn", type=Path)
+    parser.add_argument("--run", nargs=2, metavar=("DATASET", "DIRECTORY"),
+                        help="Audit one notebook benchmark instead of the CIFAR-10 and SVHN pair.")
+    parser.add_argument("--epochs", type=int, default=1, help="Expected training budget for each run.")
+    parser.add_argument("--data", required=True, type=Path, help="Directory containing the official dataset roots")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--replay-sdm", action="store_true",
-                        help="Rebuild the SDM rule from calibration embeddings using the recorded backend.")
+                        help="Rebuild the SDM rule, using saved calibration signals when available.")
+    parser.add_argument("--rebuild-neighbors", action="store_true",
+                        help="Rerun the calibration neighbor search using the recorded backend and replay the rule.")
     parser.add_argument("--match-coverage", action="store_true",
                         help="Replay SDM and compare temperature selection at matched per-class admission budgets.")
     args = parser.parse_args()
-    results = [audit(root, args.data, key, args.replay_sdm, match_coverage=args.match_coverage)
-               for key, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
+    if args.epochs < 1:
+        parser.error("Expected a positive epoch count.")
+    if args.run:
+        dataset, directory = args.run
+        if dataset not in COUNTS or args.cifar10 or args.svhn:
+            parser.error(f"Use --run with one of {', '.join(COUNTS)} and no paired inputs.")
+        runs = ((dataset, Path(directory)),)
+    else:
+        if not args.cifar10 or not args.svhn:
+            parser.error("Use --run DATASET DIRECTORY or provide both --cifar10 and --svhn.")
+        runs = (("cifar10", args.cifar10), ("svhn", args.svhn))
+    results = [audit(root, args.data, key, args.replay_sdm, match_coverage=args.match_coverage,
+                     epochs=args.epochs, rebuild_neighbors=args.rebuild_neighbors)
+               for key, root in runs]
     with args.output.open("x") as stream:
         json.dump({"results": results}, stream, indent=2, allow_nan=False)
         stream.write("\n")

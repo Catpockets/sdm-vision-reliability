@@ -88,9 +88,14 @@ python scripts/audit_id_one_epoch.py \
 The [report](assets/cifar10-svhn-one-epoch.json) records counts, metrics,
 frozen policies, and the input artifact hashes.
 
-Use `--replay-sdm` with the audit on a machine that supports the
-recorded backend to reconstruct the SDM rules from the saved development
-embeddings. The replay uses the saved test nearest distances and similarity
-counts to check every admission decision. Both calibration tracks matched every saved
-admission decision on MPS across all 36,032 test images. A CPU replay of the MPS run changed some distance
-quantiles. The standard audit uses the exported distances and can run on CPU.
+Use `--replay-sdm` to reconstruct the rules and verify every test admission.
+New notebook exports contain the calibration nearest distances and similarity
+counts needed to replay the rule on CPU. Older exports fall back to searching
+the saved development embeddings on the recorded backend. Both calibration
+tracks matched every saved admission on MPS across all 36,032 test images in
+the original runs.
+
+Use `--rebuild-neighbors` to rerun the calibration search on the recorded
+backend, compare it against the saved calibration signals when present, and
+then replay the rules. The test-side replay uses the saved nearest distances
+and similarity counts in both cases.
