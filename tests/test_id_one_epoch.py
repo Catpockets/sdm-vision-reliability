@@ -33,6 +33,15 @@ class IDOneEpochTests(unittest.TestCase):
         self.assertEqual(first, {"threshold": .9, "admitted": 100, "correct_admitted": 100})
         self.assertEqual(second, {**first, "correct_admitted": 0})
 
+    def test_validate_full_class_population_for_emnist(self):
+        grid = np.arange(47 * 126).reshape(47, 126)
+        labels = np.repeat(np.arange(47), 126)
+        splits = {"train": grid[:, 125:].ravel(), "validation": grid[:, 100:125].ravel(),
+                  "standard": grid[:, :25].ravel(), "enlarged": grid[:, :100].ravel()}
+        verify_splits(splits, labels, classes=47)
+        with self.assertRaisesRegex(ValueError, "per-class label budget"):
+            verify_splits(splits, labels, classes=10)
+
     def test_rejects_predictions_different_from_logits(self):
         archive = {"dataset_indices": np.array([5]), "targets": np.array([4]),
                    "logits": np.eye(10)[[4]], "predictions": np.array([2])}
