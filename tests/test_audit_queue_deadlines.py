@@ -36,6 +36,15 @@ class RequestDeadlineTests(unittest.TestCase):
         by_policy["resnet"]["correct_on_time"] = 0
         self.assertEqual(set(accuracy_frontiers(rows)[0]["policies"]), set(POLICIES + methods) - {"resnet"})
 
+    def test_deadline_audit_pairs_the_expired_shortcut_with_convnext(self):
+        shortcut = "sdm_cached_budgeted_skip_expired"
+        methods = POLICIES + GUARDED_POLICIES + (shortcut,)
+        streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
+                   for policy in methods}
+        rows = summarize({(1, 180, "poisson"): streams}, 1, [100], budgeted=True, skip_expired=True)
+        self.assertEqual({r["policy"] for r in rows}, set(methods))
+        self.assertEqual(next(r for r in rows if r["policy"] == shortcut)["baseline_on_time"], 1)
+
     def test_budgeted_report_requires_and_includes_both_variants(self):
         streams = {(policy, 0 if policy == "convnext_immediate" else 10): {0: request(50)}
                    for policy in POLICIES + GUARDED_POLICIES}

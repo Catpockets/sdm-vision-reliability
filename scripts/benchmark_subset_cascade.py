@@ -99,7 +99,7 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         batch = torch.stack([transform(Image.fromarray(image)) for image in pixels]).to(device)
         return fallback(batch).index_select(1, class_ids).argmax(1)
 
-    def route(pixels, method, allow_fallback=None):
+    def route(pixels, method, allow_fallback=None, should_skip_scores=None):
         always_fallback = (method == "temperature" and cutoff is None) or (
             method in ("sdm", "sdm_cached") and not region["found"]
         )
@@ -109,7 +109,7 @@ def prepare_routes(folder, draw, budget, track, receipt, fallback, device, compa
         embeddings = model.embed((inputs.float() / 255 - mean) / std)
         logits = model.classifier(embeddings).cpu().numpy()
         predictions = logits.argmax(1)
-        if method == "resnet":
+        if method == "resnet" or (should_skip_scores is not None and not always_fallback and should_skip_scores()):
             return checkpoint_classes[predictions], np.zeros(len(pixels), dtype=bool)
         if always_fallback:
             admitted = np.zeros(len(predictions), dtype=bool)
