@@ -1,0 +1,50 @@
+{
+  "device": "mps",
+  "torch": "2.15.0",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "model_seed": 42,
+  "calibration_origin": "target",
+  "calibration_seed": 110,
+  "calibration_track": "enlarged",
+  "cpu_threads": 2,
+  "warmup_per_mode": 32,
+  "compact_checkpoint_sha256": "5b89a04d5562b7154bd56189200e10cb1e8281fc401dd3d07c620cc6b99c4b35",
+  "standard_checkpoint_sha256": "e412da86222dba6a3ba29e697116e30817077bf76bf65ecf9dd6cfb88cc5a30f",
+  "frozen_policy_sha256": "4eb4880a75ba9e2e021dadfe39ac1ee58bbfe396d753693436acf245daf5cf50",
+  "primary_decisions_sha256": "eeb5535d0f9d06626e5fc7da5389a74c6d7fd63dc1de629443c2a43dd399c595",
+  "standard_decisions_sha256": "7e827d85175945cbccf7a86b5c9d7fcf89e89df4eb10e9df4420a4ec9cf4845a",
+  "data_sha256": "81823f52dc622e69db2db4c72f8e8e617938dd6864d3c1f23d4e49724a28ea72",
+  "sample_seed": 2601,
+  "n_patches": 512,
+  "repeats": 3,
+  "modes": {
+    "compact_only": {
+      "n": 1536,
+      "standard_calls": 0,
+      "mean_ms": 2.0356059016927084,
+      "p50_ms": 1.9303335000000001,
+      "p95_ms": 2.5588435
+    },
+    "standard_only": {
+      "n": 1536,
+      "standard_calls": 1536,
+      "mean_ms": 2.39007094140625,
+      "p50_ms": 2.2434795,
+      "p95_ms": 3.0942499999999997
+    },
+    "sdm": {
+      "n": 1536,
+      "standard_calls": 1353,
+      "mean_ms": 4.2080672467447915,
+      "p50_ms": 4.1397705,
+      "p95_ms": 5.6116667499999995
+    },
+    "temperature": {
+      "n": 1536,
+      "standard_calls": 1311,
+      "mean_ms": 4.032998854817708,
+      "p50_ms": 4.087291499999999,
+      "p95_ms": 5.46596875
+    }
+  }
+}
