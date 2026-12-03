@@ -129,6 +129,13 @@ and the same routing receipt. The evaluator verifies the clean ConvNeXt replay,
 restricts its logits to the known ten-class set for each draw, and measures
 fallback calls and paired correctness gains and losses against ConvNeXt alone.
 
+Use `python scripts/evaluate_noise_guard.py --help` to replay a pixel-based
+override for the ConvNeXt fallback. It freezes the 99th-percentile score from
+the clean validation split and switches flagged inputs to ResNet. Supply the
+saved primary and full-cascade corruption outputs, their routing receipt, and
+the matching ConvNeXt split export. Results include the number of overrides,
+the resulting fallback calls, and paired gains and losses for each policy.
+
 ## Research Question
 
 Can SDM-based uncertainty estimation improve the reliability of multi-class vision models under distribution shift and out-of-distribution conditions?
