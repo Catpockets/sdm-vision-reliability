@@ -121,6 +121,14 @@ To test the replay output and deadline audit with a simulated clock and
 models, run `python -m unittest discover -s tests -p test_streaming_cli.py`.
 The fixture uses no saved checkpoints or datasets.
 
+Use `python scripts/evaluate_corruption_cascade.py --help` to measure the
+full-coverage cascades on the same clean and corrupted inputs. Regenerate the
+primary corruption export with the current script to include the per-draw
+file digests. Pass the ConvNeXt benchmark checkpoint and clean test export
+and the same routing receipt. The evaluator verifies the clean ConvNeXt replay,
+restricts its logits to the known ten-class set for each draw, and measures
+fallback calls and paired correctness gains and losses against ConvNeXt alone.
+
 ## Research Question
 
 Can SDM-based uncertainty estimation improve the reliability of multi-class vision models under distribution shift and out-of-distribution conditions?
