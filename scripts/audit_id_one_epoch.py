@@ -1,0 +1,268 @@
+"""Audit full-population, one-epoch ConvNeXt runs for CIFAR-10 and in-distribution SVHN."""
+
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from audit_cifar_corruption_slices import grouped_aurc
+from audit_cifar_far_ood import auc
+from benchmark_datasets import DATASETS, load_dataset
+from build_dataset_notebooks import CATALOG, ROOT
+from shift_metrics import admission_mask, fingerprint, metric_functions, notebook_definitions, threshold_for_target
+
+COUNTS = {"cifar10": (50000, 10000), "svhn": (73257, 26032)}
+TRACKS = ("standard_25", "enlarged_100")
+NOTEBOOKS = {key: ROOT / "notebooks" / f"{number}_{key}_sdm_calibration_comparison.ipynb"
+             for number, key, *_ in CATALOG if key in COUNTS}
+
+
+def verify_splits(splits, labels):
+    for key in ("train", "validation", "standard", "enlarged"):
+        ids = splits[key]
+        if ids.ndim != 1 or not np.issubdtype(ids.dtype, np.integer) or len(np.unique(ids)) != len(ids):
+            raise ValueError(f"Invalid IDs in the {key} split")
+    partition = np.concatenate([splits[key] for key in ("train", "validation", "enlarged")])
+    if not np.array_equal(np.sort(partition), np.arange(len(labels))) or not np.isin(splits["standard"], splits["enlarged"]).all():
+        raise ValueError("Expected a complete train partition with nested calibration")
+    for key, budget in (("validation", 25), ("standard", 25), ("enlarged", 100)):
+        if not np.array_equal(np.bincount(labels[splits[key]], minlength=10), np.full(10, budget)):
+            raise ValueError(f"Unexpected per-class label budget in {key}")
+
+
+def read_csv(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def index(rows, field, expected):
+    result = {row[field]: row for row in rows}
+    if len(result) != len(rows) or result.keys() != set(expected):
+        raise ValueError(f"Unexpected rows indexed by {field}")
+    return result
+
+
+def verify_close(actual, expected, field):
+    if not np.allclose(actual, expected, rtol=1e-6, atol=1e-8):
+        raise ValueError(f"Audited value disagrees with source at {field}")
+
+
+def accepted_counts(mask, correct):
+    return {"admitted": int(mask.sum()), "correct_admitted": int((mask & correct).sum())}
+
+
+def checkpoint_policy(archive, ids, targets, key, *, embeddings=False):
+    if (not np.array_equal(archive["dataset_indices"], ids)
+            or not np.array_equal(archive["targets"], targets)
+            or archive["logits"].shape != (len(ids), 10)
+            or not np.isfinite(archive["logits"]).all()
+            or not np.array_equal(archive["predictions"], archive["logits"].argmax(axis=1))):
+        raise ValueError(f"Expected aligned logits and predictions for {key}")
+    if embeddings and archive["embeddings"].shape != (len(ids), 768):
+        raise ValueError(f"Missing or incomplete embeddings for {key}")
+
+
+def make_baseline(calibration, test, temperature, namespace):
+    probabilities = namespace["temperature_probabilities"]
+    score = probabilities(calibration["logits"], temperature).max(1)
+    correct = calibration["predictions"] == calibration["targets"]
+    cutoff = threshold_for_target(score, correct, target=.95, min_admitted=100)
+    test_score = probabilities(test["logits"], temperature).max(1)
+    return {"threshold": cutoff, **accepted_counts(admission_mask(test_score, cutoff),
+                                                   test["predictions"] == test["targets"])}
+
+
+def replay_calibration(dataset, device, reference, calibration):
+    embeddings = torch.as_tensor(reference["embeddings"], dtype=torch.float32)
+    mean = embeddings.mean()
+    std = embeddings.std(correction=1).clamp_min(torch.finfo(torch.float32).eps)
+    namespace = notebook_definitions(NOTEBOOKS[dataset], (
+        "exact_squared_l2_neighbors", "consecutive_correct_match_count", "similarity_distance_signals",
+        "build_class_distance_cdfs", "conservative_distance_quantile",
+    ), {
+        "np": np, "torch": torch, "DEVICE": device, "NUM_CLASSES": 10, "reference": reference,
+        "reference_embeddings": ((embeddings - mean) / std).numpy(),
+        "neighbors": int(np.bincount(reference["targets"]).max()) + 1,
+    })
+    query = (torch.as_tensor(calibration["embeddings"], dtype=torch.float32) - mean) / std
+    distances, _, similarities = namespace["similarity_distance_signals"](query.numpy(), calibration["predictions"])
+    return namespace, distances[:, 0], similarities
+
+
+def audit(root, data, dataset, replay_sdm=False):
+    names = ("best_checkpoint.pt", "split_indices.npz", "reference_outputs.npz", "calibration_outputs.npz",
+             "test_outputs.npz", "experiment_metadata_full.json", "test_individual_results_full.csv.gz",
+             "temperature_fits_full.csv", "test_hr_metrics_full.csv", "test_reliability_metrics_full.csv")
+    paths = {name: root / name for name in names}
+    metadata = json.loads(paths["experiment_metadata_full.json"].read_text())
+    checkpoint = torch.load(paths["best_checkpoint.pt"], map_location="cpu", weights_only=True)
+    config = checkpoint["config"]
+    history = checkpoint["history"]
+    if (metadata["status"] != "complete_benchmark" or metadata["config"] != config
+            or metadata["class_names"] != checkpoint["class_names"] or not checkpoint["training_complete"]
+            or config["dataset"] != dataset or config["epochs"] != checkpoint["completed_epochs"]
+            or config["epochs"] != len(history) or len(history) != 1 or history[0]["epoch"] != 1
+            or config["seed"] != 42 or config["run_mode"] != "benchmark"):
+        raise ValueError(f"Expected a completed one-epoch benchmark for {dataset}")
+    train_n, test_n = COUNTS[dataset]
+    if (history[0]["train"]["examples"] != train_n - 1250 or history[0]["validation"]["examples"] != 250
+            or metadata["split_sizes"] != {"train_reference": train_n - 1250, "validation": 250,
+                                          "standard_calibration": 250, "enlarged_calibration": 1000,
+                                          "test": test_n}):
+        raise ValueError(f"Unexpected full-dataset population for {dataset}")
+    verify_close(history[0]["validation"]["top1_accuracy"], metadata["best_validation_accuracy"], "validation")
+
+    spec = DATASETS[dataset]
+    development, official_test = (load_dataset(spec, data, train=train, transform=None, download=False)
+                                  for train in (True, False))
+    train_labels, labels = (np.asarray(dataset_.targets) for dataset_ in (development, official_test))
+    if (len(train_labels), len(labels)) != (train_n, test_n):
+        raise ValueError(f"Unexpected official source size for {dataset}")
+    seen = {image.tobytes() for image in development.data}
+    exact_pixel_matches = sum(image.tobytes() in seen for image in official_test.data)
+    del development, official_test, seen
+    with np.load(paths["split_indices.npz"], allow_pickle=False) as manifest:
+        splits = dict(manifest)
+    verify_splits(splits, train_labels)
+    with np.load(paths["reference_outputs.npz"], allow_pickle=False) as reference:
+        checkpoint_policy(reference, splits["train"], train_labels[splits["train"]], "reference", embeddings=True)
+        if replay_sdm:
+            replay_reference = {key: reference[key] for key in ("embeddings", "targets", "predictions")}
+
+    with np.load(paths["calibration_outputs.npz"], allow_pickle=False) as exported, \
+            np.load(paths["test_outputs.npz"], allow_pickle=False) as final:
+        checkpoint_policy(exported, splits["enlarged"], train_labels[splits["enlarged"]], "calibration", embeddings=True)
+        checkpoint_policy(final, np.arange(test_n), labels, "test")
+        calibration = {key: exported[key] for key in ("logits", "predictions", "targets")}
+        test = {key: final[key] for key in ("logits", "predictions", "targets", "probabilities")}
+        if replay_sdm:
+            device = torch.device(config["device"])
+            search, cal_distances, cal_q = replay_calibration(
+                dataset, device, replay_reference, {**calibration, "embeddings": exported["embeddings"]},
+            )
+    rows = read_csv(paths["test_individual_results_full.csv.gz"])
+    for name, actual in (("test_index", np.arange(test_n)), ("true_class_id", labels),
+                         ("predicted_class_id", test["predictions"])):
+        if not np.array_equal([int(row[name]) for row in rows], actual):
+            raise ValueError(f"Per-image results disagree on {name}")
+    correct = labels == test["predictions"]
+    if not np.array_equal([r["correct"] == "True" for r in rows], correct):
+        raise ValueError("Per-image correctness does not reconcile")
+
+    methods = ("softmax", *(f"{name}_{track}" for track in TRACKS for name in ("temperature", "sdm")))
+    metrics = index(read_csv(paths["test_reliability_metrics_full.csv"]), "method", methods)
+    temps = index(read_csv(paths["temperature_fits_full.csv"]), "track", TRACKS)
+    regions = index(read_csv(paths["test_hr_metrics_full.csv"]), "track", TRACKS)
+    fits = index(metadata["fit_summary"], "track", TRACKS)
+    namespace = metric_functions()
+    probabilities = {"softmax": test["probabilities"]}
+    predictions = test["predictions"]
+    position = np.arange(test_n)
+    verify_close(probabilities["softmax"][position, predictions],
+                 [float(row["softmax_confidence"]) for row in rows], "softmax confidence")
+    similarity = np.array([float(row["q"]) for row in rows], dtype=np.float32)
+    if replay_sdm:
+        nearest = np.array([float(row["nearest_distance_squared"]) for row in rows], dtype=np.float32)
+    frozen = {}
+    for track in TRACKS:
+        mask = np.isin(splits["enlarged"], splits["standard"]) if track == "standard_25" else np.ones(1000, dtype=bool)
+        cal = {key: value[mask] for key, value in calibration.items()}
+        temperature = float(temps[track]["temperature"])
+        independent = namespace["fit_temperature"](cal["logits"], cal["targets"])["temperature"]
+        verify_close(temperature, independent, f"temperature {track}")
+        probabilities[f"temperature_{track}"] = namespace["temperature_probabilities"](test["logits"], temperature)
+        verify_close(probabilities[f"temperature_{track}"][position, predictions],
+                     [float(row[f"{track}_temperature_confidence"]) for row in rows],
+                     f"{track} temperature confidence")
+        distances = np.array([float(row[f"{track}_d"]) for row in rows], dtype=np.float32)
+        sdm = namespace["sdm_activation"](test["logits"], similarity, distances)
+        probabilities[f"sdm_{track}"] = sdm
+        verify_close(sdm[position, predictions], [float(row[f"{track}_sdm_confidence"]) for row in rows],
+                     f"{track} SDM confidence")
+        admitted = np.array([row[f"{track}_hr_admitted"] == "True" for row in rows])
+        counts = accepted_counts(admitted, correct)
+        found = regions[track]["region_found_on_calibration"] == "True"
+        if replay_sdm:
+            cdfs = search["build_class_distance_cdfs"](cal_distances[mask], cal_q[mask], cal["targets"])
+            quantile = search["conservative_distance_quantile"]
+            cal_probs = namespace["sdm_activation"](cal["logits"], cal_q[mask], quantile(cal_distances[mask], cdfs))
+            cal_confidence = cal_probs[np.arange(len(cal_probs)), cal["predictions"]]
+            rescale = namespace["rescaled_similarity"]
+            cal_region = namespace["fit_high_reliability_region"](
+                cal_probs, rescale(cal_q[mask], cal_confidence), cal["targets"],
+            )
+            verify_close(quantile(nearest, cdfs), distances, f"{track} replayed test distance quantiles")
+            test_q_prime = rescale(similarity, sdm[position, predictions])
+            reconstructed = namespace["apply_high_reliability_region"](sdm, test_q_prime, predictions, cal_region)
+            if cal_region["found"] != found or not np.array_equal(reconstructed, admitted):
+                raise ValueError(f"Replayed SDM region or test admissions disagree for {track}")
+            if found:
+                verify_close(cal_region["q_prime_min"], fits[track]["q_prime_min"], f"{track} replayed similarity floor")
+        if (counts["admitted"] != int(regions[track]["test_admitted"])
+                or found != fits[track]["finite_hr_region"] or (counts["admitted"] and not found)):
+            raise ValueError(f"SDM region and saved test admissions disagree for {track}")
+        if counts["admitted"]:
+            q_prime = np.array([float(row[f"{track}_q_prime"]) for row in rows], dtype=np.float32)
+            if (np.any(sdm[position, predictions][admitted] < np.float32(.95))
+                    or np.any(q_prime[admitted] < np.float32(fits[track]["q_prime_min"]))):
+                raise ValueError(f"SDM admitted a patch outside its frozen region for {track}")
+            verify_close(counts["correct_admitted"] / counts["admitted"],
+                         float(regions[track]["test_accuracy_when_admitted"]), f"SDM admitted accuracy {track}")
+        frozen[track] = {
+            "calibration_count": int(mask.sum()), "temperature": temperature,
+            "softmax": make_baseline(cal, test, 1., namespace),
+            "temperature_softmax": make_baseline(cal, test, temperature, namespace),
+            "sdm": {"region_found": found, **counts},
+        }
+
+    quality = []
+    edges = np.linspace(0, 1, 16)
+    for method, values in probabilities.items():
+        confidence = values[position, predictions]
+        source = metrics[method]
+        error = 1 - confidence
+        bins = [(confidence > low) & (confidence <= high) for low, high in zip(edges[:-1], edges[1:])]
+        ece = sum(bin_.mean() * abs(correct[bin_].mean() - confidence[bin_].mean()) for bin_ in bins if bin_.any())
+        if not np.isfinite(confidence).all() or np.any((confidence < 0) | (confidence > 1)):
+            raise ValueError(f"Invalid confidence values for {method}")
+        checked = {
+            "accuracy": correct.mean(), "error_auroc": auc(error[~correct], error[correct]),
+            "aurc": grouped_aurc(confidence, correct), "ece_15": ece,
+            "nll": -np.log(np.clip(values[position, labels], 1e-12, 1)).mean(),
+        }
+        for key, value in checked.items():
+            verify_close(value, float(source[key]), f"{method}/{key}")
+        quality.append({"method": method, **{key: float(source[key]) for key in
+                                            ("accuracy", "error_auroc", "aurc", "ece_15", "nll")}})
+    return {
+        "dataset": dataset, "seed": config["seed"], "epochs": config["epochs"], "model": config["model_name"],
+        "splits": metadata["split_sizes"], "test_correct": int(correct.sum()),
+        "test_exact_development_pixel_matches": exact_pixel_matches,
+        "quality": quality, "frozen_rules": frozen,
+        "artifacts": {name: fingerprint(path) for name, path in paths.items()},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cifar10", required=True, type=Path)
+    parser.add_argument("--svhn", required=True, type=Path)
+    parser.add_argument("--data", required=True, type=Path, help="Directory containing the CIFAR-10 and SVHN dataset roots")
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--replay-sdm", action="store_true",
+                        help="Rebuild the SDM rule from calibration embeddings using the recorded backend.")
+    args = parser.parse_args()
+    results = [audit(root, args.data, key, args.replay_sdm)
+               for key, root in (("cifar10", args.cifar10), ("svhn", args.svhn))]
+    with args.output.open("x") as stream:
+        json.dump({"results": results}, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()
