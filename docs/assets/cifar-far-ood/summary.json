@@ -1,0 +1,629 @@
+{
+  "ood_split": "svhn_test",
+  "results": [
+    {
+      "backbone": "resnet18",
+      "id_split": "validation",
+      "id_count": 2500,
+      "ood_count": 26032,
+      "checkpoint_sha256": "31fa29350e3fb3277520fa2ade5e31f728c90838ae2e9a5ee1dba7690b4b19d7",
+      "sdm_variant": "learned_reexpress_adaptor_0.4.9",
+      "replayed_training_examples": 16,
+      "artifacts": {
+        "frozen_fit.json": "1c870999bc68a654ff8326aeb77eb9e291221f3d3587b9cc47dab13bae056c97",
+        "experiment_metadata.json": "d9f32326a82622967a749c6e60e1b035465d519a71787ae7e491b819e14f16e9",
+        "matched_shift_metrics.csv": "ec4ab062f2f2f7dd565d81029ae8c30ef59e0b405acdc6c1d6a601308ef455e0",
+        "clean_outputs.npz": "c555a842b1d5681baf73408f337b561c9d0a7a033c8c2fec2f378e500203fe7c",
+        "svhn_ood_outputs.npz": "a31ebf2b750db3237e29b73f63200c4a0bc2f6d42e529f48014f033cdca97b82"
+      },
+      "policies": [
+        {
+          "track": "coarse20",
+          "method": "sdm_adaptor_centroid",
+          "classes": 20,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.8085701674861708,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 66.31520532741398
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 132.63041065482795
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 1.0,
+              "id_admitted": 901,
+              "ood_admitted": 478,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 331.57602663706996
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9951411485671997,
+              "id_admitted": 1250,
+              "ood_admitted": 1597,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 1597.0
+            }
+          ]
+        },
+        {
+          "track": "coarse20",
+          "method": "sdm_adaptor_lower",
+          "classes": 20,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.8085701674861708,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 66.31520532741398
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 132.63041065482795
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 1.0,
+              "id_admitted": 901,
+              "ood_admitted": 478,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 331.57602663706996
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9951411485671997,
+              "id_admitted": 1250,
+              "ood_admitted": 1597,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 1597.0
+            }
+          ]
+        },
+        {
+          "track": "coarse20",
+          "method": "softmax",
+          "classes": 20,
+          "id_admitted": 1963,
+          "ood_admitted": 7533,
+          "id_vs_ood_auroc": 0.8386307928703135,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9999967066519176,
+              "id_admitted": 125,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9999805245080466,
+              "id_admitted": 250,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9996842227958654,
+              "id_admitted": 625,
+              "ood_admitted": 21,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 21.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9912219266474697,
+              "id_admitted": 1250,
+              "ood_admitted": 899,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 899.0
+            }
+          ]
+        },
+        {
+          "track": "coarse20",
+          "method": "temperature",
+          "classes": 20,
+          "id_admitted": 1936,
+          "ood_admitted": 6237,
+          "id_vs_ood_auroc": 0.8518019053472649,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9998871479803136,
+              "id_admitted": 125,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9995591794397307,
+              "id_admitted": 250,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9962903129610886,
+              "id_admitted": 625,
+              "ood_admitted": 15,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 15.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.957630001605356,
+              "id_admitted": 1250,
+              "ood_admitted": 775,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 775.0
+            }
+          ]
+        },
+        {
+          "track": "fine100",
+          "method": "sdm_adaptor_centroid",
+          "classes": 100,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.6822726259987707,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 11.041009463722396
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 1.0,
+              "id_admitted": 317,
+              "ood_admitted": 28,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 22.082018927444793
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9427938461303711,
+              "id_admitted": 625,
+              "ood_admitted": 242,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 242.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.01802203804254532,
+              "id_admitted": 982,
+              "ood_admitted": 912,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 5355.122529644268
+            }
+          ]
+        },
+        {
+          "track": "fine100",
+          "method": "sdm_adaptor_lower",
+          "classes": 100,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.6822726259987707,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 11.041009463722396
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 1.0,
+              "id_admitted": 317,
+              "ood_admitted": 28,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 22.082018927444793
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9427938461303711,
+              "id_admitted": 625,
+              "ood_admitted": 242,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 242.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.01802203804254532,
+              "id_admitted": 982,
+              "ood_admitted": 912,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 5355.122529644268
+            }
+          ]
+        },
+        {
+          "track": "fine100",
+          "method": "softmax",
+          "classes": 100,
+          "id_admitted": 1259,
+          "ood_admitted": 2233,
+          "id_vs_ood_auroc": 0.8073276121696373,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9999837706218301,
+              "id_admitted": 125,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9998950643839956,
+              "id_admitted": 250,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9985000522470289,
+              "id_admitted": 625,
+              "ood_admitted": 65,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 65.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9531544000907747,
+              "id_admitted": 1250,
+              "ood_admitted": 2150,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 2150.0
+            }
+          ]
+        },
+        {
+          "track": "fine100",
+          "method": "temperature",
+          "classes": 100,
+          "id_admitted": 1314,
+          "ood_admitted": 2058,
+          "id_vs_ood_auroc": 0.8263536263060848,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9996251932257147,
+              "id_admitted": 125,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 125,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9984812431074512,
+              "id_admitted": 250,
+              "ood_admitted": 1,
+              "randomized_boundary_expected_id_admitted": 250,
+              "randomized_boundary_expected_ood_admitted": 1.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9888075486472939,
+              "id_admitted": 625,
+              "ood_admitted": 45,
+              "randomized_boundary_expected_id_admitted": 625,
+              "randomized_boundary_expected_ood_admitted": 45.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.8738995437534847,
+              "id_admitted": 1250,
+              "ood_admitted": 1720,
+              "randomized_boundary_expected_id_admitted": 1250,
+              "randomized_boundary_expected_ood_admitted": 1720.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "backbone": "convnext",
+      "id_split": "official_test",
+      "id_count": 10000,
+      "ood_count": 26032,
+      "checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+      "sdm_variant": "frozen_identity_adaptor",
+      "replayed_training_examples": 16,
+      "artifacts": {
+        "frozen_fit.json": "3be6b883fa6a4f520175bec3afe6fda482bc9713daa5b3def729516a58abcdf2",
+        "experiment_metadata.json": "06a6757b8435696641e1b0b7e5589848744e2254593e641ad55814e4affbe60a",
+        "matched_shift_metrics.csv": "8c228f514a09835adcde87babe31289b95344987984ede9e271ac771501e6ce4",
+        "clean_outputs.npz": "a3d5d0abe1ababa15a34b09d128c089dd2803eb443c26109f30185046c7720a8",
+        "svhn_ood_outputs.npz": "7df2c333c7edd5324b82318853cf8b5e2229910f767831ca515707eb8b8e4c71"
+      },
+      "policies": [
+        {
+          "track": "enlarged_100",
+          "method": "sdm_identity",
+          "classes": 100,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.8965943262138906,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": null,
+              "id_admitted": 0,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 1.0,
+              "id_admitted": 1353,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9999501705169678,
+              "id_admitted": 2500,
+              "ood_admitted": 2,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 2.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.6371346116065979,
+              "id_admitted": 5000,
+              "ood_admitted": 96,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 96.0
+            }
+          ]
+        },
+        {
+          "track": "enlarged_100",
+          "method": "softmax",
+          "classes": 100,
+          "id_admitted": 8474,
+          "ood_admitted": 9321,
+          "id_vs_ood_auroc": 0.8079794637369392,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9307053449931014,
+              "id_admitted": 500,
+              "ood_admitted": 760,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 760.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9255660351441273,
+              "id_admitted": 1000,
+              "ood_admitted": 1147,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 1147.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9169433196350865,
+              "id_admitted": 2500,
+              "ood_admitted": 2009,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 2009.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9055930694502076,
+              "id_admitted": 5000,
+              "ood_admitted": 3258,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 3258.0
+            }
+          ]
+        },
+        {
+          "track": "enlarged_100",
+          "method": "temperature",
+          "classes": 100,
+          "id_admitted": 8488,
+          "ood_admitted": 9655,
+          "id_vs_ood_auroc": 0.8093845228948986,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.97460839871809,
+              "id_admitted": 500,
+              "ood_admitted": 682,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 682.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9723978632850238,
+              "id_admitted": 1000,
+              "ood_admitted": 1051,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 1051.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9685017495608917,
+              "id_admitted": 2500,
+              "ood_admitted": 1851,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 1851.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9630943997251057,
+              "id_admitted": 5000,
+              "ood_admitted": 3072,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 3072.0
+            }
+          ]
+        },
+        {
+          "track": "standard_25",
+          "method": "sdm_identity",
+          "classes": 100,
+          "id_admitted": 0,
+          "ood_admitted": 0,
+          "id_vs_ood_auroc": 0.8057663913644745,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 1.0,
+              "id_admitted": 795,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9999997615814209,
+              "id_admitted": 1041,
+              "ood_admitted": 0,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 0.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.999674916267395,
+              "id_admitted": 2500,
+              "ood_admitted": 2,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 2.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.20830075442790985,
+              "id_admitted": 5000,
+              "ood_admitted": 151,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 151.0
+            }
+          ]
+        },
+        {
+          "track": "standard_25",
+          "method": "softmax",
+          "classes": 100,
+          "id_admitted": 8499,
+          "ood_admitted": 9468,
+          "id_vs_ood_auroc": 0.8079794637369392,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9307053449931014,
+              "id_admitted": 500,
+              "ood_admitted": 760,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 760.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9255660351441273,
+              "id_admitted": 1000,
+              "ood_admitted": 1147,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 1147.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9169433196350865,
+              "id_admitted": 2500,
+              "ood_admitted": 2009,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 2009.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9055930694502076,
+              "id_admitted": 5000,
+              "ood_admitted": 3258,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 3258.0
+            }
+          ]
+        },
+        {
+          "track": "standard_25",
+          "method": "temperature",
+          "classes": 100,
+          "id_admitted": 8509,
+          "ood_admitted": 9807,
+          "id_vs_ood_auroc": 0.8094239282421635,
+          "id_coverage_controls": [
+            {
+              "requested_id_coverage": 0.05,
+              "threshold": 0.9754307683660782,
+              "id_admitted": 500,
+              "ood_admitted": 680,
+              "randomized_boundary_expected_id_admitted": 500,
+              "randomized_boundary_expected_ood_admitted": 680.0
+            },
+            {
+              "requested_id_coverage": 0.1,
+              "threshold": 0.9732842511338355,
+              "id_admitted": 1000,
+              "ood_admitted": 1046,
+              "randomized_boundary_expected_id_admitted": 1000,
+              "randomized_boundary_expected_ood_admitted": 1046.0
+            },
+            {
+              "requested_id_coverage": 0.25,
+              "threshold": 0.9694933286216371,
+              "id_admitted": 2500,
+              "ood_admitted": 1846,
+              "randomized_boundary_expected_id_admitted": 2500,
+              "randomized_boundary_expected_ood_admitted": 1846.0
+            },
+            {
+              "requested_id_coverage": 0.5,
+              "threshold": 0.9642150353119543,
+              "id_admitted": 5000,
+              "ood_admitted": 3067,
+              "randomized_boundary_expected_id_admitted": 5000,
+              "randomized_boundary_expected_ood_admitted": 3067.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
