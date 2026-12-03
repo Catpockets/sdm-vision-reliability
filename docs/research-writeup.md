@@ -678,7 +678,14 @@ images. Temperature matched by class on calibration admitted 3,858 clean
 predictions and 733 SVHN images. A separate diagnostic at identical
 clean test admission counts per class yielded 26 expected SVHN false
 admissions for the SDM scores and 627 for temperature.
-[Class-specific far-OOD report](cifar100-class-specific-svhn.md)
+[Class-specific SVHN report](cifar100-class-specific-svhn.md)
+
+On all 10,000 Fashion-MNIST test images, a second out-of-distribution
+population, those same 100-label rules falsely admitted seven images for
+class-specific SDM and 280 for calibration-matched temperature. At the
+same per-class clean test count, the SDM and temperature scores yielded
+six and 261 expected false admissions. Both evaluations used the same
+CIFAR-100 ConvNeXt checkpoint. [Fashion-MNIST far-OOD report](cifar100-class-specific-fashion-ood.md)
 
 All five class-specific precision misses occurred under glass blur. Of 71
 admitted errors, 66 came from images the backbone classified correctly when
@@ -944,7 +951,7 @@ Class-specific calibration recovered useful subsets under many corruptions,
 with glass blur exposing errors shared by both tested backbones. The archived
 redraws likewise showed that high admitted precision can coexist with coverage
 that depends on the chosen calibration examples. The findings are conditional
-on the tested checkpoints, corruption grid, and far-OOD population.
+on the tested checkpoints, corruption grid, and out-of-distribution populations.
 
 ## Reproducibility appendix
 

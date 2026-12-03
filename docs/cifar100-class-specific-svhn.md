@@ -37,6 +37,8 @@ of tied scores is accepted in expectation on both populations.
 This is a ranking diagnostic with clean test-derived cutoffs. The
 calibration-frozen results above use the original clean calibration rules.
 The comparison covers one seed-42 checkpoint and one far-OOD dataset.
+The [Fashion-MNIST follow-up](cifar100-class-specific-fashion-ood.md)
+tests the same frozen rules on a second out-of-distribution dataset.
 
 ## Reproduce
 
