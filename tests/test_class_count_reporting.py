@@ -32,6 +32,30 @@ class ClassCountCampaignTests(unittest.TestCase):
         import run_class_count_campaign
         cls.campaign=run_class_count_campaign
 
+    def write_trial(self, run, count, trial, mode):
+        from random_subset_experiments import METHODS, precision_record
+
+        classes = self.campaign.class_ids(trial, count)
+        labels = np.repeat(np.arange(count), 2 if mode == 'smoke' else 100)
+        indices = np.arange(len(labels))
+        admitted = np.ones(len(labels), dtype=bool)
+        run.mkdir(parents=True)
+        receipt = run / 'experiment_metadata.json'
+        receipt.write_text(json.dumps({'class_ids': classes.tolist(), 'config': {'run_mode': mode},
+                                       'protocol': 'random10_v1' if count == 10 else 'nested_class_count_v1'}))
+        np.savez(run / 'test_outputs.npz', dataset_indices=indices, targets=labels, predictions=labels)
+        suffix = 'smoke' if mode == 'smoke' else 'full'
+        pd.DataFrame({'test_index': indices, 'true_class_id': labels, 'predicted_class_id': labels,
+                      'original_true_class_id': classes[labels], 'original_predicted_class_id': classes[labels],
+                      'standard_25_temperature_target95_admitted': admitted,
+                      'enlarged_100_temperature_target95_admitted': admitted,
+                      'standard_25_hr_admitted': admitted, 'enlarged_100_hr_admitted': admitted}).to_csv(
+            run / f'test_individual_results_{suffix}.csv.gz', index=False)
+        scores = precision_record(labels, labels, admitted)
+        pd.DataFrame([{'trial': trial, 'method': method, **scores} for method in METHODS]).to_csv(
+            run / 'precision_summary.csv', index=False)
+        return receipt
+
     def test_nested_sets_preserve_ten_class_runs(self):
         from random_subset_experiments import selected_classes
         for trial in range(1,6):
@@ -73,7 +97,6 @@ class ClassCountCampaignTests(unittest.TestCase):
 
     def test_report_refresh_removes_stale_outputs_after_trials_disappear(self):
         import matplotlib.pyplot as plt
-        from random_subset_experiments import METHODS, precision_record
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -86,15 +109,7 @@ class ClassCountCampaignTests(unittest.TestCase):
             for count, trial in [(2, trial) for trial in range(1, 6)] + [(10, 1)]:
                 run_root = ten if count == 10 else sweep / 'K_02'
                 run = run_root / f'trial_{trial:02d}' / 'benchmark'
-                run.mkdir(parents=True)
-                receipt = run / 'experiment_metadata.json'
-                receipt.write_text(json.dumps({'class_ids': self.campaign.class_ids(trial, count).tolist(),
-                                               'config': {'run_mode': 'benchmark'},
-                                               'protocol': 'random10_v1' if count == 10 else 'nested_class_count_v1'}))
-                folders.append(receipt)
-                scores = precision_record([0, 1], [0, 0], [True, True])
-                pd.DataFrame([{'trial': trial, 'method': method, **scores} for method in METHODS]).to_csv(
-                    run / 'precision_summary.csv', index=False)
+                folders.append(self.write_trial(run, count, trial, 'benchmark'))
             env = {'SDM_CLASS_COUNT_ROOT': str(sweep), 'SDM_TEN_CLASS_ROOT': str(ten), 'SDM_RUN_MODE': 'benchmark'}
             with patch.dict(os.environ, env), patch.object(plt, 'show', side_effect=lambda: plt.close('all')), \
                     redirect_stdout(StringIO()):
@@ -113,5 +128,26 @@ class ClassCountCampaignTests(unittest.TestCase):
             self.assertEqual(set(path.name for path in output.iterdir()), {'manual-notes.txt', 'run_status.csv'})
             self.assertTrue((pd.read_csv(output / 'run_status.csv').status == 'missing/incomplete').all())
             self.assertEqual(notes.read_text(), 'Keep this file.')
+
+    def test_rejects_altered_summary_or_individual_predictions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder) / 'trial'
+            self.write_trial(run, 2, 1, 'smoke')
+            classes = self.campaign.class_ids(1, 2)
+            baseline = self.campaign.verified_precision(run, 1, classes, 'smoke')
+            csv = run / 'precision_summary.csv'
+            altered = baseline.copy()
+            altered.loc[altered.method == 'sdm_25_hr', 'coverage'] = 0.5
+            altered.to_csv(csv, index=False)
+            with self.assertRaisesRegex(ValueError, 'summary disagrees.*sdm_25_hr'):
+                self.campaign.verified_precision(run, 1, classes, 'smoke')
+            baseline.to_csv(csv, index=False)
+
+            individuals = run / 'test_individual_results_smoke.csv.gz'
+            table = pd.read_csv(individuals)
+            table.loc[0, 'predicted_class_id'] = 1
+            table.to_csv(individuals, index=False)
+            with self.assertRaisesRegex(ValueError, 'disagree with saved test outputs'):
+                self.campaign.verified_precision(run, 1, classes, 'smoke')
 
 if __name__=='__main__': unittest.main()
