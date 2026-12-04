@@ -145,7 +145,14 @@ def report():
     print(status.to_string(index=False))
     out=sweep/mode;out.mkdir(parents=True,exist_ok=True)
     status.to_csv(out/'run_status.csv',index=False)
+    measured_counts = set(records['class_count']) if not records.empty else set()
+    for count in set(CLASS_COUNTS) - measured_counts:
+        (out / f'precision_K{count:02d}.png').unlink(missing_ok=True)
     if records.empty:
+        (out / 'all_precision_results.csv').unlink(missing_ok=True)
+        for size in (25, 100):
+            (out / f'admission_alpha95_cal{size}.png').unlink(missing_ok=True)
+            (out / f'class_count_summary_cal{size}.csv').unlink(missing_ok=True)
         print('No measured results yet.');return records,status
     records.to_csv(out/'all_precision_results.csv',index=False)
     for size in (25,100):

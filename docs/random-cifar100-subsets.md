@@ -163,6 +163,10 @@ retain precision, Wilson intervals, coverage and admitted counts. Summary CSVs
 include nonempty-trial counts, and the all-results CSV links each row to its
 source metadata. Do not treat undefined precision as 0 or 100%.
 
+Refreshing the summary removes a generated companion plot when that count
+has no current results. If every trial is missing or failed, the refresh
+keeps the status CSV and removes any previous aggregate CSVs and plots.
+
 These ConvNeXt results use all selected official test images and disjoint image
 indices. Unlike the separately merged ResNet subset analysis, this protocol does
 not exclude exact duplicate pixels across official splits. Do not mix their
