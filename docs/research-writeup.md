@@ -632,6 +632,13 @@ interruptions in the initial sweeps.
 [Live arrival benchmark](pathmnist-batch-fill-latency.md) ·
 [Reconciled data](assets/pathmnist-paper-evidence.json)
 
+A separate shared-host sweep paired periodic arrivals with eight-request
+bursts at the same mean rate. At 750 requests/s and an eight-request batch cap,
+temperature routing beat standard-only p95 in three of three burst repeats
+and zero of three periodic repeats. Compact-only remained faster in all
+three burst repeats. Wide repeat-to-repeat timing variation limits attribution
+to the arrival profile. [Bursty arrival benchmark](pathmnist-batch-fill-latency.md#bursty-arrivals)
+
 ### 3.9 Full-label CIFAR corruption and SVHN far-OOD
 
 Both seed-42 backbones were evaluated on every CIFAR-100-C slice with

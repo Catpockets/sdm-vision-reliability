@@ -14,6 +14,14 @@ import torch
 from benchmark_pathmnist_live import MODES, prepare
 
 SCHEDULE_SEED = 7801
+BURST_PEAK_MULTIPLIER = 4
+
+
+def arrival_offsets(count, rate, burst_size):
+    """Schedule one-by-one arrivals with the requested mean rate over each cycle."""
+    cycles, positions = np.divmod(np.arange(count), burst_size)
+    cycle_position = cycles * burst_size + positions / BURST_PEAK_MULTIPLIER
+    return np.rint(cycle_position * (1e9 / rate)).astype(np.int64)
 
 
 def collect_batch(queue, first, cap, wait_ns, clock=perf_counter_ns):
@@ -88,9 +96,12 @@ def summarize(rows):
     }
 
 
-def run(data, runs, output, device, count, repeats, rates):
+def run(data, runs, output, device, count, repeats, rates, burst_sizes=(1,)):
     if count < 8 or repeats < 1 or not rates or min(rates) <= 0 or len(set(rates)) != len(rates):
         raise ValueError("Expected at least eight patches, positive repeats and distinct positive arrival rates")
+    if (not burst_sizes or len(set(burst_sizes)) != len(burst_sizes)
+            or any(size < 1 or count % size for size in burst_sizes)):
+        raise ValueError("Burst sizes must be distinct positive divisors of the patch count")
     cascade, images, indices, expected, receipt = prepare(data, runs, device, count)
     for size in range(1, 9):
         for mode in MODES:
@@ -99,10 +110,10 @@ def run(data, runs, output, device, count, repeats, rates):
     rng = np.random.default_rng(SCHEDULE_SEED)
     streams, all_rows = [], []
     for repeat in range(1, repeats + 1):
-        plan = [(rate, *entry) for rate in rates for entry in configs]
+        plan = [(rate, burst_size, *entry) for rate in rates for burst_size in burst_sizes for entry in configs]
         for index in rng.permutation(len(plan)):
-            rate, mode, cap, wait_ms = plan[index]
-            offsets = np.rint(np.arange(count) * (1e9 / rate)).astype(np.int64)
+            rate, burst_size, mode, cap, wait_ms = plan[index]
+            offsets = arrival_offsets(count, rate, burst_size)
             wall_start, counter_start = time_ns(), perf_counter_ns()
             rows = play_stream(offsets, cap, wait_ms * 1_000_000,
                                lambda selection: cascade.serve_batch(images[selection], mode))
@@ -115,12 +126,13 @@ def run(data, runs, output, device, count, repeats, rates):
                     raise ValueError(f"Live parity failed for {mode} at held-out patch {indices[pos]} "
                                      f"with cap {cap} and batch size {row['batch_size']}")
                 row["dataset_index"] = int(indices[pos])
-            key = {"repeat": repeat, "rate": rate, "mode": mode, "batch_cap": cap, "wait_ms": wait_ms}
+            key = {"repeat": repeat, "rate": rate, "mode": mode, "batch_cap": cap, "wait_ms": wait_ms,
+                   "burst_size": burst_size}
             stream = {**key, **summarize(rows),
                       "wall_minus_counter_ms": (wall_elapsed - counter_elapsed) / 1e6}
             streams.append(stream)
             all_rows.extend({**key, **row} for row in rows)
-            print(f"{repeat=} {rate=} {mode=} cap={cap} p95={stream['p95_ms']:.2f} ms", flush=True)
+            print(f"{repeat=} {rate=} {burst_size=} {mode=} cap={cap} p95={stream['p95_ms']:.2f} ms", flush=True)
     output.mkdir(parents=True, exist_ok=False)
     with (output / "requests.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(all_rows[0]), lineterminator="\n")
@@ -128,6 +140,7 @@ def run(data, runs, output, device, count, repeats, rates):
         writer.writerows(all_rows)
     del receipt["warmup_per_mode"]
     receipt.update(rates=rates, repeats=repeats, schedule_seed=SCHEDULE_SEED,
+                   burst_sizes=burst_sizes, burst_peak_multiplier=BURST_PEAK_MULTIPLIER,
                    warmup_per_mode="one batch of each size from 1 to 8", streams=streams)
     (output / "summary.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
@@ -141,8 +154,11 @@ def main():
     parser.add_argument("--patches", type=int, default=256)
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--rates", type=int, nargs="+", default=[60, 240, 750])
+    parser.add_argument("--burst-sizes", type=int, nargs="+", default=[1],
+                        help="Requests per cycle (1 is periodic; larger sizes arrive at 4× the mean within a burst).")
     args = parser.parse_args()
-    run(args.data, args.runs, args.output, torch.device(args.device), args.patches, args.repeats, args.rates)
+    run(args.data, args.runs, args.output, torch.device(args.device), args.patches,
+        args.repeats, args.rates, args.burst_sizes)
 
 
 if __name__ == "__main__":
