@@ -84,7 +84,7 @@ Choose **Restart Kernel and Run All Cells**. For a small pipeline check, start J
 ''')
     text = ''.join(cells['7c87267e']['source'])
     text = text.replace('import time\n', 'import time\nimport sys\n')
-    text = text.replace('RUN_MODE =', f'''REPO_ROOT = next(
+    text = text.replace('DOWNLOAD = os.environ.get("SDM_DOWNLOAD", "1") == "1"\nRUN_MODE =', f'''REPO_ROOT = next(
     path for path in (Path.cwd(), *Path.cwd().parents)
     if (path / "notebooks" / "benchmark_datasets.py").is_file()
 )
@@ -104,8 +104,11 @@ RUN_DIR = RUN_ROOT / DATASET_KEY / MODEL_NAME / f"seed_{SEED}" / EXPERIMENT_NAME
 ''' + text[end:]
     text = text.replace('MAX_EXPORT_BATCHES = 2 if SMOKE else None', 'MAX_EXPORT_BATCHES = None  # Smoke uses explicit balanced subsets, not an ordered prefix.')
     text = text.replace('BATCH_SIZE = 8 if SMOKE else 128', 'BATCH_SIZE = 8 if SMOKE else int(os.environ.get("SDM_BATCH_SIZE", "128"))')
-    text = text.replace('EPOCHS = 1 if SMOKE else 20', 'EPOCHS = 1 if SMOKE else int(os.environ.get("SDM_EPOCHS", "20"))\nif BATCH_SIZE < 1 or EPOCHS < 1:\n    raise ValueError("Batch size and epochs must be positive.")')
+    text = text.replace('EPOCHS = 1 if SMOKE else 20', 'EPOCHS = int(os.environ.get("SDM_SMOKE_EPOCHS", "1") if SMOKE else os.environ.get("SDM_EPOCHS", "20"))\nif BATCH_SIZE < 1 or EPOCHS < 1:\n    raise ValueError("Batch size and epochs must be positive.")')
     text = text.replace('NUM_WORKERS = 0 if platform.system()', 'NUM_WORKERS = 0 if SMOKE or platform.system()')
+    text = text.replace('if torch.cuda.is_available():', '''if (device_override := globals().get("required_device")) is not None:
+    DEVICE = torch.device(device_override)
+elif torch.cuda.is_available():''')
     text = text.replace('    "run_mode": RUN_MODE,', '    "dataset": DATASET_KEY,\n    "number_of_classes": NUM_CLASSES,\n    "source_notebook": "04_cifar100_sdm_calibration_comparison.ipynb",\n    "protocol_issue": 28,\n    "run_mode": RUN_MODE,')
     text = text.replace('    "calibration_images_per_class": [25, 100],', '    "calibration_images_per_class": [1, 2] if SMOKE else [25, 100],\n    "validation_images_per_class": 1 if SMOKE else 25,\n    "preprocessing_version": "dataset_specific_v1",')
     put('7c87267e', text)
@@ -171,16 +174,11 @@ fig.suptitle(f"{SPEC.title}: class-labelled evaluation inputs (ten sampled class
 fig.savefig(RUN_DIR / "dataset_gallery.png", dpi=160)
 plt.show()
 ''')
-    replace('1e00ebcf', 'convnext_tiny(weights=weights)', 'convnext_tiny(weights=weights if DOWNLOAD else None)')
-    # Download-disabled runs must still start from the exact pretrained weights.
-    replace('1e00ebcf', 'model.classifier[2] =', '''if not DOWNLOAD:
-    cached_weights = Path(torch.hub.get_dir()) / "checkpoints" / Path(weights.url).name
-    if not cached_weights.is_file():
-        raise FileNotFoundError(f"Pretrained weights unavailable offline: {cached_weights}")
-    model.load_state_dict(torch.load(cached_weights, map_location="cpu", weights_only=True))
-model.classifier[2] =''')
     replace('1e00ebcf', 'in_features, 100)', 'in_features, NUM_CLASSES)')
     replace('1e00ebcf', 'logits.topk(5, dim=1)', 'logits.topk(min(5, NUM_CLASSES), dim=1)')
+    replace('1e00ebcf', '    # Recover the final best artifact', '''        if (on_epoch_saved := globals().get("on_epoch_saved")) is not None:
+            on_epoch_saved(epoch, EPOCHS)
+    # Recover the final best artifact''')
     replace('463f20b7', '''# The enlarged loader is ordered class-by-class, 100 examples per class in a full run.
 if SMOKE:
     standard_mask = np.arange(len(calibration_all["targets"])) < min(len(calibration_all["targets"]), BATCH_SIZE)
