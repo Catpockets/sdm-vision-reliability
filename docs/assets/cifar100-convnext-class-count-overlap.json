@@ -1,0 +1,107 @@
+{
+  "protocol": "nested_class_count_v1",
+  "source_sha256": {
+    "train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+    "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864"
+  },
+  "trials_examined": 30,
+  "development_test_matches": [
+    {
+      "development_index": 15597,
+      "test_index": 9524,
+      "development_class": 1,
+      "test_class": 1,
+      "development_role": "validation"
+    },
+    {
+      "development_index": 21619,
+      "test_index": 3932,
+      "development_class": 1,
+      "test_class": 1,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 24083,
+      "test_index": 1100,
+      "development_class": 55,
+      "test_class": 72,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 25390,
+      "test_index": 5564,
+      "development_class": 35,
+      "test_class": 2,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 28189,
+      "test_index": 3499,
+      "development_class": 1,
+      "test_class": 1,
+      "development_role": "enlarged_calibration_only"
+    },
+    {
+      "development_index": 28538,
+      "test_index": 2615,
+      "development_class": 72,
+      "test_class": 55,
+      "development_role": "validation"
+    },
+    {
+      "development_index": 29363,
+      "test_index": 4716,
+      "development_class": 1,
+      "test_class": 1,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 30697,
+      "test_index": 2996,
+      "development_class": 35,
+      "test_class": 2,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 32205,
+      "test_index": 1357,
+      "development_class": 52,
+      "test_class": 96,
+      "development_role": "training_reference"
+    },
+    {
+      "development_index": 37654,
+      "test_index": 6526,
+      "development_class": 55,
+      "test_class": 72,
+      "development_role": "training_reference"
+    }
+  ],
+  "affected_trials": [
+    {
+      "class_count": 25,
+      "trial": 1,
+      "test_examples": 2500,
+      "test_indices_with_development_copy": [
+        1357
+      ]
+    },
+    {
+      "class_count": 25,
+      "trial": 2,
+      "test_examples": 2500,
+      "test_indices_with_development_copy": [
+        1357
+      ]
+    },
+    {
+      "class_count": 25,
+      "trial": 4,
+      "test_examples": 2500,
+      "test_indices_with_development_copy": [
+        2996,
+        5564
+      ]
+    }
+  ]
+}
