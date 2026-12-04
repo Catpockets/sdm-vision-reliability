@@ -100,6 +100,28 @@ host and use PyTorch 2.14.1, while the earlier controlled run above used
 PyTorch 2.15.0. [Per-stream summaries](assets/pathmnist/burst-fill-mps.json),
 [request timings](assets/pathmnist/burst-fill-mps.csv.gz)
 
+### Requests completed by a deadline
+
+At 750 requests/s with eight-request bursts and an eight-request batch cap,
+the counts below give completions within 100 ms of the **scheduled** arrival.
+Each stream contains 128 requests. Measuring from the schedule includes producer
+delay as well as time in the queue and inference.
+
+| Repeat | Compact only | Standard only | SDM cascade | Temperature cascade |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 128 | 0 | 16 | 40 |
+| 2 | 40 | 0 | 0 | 0 |
+| 3 | 48 | 0 | 56 | 16 |
+
+In repeat 3, temperature had lower p95 than SDM, and SDM completed 40 more
+requests within 100 ms. In repeat 2, temperature beat standard-only on p95
+and both completed zero requests by the deadline. These are illustrative
+deadlines on the measured streams. The checkpoint-free evidence collector
+reconciles p95 with the raw timestamps and reports per-stream completion counts
+at both 50 and 100 ms. [Reconciled evidence](assets/pathmnist-paper-evidence.json)
+
+### Burst protocol and reproduction
+
 The follow-up interleaves periodic streams and bursts of eight requests at
 each mean arrival rate. Both profiles submit requests one at a time. Within
 a burst the arrival rate is four times the mean, with a quiet interval before
