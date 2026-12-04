@@ -1,0 +1,5580 @@
+{
+  "checkpoint_sha256": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+  "metric_source_sha256": "2c306eaf6677e7c48d40b7cdc1340138f2864f9d5a59acf1195c8aed58b1e5d2",
+  "calibration_artifacts_sha256": {
+    "best_checkpoint.pt": "74ce62db2a55f5356e8d39009984634973ca18617815a9f07adea9de24eb744a",
+    "split_indices.npz": "2f64b2c021b9c5dbb606a7f65c893676a44fa67f239fca5175d5fb190bb64254",
+    "reference_outputs.npz": "f49c6efe960273e33467234187a4c1671ce267c14a2b1957dcddf766fec6fb36",
+    "calibration_enlarged_outputs.npz": "6833c36254971fd6077f8d50bc770b9dc07a86da1c0c9907f752baa72083d88f"
+  },
+  "verified_grid_sha256": "5c452d6f39b4856a972b3fddd922612f93cc088122740504feded83b9a00c600",
+  "minimum_class_calibration_support": 20,
+  "rules": {
+    "standard_25": {
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "q_prime_min": 3.658520221710205,
+          "score_min": 0.9769243597984314,
+          "calibration_support": 22
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "q_prime_min": 205.67144775390625,
+          "score_min": 0.9937880635261536,
+          "calibration_support": 20
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "q_prime_min": 3.227886438369751,
+          "score_min": 0.9681931138038635,
+          "calibration_support": 20
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "q_prime_min": 3.715172290802002,
+          "score_min": 0.9708046913146973,
+          "calibration_support": 20
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "calibration_temperature_matches": [
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 19
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 29
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 29
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 22
+        },
+        {
+          "threshold": 0.9630023656504564,
+          "sdm_admitted": 21,
+          "temperature_admitted": 21,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 29
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": 0.9648179931534125,
+          "sdm_admitted": 19,
+          "temperature_admitted": 19,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 17
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 33
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": 0.9606585870597686,
+          "sdm_admitted": 20,
+          "temperature_admitted": 20,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 18
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 30
+        },
+        {
+          "threshold": 0.9623010823472672,
+          "sdm_admitted": 19,
+          "temperature_admitted": 19,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 20
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 22
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 30
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 22
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 20
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 22
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 21
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 23
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 22
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 27
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 28
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 26
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 20
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 24
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 25
+        }
+      ],
+      "calibration_local": {
+        "admitted": 79,
+        "correct_admitted": 78
+      }
+    },
+    "enlarged_100": {
+      "gates": [
+        {
+          "q_prime_min": 214.99124145507812,
+          "score_min": 0.9549502730369568,
+          "calibration_support": 69
+        },
+        {
+          "q_prime_min": 197.333984375,
+          "score_min": 0.991499125957489,
+          "calibration_support": 74
+        },
+        {
+          "q_prime_min": 209.82652282714844,
+          "score_min": 0.9679991602897644,
+          "calibration_support": 24
+        },
+        {
+          "q_prime_min": 199.29742431640625,
+          "score_min": 0.9543702602386475,
+          "calibration_support": 29
+        },
+        {
+          "q_prime_min": 156.57785034179688,
+          "score_min": 0.9715931415557861,
+          "calibration_support": 24
+        },
+        {
+          "q_prime_min": 228.28237915039062,
+          "score_min": 0.9524447917938232,
+          "calibration_support": 44
+        },
+        {
+          "q_prime_min": 95.76753234863281,
+          "score_min": 0.9632554054260254,
+          "calibration_support": 65
+        },
+        {
+          "q_prime_min": 185.88516235351562,
+          "score_min": 0.9754829406738281,
+          "calibration_support": 48
+        },
+        {
+          "q_prime_min": 30.82390785217285,
+          "score_min": 0.9656279683113098,
+          "calibration_support": 82
+        },
+        {
+          "q_prime_min": 235.0,
+          "score_min": 0.9559584259986877,
+          "calibration_support": 75
+        },
+        null,
+        null,
+        {
+          "q_prime_min": 185.338134765625,
+          "score_min": 0.9594515562057495,
+          "calibration_support": 44
+        },
+        {
+          "q_prime_min": 242.05088806152344,
+          "score_min": 0.9887364506721497,
+          "calibration_support": 57
+        },
+        {
+          "q_prime_min": 183.44100952148438,
+          "score_min": 0.9644505977630615,
+          "calibration_support": 56
+        },
+        {
+          "q_prime_min": 161.4123077392578,
+          "score_min": 0.971796452999115,
+          "calibration_support": 68
+        },
+        {
+          "q_prime_min": 250.82408142089844,
+          "score_min": 0.9869449734687805,
+          "calibration_support": 46
+        },
+        {
+          "q_prime_min": 243.13888549804688,
+          "score_min": 0.972913384437561,
+          "calibration_support": 56
+        },
+        {
+          "q_prime_min": 232.0,
+          "score_min": 0.9746989607810974,
+          "calibration_support": 32
+        },
+        {
+          "q_prime_min": 242.53233337402344,
+          "score_min": 0.9671991467475891,
+          "calibration_support": 38
+        },
+        {
+          "q_prime_min": 42.1627082824707,
+          "score_min": 0.965146541595459,
+          "calibration_support": 81
+        },
+        {
+          "q_prime_min": 168.98817443847656,
+          "score_min": 0.9715459942817688,
+          "calibration_support": 71
+        },
+        {
+          "q_prime_min": 224.49838256835938,
+          "score_min": 0.978438138961792,
+          "calibration_support": 58
+        },
+        null,
+        {
+          "q_prime_min": 171.316162109375,
+          "score_min": 0.9571781754493713,
+          "calibration_support": 73
+        },
+        null,
+        {
+          "q_prime_min": 138.53961181640625,
+          "score_min": 0.9917450547218323,
+          "calibration_support": 42
+        },
+        {
+          "q_prime_min": 239.4624481201172,
+          "score_min": 0.9818022847175598,
+          "calibration_support": 28
+        },
+        {
+          "q_prime_min": 196.03663635253906,
+          "score_min": 0.9638558626174927,
+          "calibration_support": 60
+        },
+        {
+          "q_prime_min": 40.03974914550781,
+          "score_min": 0.9669979810714722,
+          "calibration_support": 51
+        },
+        {
+          "q_prime_min": 207.9878387451172,
+          "score_min": 0.9650353193283081,
+          "calibration_support": 43
+        },
+        {
+          "q_prime_min": 236.0,
+          "score_min": 0.9569572806358337,
+          "calibration_support": 53
+        },
+        {
+          "q_prime_min": 213.08059692382812,
+          "score_min": 0.95238196849823,
+          "calibration_support": 28
+        },
+        null,
+        {
+          "q_prime_min": 203.46282958984375,
+          "score_min": 0.9856715798377991,
+          "calibration_support": 61
+        },
+        null,
+        {
+          "q_prime_min": 162.40225219726562,
+          "score_min": 0.9572835564613342,
+          "calibration_support": 58
+        },
+        {
+          "q_prime_min": 186.81166076660156,
+          "score_min": 0.9680072069168091,
+          "calibration_support": 40
+        },
+        {
+          "q_prime_min": 214.73426818847656,
+          "score_min": 0.9550638794898987,
+          "calibration_support": 50
+        },
+        {
+          "q_prime_min": 146.59571838378906,
+          "score_min": 0.9559952616691589,
+          "calibration_support": 82
+        },
+        {
+          "q_prime_min": 107.01422119140625,
+          "score_min": 0.9643080234527588,
+          "calibration_support": 48
+        },
+        {
+          "q_prime_min": 163.57839965820312,
+          "score_min": 0.99712735414505,
+          "calibration_support": 76
+        },
+        {
+          "q_prime_min": 161.0387420654297,
+          "score_min": 0.9838482737541199,
+          "calibration_support": 66
+        },
+        {
+          "q_prime_min": 184.75416564941406,
+          "score_min": 0.9668720364570618,
+          "calibration_support": 72
+        },
+        {
+          "q_prime_min": 219.65977478027344,
+          "score_min": 0.9639908671379089,
+          "calibration_support": 21
+        },
+        {
+          "q_prime_min": 230.618896484375,
+          "score_min": 0.9772505164146423,
+          "calibration_support": 30
+        },
+        null,
+        null,
+        {
+          "q_prime_min": 30.730844497680664,
+          "score_min": 0.9724623560905457,
+          "calibration_support": 85
+        },
+        null,
+        {
+          "q_prime_min": 254.8321533203125,
+          "score_min": 0.9615867733955383,
+          "calibration_support": 21
+        },
+        {
+          "q_prime_min": 179.17562866210938,
+          "score_min": 0.9697339534759521,
+          "calibration_support": 47
+        },
+        null,
+        {
+          "q_prime_min": 202.11582946777344,
+          "score_min": 0.9735192656517029,
+          "calibration_support": 68
+        },
+        {
+          "q_prime_min": 223.33802795410156,
+          "score_min": 0.9852685332298279,
+          "calibration_support": 41
+        },
+        null,
+        {
+          "q_prime_min": 215.75265502929688,
+          "score_min": 0.9713463187217712,
+          "calibration_support": 68
+        },
+        {
+          "q_prime_min": 167.92018127441406,
+          "score_min": 0.9708912372589111,
+          "calibration_support": 61
+        },
+        {
+          "q_prime_min": 191.08706665039062,
+          "score_min": 0.9617822170257568,
+          "calibration_support": 82
+        },
+        null,
+        {
+          "q_prime_min": 218.3022918701172,
+          "score_min": 0.9566330313682556,
+          "calibration_support": 33
+        },
+        null,
+        {
+          "q_prime_min": 245.66796875,
+          "score_min": 0.9670835137367249,
+          "calibration_support": 22
+        },
+        {
+          "q_prime_min": 172.9426727294922,
+          "score_min": 0.9727842807769775,
+          "calibration_support": 45
+        },
+        {
+          "q_prime_min": 266.1190490722656,
+          "score_min": 0.9619418382644653,
+          "calibration_support": 32
+        },
+        {
+          "q_prime_min": 166.30332946777344,
+          "score_min": 0.9592568278312683,
+          "calibration_support": 21
+        },
+        {
+          "q_prime_min": 176.27557373046875,
+          "score_min": 0.985752284526825,
+          "calibration_support": 55
+        },
+        null,
+        {
+          "q_prime_min": 49.23447036743164,
+          "score_min": 0.9687906503677368,
+          "calibration_support": 24
+        },
+        {
+          "q_prime_min": 198.3684539794922,
+          "score_min": 0.9508698582649231,
+          "calibration_support": 57
+        },
+        {
+          "q_prime_min": 217.47459411621094,
+          "score_min": 0.9648725986480713,
+          "calibration_support": 38
+        },
+        null,
+        null,
+        {
+          "q_prime_min": 183.96511840820312,
+          "score_min": 0.9684944748878479,
+          "calibration_support": 28
+        },
+        {
+          "q_prime_min": 205.4921875,
+          "score_min": 0.9524839520454407,
+          "calibration_support": 32
+        },
+        {
+          "q_prime_min": 202.43919372558594,
+          "score_min": 0.9637643694877625,
+          "calibration_support": 71
+        },
+        {
+          "q_prime_min": 168.10049438476562,
+          "score_min": 0.9706121683120728,
+          "calibration_support": 50
+        },
+        {
+          "q_prime_min": 230.5023193359375,
+          "score_min": 0.986206591129303,
+          "calibration_support": 46
+        },
+        {
+          "q_prime_min": 249.64710998535156,
+          "score_min": 0.9671129584312439,
+          "calibration_support": 26
+        },
+        {
+          "q_prime_min": 196.8472137451172,
+          "score_min": 0.9780017733573914,
+          "calibration_support": 47
+        },
+        {
+          "q_prime_min": 150.90536499023438,
+          "score_min": 0.9671491980552673,
+          "calibration_support": 41
+        },
+        {
+          "q_prime_min": 204.78250122070312,
+          "score_min": 0.9506463408470154,
+          "calibration_support": 51
+        },
+        {
+          "q_prime_min": 48.87750244140625,
+          "score_min": 0.9650958180427551,
+          "calibration_support": 69
+        },
+        {
+          "q_prime_min": 256.2861633300781,
+          "score_min": 0.9773828387260437,
+          "calibration_support": 35
+        },
+        {
+          "q_prime_min": 259.3976745605469,
+          "score_min": 0.9694998264312744,
+          "calibration_support": 28
+        },
+        {
+          "q_prime_min": 196.59518432617188,
+          "score_min": 0.9764912724494934,
+          "calibration_support": 62
+        },
+        {
+          "q_prime_min": 175.25621032714844,
+          "score_min": 0.9657506942749023,
+          "calibration_support": 66
+        },
+        {
+          "q_prime_min": 242.9102325439453,
+          "score_min": 0.960231602191925,
+          "calibration_support": 51
+        },
+        {
+          "q_prime_min": 80.06477355957031,
+          "score_min": 0.9618993401527405,
+          "calibration_support": 51
+        },
+        {
+          "q_prime_min": 182.4012908935547,
+          "score_min": 0.962935745716095,
+          "calibration_support": 65
+        },
+        {
+          "q_prime_min": 208.11407470703125,
+          "score_min": 0.9679681062698364,
+          "calibration_support": 48
+        },
+        {
+          "q_prime_min": 190.48695373535156,
+          "score_min": 0.9673390984535217,
+          "calibration_support": 48
+        },
+        {
+          "q_prime_min": 240.83905029296875,
+          "score_min": 0.9563404321670532,
+          "calibration_support": 33
+        },
+        {
+          "q_prime_min": 187.66017150878906,
+          "score_min": 0.9600031971931458,
+          "calibration_support": 46
+        },
+        {
+          "q_prime_min": 246.74330139160156,
+          "score_min": 0.9721161723136902,
+          "calibration_support": 64
+        },
+        {
+          "q_prime_min": 200.00836181640625,
+          "score_min": 0.9594255685806274,
+          "calibration_support": 40
+        },
+        null,
+        {
+          "q_prime_min": 216.476318359375,
+          "score_min": 0.9730793833732605,
+          "calibration_support": 44
+        },
+        null,
+        {
+          "q_prime_min": 188.19117736816406,
+          "score_min": 0.9682018160820007,
+          "calibration_support": 49
+        }
+      ],
+      "calibration_temperature_matches": [
+        {
+          "threshold": 0.9602215684064368,
+          "sdm_admitted": 66,
+          "temperature_admitted": 66,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9644710980812783,
+          "sdm_admitted": 71,
+          "temperature_admitted": 71,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.9660425798856849,
+          "sdm_admitted": 24,
+          "temperature_admitted": 24,
+          "predicted_calibration_count": 91
+        },
+        {
+          "threshold": 0.965368476035921,
+          "sdm_admitted": 28,
+          "temperature_admitted": 28,
+          "predicted_calibration_count": 106
+        },
+        {
+          "threshold": 0.9678952770343057,
+          "sdm_admitted": 24,
+          "temperature_admitted": 24,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9659064602987244,
+          "sdm_admitted": 42,
+          "temperature_admitted": 42,
+          "predicted_calibration_count": 103
+        },
+        {
+          "threshold": 0.9641421049331409,
+          "sdm_admitted": 62,
+          "temperature_admitted": 62,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9646733110553667,
+          "sdm_admitted": 46,
+          "temperature_admitted": 46,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.9608688584622949,
+          "sdm_admitted": 78,
+          "temperature_admitted": 78,
+          "predicted_calibration_count": 104
+        },
+        {
+          "threshold": 0.9635572385835366,
+          "sdm_admitted": 72,
+          "temperature_admitted": 72,
+          "predicted_calibration_count": 104
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 88
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 87
+        },
+        {
+          "threshold": 0.9654444284093755,
+          "sdm_admitted": 42,
+          "temperature_admitted": 42,
+          "predicted_calibration_count": 91
+        },
+        {
+          "threshold": 0.9618382043569692,
+          "sdm_admitted": 55,
+          "temperature_admitted": 55,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9619622497169245,
+          "sdm_admitted": 54,
+          "temperature_admitted": 54,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9639635370313029,
+          "sdm_admitted": 65,
+          "temperature_admitted": 65,
+          "predicted_calibration_count": 103
+        },
+        {
+          "threshold": 0.9669196295821801,
+          "sdm_admitted": 44,
+          "temperature_admitted": 44,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9653950564889086,
+          "sdm_admitted": 54,
+          "temperature_admitted": 54,
+          "predicted_calibration_count": 114
+        },
+        {
+          "threshold": 0.9650497103449431,
+          "sdm_admitted": 31,
+          "temperature_admitted": 31,
+          "predicted_calibration_count": 96
+        },
+        {
+          "threshold": 0.9633448636766601,
+          "sdm_admitted": 37,
+          "temperature_admitted": 37,
+          "predicted_calibration_count": 92
+        },
+        {
+          "threshold": 0.9636988984259282,
+          "sdm_admitted": 79,
+          "temperature_admitted": 79,
+          "predicted_calibration_count": 104
+        },
+        {
+          "threshold": 0.9610878436296267,
+          "sdm_admitted": 68,
+          "temperature_admitted": 68,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.9628709568414701,
+          "sdm_admitted": 56,
+          "temperature_admitted": 56,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 93
+        },
+        {
+          "threshold": 0.9626948104383413,
+          "sdm_admitted": 70,
+          "temperature_admitted": 70,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 92
+        },
+        {
+          "threshold": 0.9660768633998336,
+          "sdm_admitted": 40,
+          "temperature_admitted": 40,
+          "predicted_calibration_count": 108
+        },
+        {
+          "threshold": 0.9681455915264201,
+          "sdm_admitted": 27,
+          "temperature_admitted": 27,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": 0.9627240286655044,
+          "sdm_admitted": 58,
+          "temperature_admitted": 58,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9623526128959428,
+          "sdm_admitted": 49,
+          "temperature_admitted": 49,
+          "predicted_calibration_count": 93
+        },
+        {
+          "threshold": 0.9648636196957843,
+          "sdm_admitted": 41,
+          "temperature_admitted": 41,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9650944883473285,
+          "sdm_admitted": 51,
+          "temperature_admitted": 51,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9659548208124212,
+          "sdm_admitted": 27,
+          "temperature_admitted": 27,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 88
+        },
+        {
+          "threshold": 0.9632502825378452,
+          "sdm_admitted": 58,
+          "temperature_admitted": 58,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 113
+        },
+        {
+          "threshold": 0.9632278998716051,
+          "sdm_admitted": 56,
+          "temperature_admitted": 56,
+          "predicted_calibration_count": 110
+        },
+        {
+          "threshold": 0.9675921247577768,
+          "sdm_admitted": 38,
+          "temperature_admitted": 38,
+          "predicted_calibration_count": 107
+        },
+        {
+          "threshold": 0.9696551091047261,
+          "sdm_admitted": 48,
+          "temperature_admitted": 48,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": 0.9614379605103165,
+          "sdm_admitted": 78,
+          "temperature_admitted": 78,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9609539454601117,
+          "sdm_admitted": 47,
+          "temperature_admitted": 47,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": 0.9616561487485858,
+          "sdm_admitted": 75,
+          "temperature_admitted": 75,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9606320143116518,
+          "sdm_admitted": 63,
+          "temperature_admitted": 63,
+          "predicted_calibration_count": 106
+        },
+        {
+          "threshold": 0.9640548812610125,
+          "sdm_admitted": 69,
+          "temperature_admitted": 69,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": 0.968562284428273,
+          "sdm_admitted": 20,
+          "temperature_admitted": 20,
+          "predicted_calibration_count": 87
+        },
+        {
+          "threshold": 0.9667702029025158,
+          "sdm_admitted": 29,
+          "temperature_admitted": 29,
+          "predicted_calibration_count": 96
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 110
+        },
+        {
+          "threshold": 0.9587286103822635,
+          "sdm_admitted": 81,
+          "temperature_admitted": 81,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.970753426749194,
+          "sdm_admitted": 20,
+          "temperature_admitted": 20,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": 0.9614338289899077,
+          "sdm_admitted": 45,
+          "temperature_admitted": 45,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": 0.9641184749438289,
+          "sdm_admitted": 65,
+          "temperature_admitted": 65,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": 0.9664226302980636,
+          "sdm_admitted": 40,
+          "temperature_admitted": 40,
+          "predicted_calibration_count": 96
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 89
+        },
+        {
+          "threshold": 0.9620408467115764,
+          "sdm_admitted": 65,
+          "temperature_admitted": 65,
+          "predicted_calibration_count": 109
+        },
+        {
+          "threshold": 0.9611742332058381,
+          "sdm_admitted": 58,
+          "temperature_admitted": 58,
+          "predicted_calibration_count": 91
+        },
+        {
+          "threshold": 0.9624963492802286,
+          "sdm_admitted": 78,
+          "temperature_admitted": 78,
+          "predicted_calibration_count": 96
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.9674937222934309,
+          "sdm_admitted": 32,
+          "temperature_admitted": 32,
+          "predicted_calibration_count": 106
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": 0.9684415379910206,
+          "sdm_admitted": 21,
+          "temperature_admitted": 21,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9652755685426361,
+          "sdm_admitted": 44,
+          "temperature_admitted": 44,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9664996237687216,
+          "sdm_admitted": 31,
+          "temperature_admitted": 31,
+          "predicted_calibration_count": 92
+        },
+        {
+          "threshold": 0.968980246086271,
+          "sdm_admitted": 20,
+          "temperature_admitted": 20,
+          "predicted_calibration_count": 93
+        },
+        {
+          "threshold": 0.9627912687900153,
+          "sdm_admitted": 53,
+          "temperature_admitted": 53,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 87
+        },
+        {
+          "threshold": 0.9686089249645513,
+          "sdm_admitted": 23,
+          "temperature_admitted": 23,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9641635442467098,
+          "sdm_admitted": 55,
+          "temperature_admitted": 55,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9634620642835396,
+          "sdm_admitted": 37,
+          "temperature_admitted": 37,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9664238701107487,
+          "sdm_admitted": 27,
+          "temperature_admitted": 27,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.966620476306865,
+          "sdm_admitted": 31,
+          "temperature_admitted": 31,
+          "predicted_calibration_count": 110
+        },
+        {
+          "threshold": 0.9602750782997714,
+          "sdm_admitted": 68,
+          "temperature_admitted": 68,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9659666147233338,
+          "sdm_admitted": 48,
+          "temperature_admitted": 48,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": 0.9657750558013954,
+          "sdm_admitted": 44,
+          "temperature_admitted": 44,
+          "predicted_calibration_count": 98
+        },
+        {
+          "threshold": 0.969481667362805,
+          "sdm_admitted": 27,
+          "temperature_admitted": 27,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9653824006542311,
+          "sdm_admitted": 45,
+          "temperature_admitted": 45,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": 0.9646426179931491,
+          "sdm_admitted": 39,
+          "temperature_admitted": 39,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.9642568998196309,
+          "sdm_admitted": 50,
+          "temperature_admitted": 50,
+          "predicted_calibration_count": 103
+        },
+        {
+          "threshold": 0.9603440972425548,
+          "sdm_admitted": 66,
+          "temperature_admitted": 66,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": 0.9675100341205953,
+          "sdm_admitted": 34,
+          "temperature_admitted": 34,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": 0.9699874841920717,
+          "sdm_admitted": 27,
+          "temperature_admitted": 27,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": 0.9632069414215706,
+          "sdm_admitted": 59,
+          "temperature_admitted": 59,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9654852069492775,
+          "sdm_admitted": 63,
+          "temperature_admitted": 63,
+          "predicted_calibration_count": 105
+        },
+        {
+          "threshold": 0.9649765292922725,
+          "sdm_admitted": 49,
+          "temperature_admitted": 49,
+          "predicted_calibration_count": 104
+        },
+        {
+          "threshold": 0.9632012417802338,
+          "sdm_admitted": 50,
+          "temperature_admitted": 50,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.961556905932232,
+          "sdm_admitted": 62,
+          "temperature_admitted": 62,
+          "predicted_calibration_count": 99
+        },
+        {
+          "threshold": 0.9638954350451698,
+          "sdm_admitted": 46,
+          "temperature_admitted": 46,
+          "predicted_calibration_count": 100
+        },
+        {
+          "threshold": 0.969584598979378,
+          "sdm_admitted": 46,
+          "temperature_admitted": 46,
+          "predicted_calibration_count": 108
+        },
+        {
+          "threshold": 0.9690249468225407,
+          "sdm_admitted": 32,
+          "temperature_admitted": 32,
+          "predicted_calibration_count": 111
+        },
+        {
+          "threshold": 0.9632495383874754,
+          "sdm_admitted": 44,
+          "temperature_admitted": 44,
+          "predicted_calibration_count": 107
+        },
+        {
+          "threshold": 0.9647485602400113,
+          "sdm_admitted": 61,
+          "temperature_admitted": 61,
+          "predicted_calibration_count": 101
+        },
+        {
+          "threshold": 0.9680398785247667,
+          "sdm_admitted": 38,
+          "temperature_admitted": 38,
+          "predicted_calibration_count": 97
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 86
+        },
+        {
+          "threshold": 0.9659163382436206,
+          "sdm_admitted": 42,
+          "temperature_admitted": 42,
+          "predicted_calibration_count": 93
+        },
+        {
+          "threshold": null,
+          "sdm_admitted": 0,
+          "temperature_admitted": 0,
+          "predicted_calibration_count": 102
+        },
+        {
+          "threshold": 0.9652956258272729,
+          "sdm_admitted": 48,
+          "temperature_admitted": 48,
+          "predicted_calibration_count": 105
+        }
+      ],
+      "calibration_local": {
+        "admitted": 3956,
+        "correct_admitted": 3941
+      }
+    }
+  },
+  "conditions": {
+    "clean": {
+      "standard_25": {
+        "score_eligible": 274,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8509,
+          "correct_admitted": 8089
+        },
+        "frozen_local_sdm": {
+          "admitted": 274,
+          "correct_admitted": 274
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 301,
+          "correct_admitted": 298
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3900,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8488,
+          "correct_admitted": 8073
+        },
+        "frozen_local_sdm": {
+          "admitted": 3889,
+          "correct_admitted": 3878
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3858,
+          "correct_admitted": 3807
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 51.0,
+          "min_errors": 51,
+          "max_errors": 51
+        }
+      }
+    },
+    "gaussian_noise_s1": {
+      "standard_25": {
+        "score_eligible": 70,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4756,
+          "correct_admitted": 3828
+        },
+        "frozen_local_sdm": {
+          "admitted": 70,
+          "correct_admitted": 70
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 157,
+          "correct_admitted": 155
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 560,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4702,
+          "correct_admitted": 3798
+        },
+        "frozen_local_sdm": {
+          "admitted": 560,
+          "correct_admitted": 558
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1250,
+          "correct_admitted": 1216
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 13.0,
+          "min_errors": 13,
+          "max_errors": 13
+        }
+      }
+    },
+    "gaussian_noise_s2": {
+      "standard_25": {
+        "score_eligible": 19,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3369,
+          "correct_admitted": 1933
+        },
+        "frozen_local_sdm": {
+          "admitted": 19,
+          "correct_admitted": 19
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 81,
+          "correct_admitted": 80
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 169,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3288,
+          "correct_admitted": 1906
+        },
+        "frozen_local_sdm": {
+          "admitted": 169,
+          "correct_admitted": 169
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 576,
+          "correct_admitted": 543
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 8.0,
+          "min_errors": 8,
+          "max_errors": 8
+        }
+      }
+    },
+    "gaussian_noise_s3": {
+      "standard_25": {
+        "score_eligible": 5,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3295,
+          "correct_admitted": 1054
+        },
+        "frozen_local_sdm": {
+          "admitted": 5,
+          "correct_admitted": 5
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 36,
+          "correct_admitted": 34
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 55,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3207,
+          "correct_admitted": 1040
+        },
+        "frozen_local_sdm": {
+          "admitted": 55,
+          "correct_admitted": 55
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 259,
+          "correct_admitted": 241
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 5.0,
+          "min_errors": 5,
+          "max_errors": 5
+        }
+      }
+    },
+    "gaussian_noise_s4": {
+      "standard_25": {
+        "score_eligible": 3,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3424,
+          "correct_admitted": 801
+        },
+        "frozen_local_sdm": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 20,
+          "correct_admitted": 20
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 29,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3357,
+          "correct_admitted": 792
+        },
+        "frozen_local_sdm": {
+          "admitted": 29,
+          "correct_admitted": 29
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 191,
+          "correct_admitted": 182
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      }
+    },
+    "gaussian_noise_s5": {
+      "standard_25": {
+        "score_eligible": 0,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3633,
+          "correct_admitted": 605
+        },
+        "frozen_local_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 20,
+          "correct_admitted": 20
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 14,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3547,
+          "correct_admitted": 599
+        },
+        "frozen_local_sdm": {
+          "admitted": 14,
+          "correct_admitted": 14
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 144,
+          "correct_admitted": 139
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      }
+    },
+    "shot_noise_s1": {
+      "standard_25": {
+        "score_eligible": 110,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6152,
+          "correct_admitted": 5437
+        },
+        "frozen_local_sdm": {
+          "admitted": 110,
+          "correct_admitted": 109
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 198,
+          "correct_admitted": 195
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1090,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6107,
+          "correct_admitted": 5409
+        },
+        "frozen_local_sdm": {
+          "admitted": 1089,
+          "correct_admitted": 1083
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1968,
+          "correct_admitted": 1915
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 28.0,
+          "min_errors": 28,
+          "max_errors": 28
+        }
+      }
+    },
+    "shot_noise_s2": {
+      "standard_25": {
+        "score_eligible": 42,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4483,
+          "correct_admitted": 3611
+        },
+        "frozen_local_sdm": {
+          "admitted": 42,
+          "correct_admitted": 42
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 137,
+          "correct_admitted": 137
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 430,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4425,
+          "correct_admitted": 3584
+        },
+        "frozen_local_sdm": {
+          "admitted": 430,
+          "correct_admitted": 428
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1162,
+          "correct_admitted": 1113
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 22.0,
+          "min_errors": 22,
+          "max_errors": 22
+        }
+      }
+    },
+    "shot_noise_s3": {
+      "standard_25": {
+        "score_eligible": 5,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2828,
+          "correct_admitted": 1574
+        },
+        "frozen_local_sdm": {
+          "admitted": 5,
+          "correct_admitted": 5
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 44,
+          "correct_admitted": 43
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 106,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2776,
+          "correct_admitted": 1560
+        },
+        "frozen_local_sdm": {
+          "admitted": 106,
+          "correct_admitted": 106
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 412,
+          "correct_admitted": 398
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 5.0,
+          "min_errors": 5,
+          "max_errors": 5
+        }
+      }
+    },
+    "shot_noise_s4": {
+      "standard_25": {
+        "score_eligible": 2,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2601,
+          "correct_admitted": 1132
+        },
+        "frozen_local_sdm": {
+          "admitted": 2,
+          "correct_admitted": 2
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 28,
+          "correct_admitted": 26
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 64,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2538,
+          "correct_admitted": 1130
+        },
+        "frozen_local_sdm": {
+          "admitted": 64,
+          "correct_admitted": 64
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 292,
+          "correct_admitted": 273
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      }
+    },
+    "shot_noise_s5": {
+      "standard_25": {
+        "score_eligible": 0,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2636,
+          "correct_admitted": 703
+        },
+        "frozen_local_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 16,
+          "correct_admitted": 15
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 23,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2552,
+          "correct_admitted": 698
+        },
+        "frozen_local_sdm": {
+          "admitted": 23,
+          "correct_admitted": 23
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 169,
+          "correct_admitted": 161
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      }
+    },
+    "impulse_noise_s1": {
+      "standard_25": {
+        "score_eligible": 157,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6828,
+          "correct_admitted": 6221
+        },
+        "frozen_local_sdm": {
+          "admitted": 157,
+          "correct_admitted": 157
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 248,
+          "correct_admitted": 244
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1300,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6789,
+          "correct_admitted": 6197
+        },
+        "frozen_local_sdm": {
+          "admitted": 1299,
+          "correct_admitted": 1296
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2247,
+          "correct_admitted": 2195
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 28.0,
+          "min_errors": 28,
+          "max_errors": 28
+        }
+      }
+    },
+    "impulse_noise_s2": {
+      "standard_25": {
+        "score_eligible": 85,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5321,
+          "correct_admitted": 4552
+        },
+        "frozen_local_sdm": {
+          "admitted": 85,
+          "correct_admitted": 85
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 191,
+          "correct_admitted": 187
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 531,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5262,
+          "correct_admitted": 4522
+        },
+        "frozen_local_sdm": {
+          "admitted": 531,
+          "correct_admitted": 528
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1386,
+          "correct_admitted": 1349
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 14.0,
+          "min_errors": 14,
+          "max_errors": 14
+        }
+      }
+    },
+    "impulse_noise_s3": {
+      "standard_25": {
+        "score_eligible": 51,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4214,
+          "correct_admitted": 3400
+        },
+        "frozen_local_sdm": {
+          "admitted": 51,
+          "correct_admitted": 51
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 153,
+          "correct_admitted": 148
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 279,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4174,
+          "correct_admitted": 3379
+        },
+        "frozen_local_sdm": {
+          "admitted": 279,
+          "correct_admitted": 277
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1012,
+          "correct_admitted": 965
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 12.0,
+          "min_errors": 12,
+          "max_errors": 12
+        }
+      }
+    },
+    "impulse_noise_s4": {
+      "standard_25": {
+        "score_eligible": 16,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2882,
+          "correct_admitted": 1944
+        },
+        "frozen_local_sdm": {
+          "admitted": 16,
+          "correct_admitted": 16
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 78,
+          "correct_admitted": 77
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 85,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2835,
+          "correct_admitted": 1925
+        },
+        "frozen_local_sdm": {
+          "admitted": 85,
+          "correct_admitted": 84
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 485,
+          "correct_admitted": 453
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      }
+    },
+    "impulse_noise_s5": {
+      "standard_25": {
+        "score_eligible": 1,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2114,
+          "correct_admitted": 1081
+        },
+        "frozen_local_sdm": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 35,
+          "correct_admitted": 35
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 24,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2068,
+          "correct_admitted": 1070
+        },
+        "frozen_local_sdm": {
+          "admitted": 24,
+          "correct_admitted": 24
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 258,
+          "correct_admitted": 231
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      }
+    },
+    "defocus_blur_s1": {
+      "standard_25": {
+        "score_eligible": 270,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8481,
+          "correct_admitted": 8055
+        },
+        "frozen_local_sdm": {
+          "admitted": 270,
+          "correct_admitted": 270
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 301,
+          "correct_admitted": 297
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3852,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8461,
+          "correct_admitted": 8042
+        },
+        "frozen_local_sdm": {
+          "admitted": 3843,
+          "correct_admitted": 3832
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3846,
+          "correct_admitted": 3796
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 48.0,
+          "min_errors": 48,
+          "max_errors": 48
+        }
+      }
+    },
+    "defocus_blur_s2": {
+      "standard_25": {
+        "score_eligible": 255,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8325,
+          "correct_admitted": 7870
+        },
+        "frozen_local_sdm": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 302,
+          "correct_admitted": 299
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3581,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8304,
+          "correct_admitted": 7860
+        },
+        "frozen_local_sdm": {
+          "admitted": 3576,
+          "correct_admitted": 3563
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3710,
+          "correct_admitted": 3658
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 50.0,
+          "min_errors": 50,
+          "max_errors": 50
+        }
+      }
+    },
+    "defocus_blur_s3": {
+      "standard_25": {
+        "score_eligible": 204,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8004,
+          "correct_admitted": 7477
+        },
+        "frozen_local_sdm": {
+          "admitted": 204,
+          "correct_admitted": 204
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 296,
+          "correct_admitted": 292
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3014,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7976,
+          "correct_admitted": 7458
+        },
+        "frozen_local_sdm": {
+          "admitted": 3009,
+          "correct_admitted": 2994
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3480,
+          "correct_admitted": 3415
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 50.0,
+          "min_errors": 50,
+          "max_errors": 50
+        }
+      }
+    },
+    "defocus_blur_s4": {
+      "standard_25": {
+        "score_eligible": 144,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7508,
+          "correct_admitted": 6822
+        },
+        "frozen_local_sdm": {
+          "admitted": 144,
+          "correct_admitted": 144
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 263,
+          "correct_admitted": 260
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2217,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7467,
+          "correct_admitted": 6792
+        },
+        "frozen_local_sdm": {
+          "admitted": 2212,
+          "correct_admitted": 2200
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3063,
+          "correct_admitted": 2988
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 53.0,
+          "min_errors": 53,
+          "max_errors": 53
+        }
+      }
+    },
+    "defocus_blur_s5": {
+      "standard_25": {
+        "score_eligible": 62,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6366,
+          "correct_admitted": 5366
+        },
+        "frozen_local_sdm": {
+          "admitted": 62,
+          "correct_admitted": 62
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 194,
+          "correct_admitted": 187
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1149,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6318,
+          "correct_admitted": 5343
+        },
+        "frozen_local_sdm": {
+          "admitted": 1149,
+          "correct_admitted": 1143
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2234,
+          "correct_admitted": 2124
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 57.0,
+          "min_errors": 57,
+          "max_errors": 57
+        }
+      }
+    },
+    "glass_blur_s1": {
+      "standard_25": {
+        "score_eligible": 4,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3795,
+          "correct_admitted": 2121
+        },
+        "frozen_local_sdm": {
+          "admitted": 4,
+          "correct_admitted": 4
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 16,
+          "correct_admitted": 15
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 152,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3735,
+          "correct_admitted": 2098
+        },
+        "frozen_local_sdm": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 544,
+          "correct_admitted": 344
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 63.0,
+          "min_errors": 63,
+          "max_errors": 63
+        }
+      }
+    },
+    "glass_blur_s2": {
+      "standard_25": {
+        "score_eligible": 3,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3719,
+          "correct_admitted": 2122
+        },
+        "frozen_local_sdm": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 25,
+          "correct_admitted": 23
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 151,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3651,
+          "correct_admitted": 2096
+        },
+        "frozen_local_sdm": {
+          "admitted": 151,
+          "correct_admitted": 134
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 533,
+          "correct_admitted": 340
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 69.0,
+          "min_errors": 69,
+          "max_errors": 69
+        }
+      }
+    },
+    "glass_blur_s3": {
+      "standard_25": {
+        "score_eligible": 3,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3926,
+          "correct_admitted": 2383
+        },
+        "frozen_local_sdm": {
+          "admitted": 3,
+          "correct_admitted": 3
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 27,
+          "correct_admitted": 26
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 170,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3857,
+          "correct_admitted": 2351
+        },
+        "frozen_local_sdm": {
+          "admitted": 170,
+          "correct_admitted": 158
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 557,
+          "correct_admitted": 405
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 64.0,
+          "min_errors": 64,
+          "max_errors": 64
+        }
+      }
+    },
+    "glass_blur_s4": {
+      "standard_25": {
+        "score_eligible": 0,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3059,
+          "correct_admitted": 1192
+        },
+        "frozen_local_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 5,
+          "correct_admitted": 5
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 76,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 2995,
+          "correct_admitted": 1177
+        },
+        "frozen_local_sdm": {
+          "admitted": 76,
+          "correct_admitted": 61
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 333,
+          "correct_admitted": 150
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 40.0,
+          "min_errors": 40,
+          "max_errors": 40
+        }
+      }
+    },
+    "glass_blur_s5": {
+      "standard_25": {
+        "score_eligible": 1,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3203,
+          "correct_admitted": 1344
+        },
+        "frozen_local_sdm": {
+          "admitted": 1,
+          "correct_admitted": 1
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 9,
+          "correct_admitted": 8
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 80,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3148,
+          "correct_admitted": 1328
+        },
+        "frozen_local_sdm": {
+          "admitted": 80,
+          "correct_admitted": 70
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 293,
+          "correct_admitted": 171
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 41.0,
+          "min_errors": 41,
+          "max_errors": 41
+        }
+      }
+    },
+    "motion_blur_s1": {
+      "standard_25": {
+        "score_eligible": 211,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8060,
+          "correct_admitted": 7515
+        },
+        "frozen_local_sdm": {
+          "admitted": 211,
+          "correct_admitted": 211
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 284,
+          "correct_admitted": 279
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3058,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8032,
+          "correct_admitted": 7498
+        },
+        "frozen_local_sdm": {
+          "admitted": 3055,
+          "correct_admitted": 3039
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3430,
+          "correct_admitted": 3366
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 56.0,
+          "min_errors": 56,
+          "max_errors": 56
+        }
+      }
+    },
+    "motion_blur_s2": {
+      "standard_25": {
+        "score_eligible": 148,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7564,
+          "correct_admitted": 6908
+        },
+        "frozen_local_sdm": {
+          "admitted": 148,
+          "correct_admitted": 148
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 239,
+          "correct_admitted": 236
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2256,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7537,
+          "correct_admitted": 6892
+        },
+        "frozen_local_sdm": {
+          "admitted": 2256,
+          "correct_admitted": 2243
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2935,
+          "correct_admitted": 2865
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 54.0,
+          "min_errors": 54,
+          "max_errors": 54
+        }
+      }
+    },
+    "motion_blur_s3": {
+      "standard_25": {
+        "score_eligible": 84,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6830,
+          "correct_admitted": 6035
+        },
+        "frozen_local_sdm": {
+          "admitted": 84,
+          "correct_admitted": 83
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 206,
+          "correct_admitted": 199
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 5.0,
+          "min_errors": 5,
+          "max_errors": 5
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1531,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6778,
+          "correct_admitted": 6011
+        },
+        "frozen_local_sdm": {
+          "admitted": 1531,
+          "correct_admitted": 1525
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2421,
+          "correct_admitted": 2337
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 51.0,
+          "min_errors": 51,
+          "max_errors": 51
+        }
+      }
+    },
+    "motion_blur_s4": {
+      "standard_25": {
+        "score_eligible": 83,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6878,
+          "correct_admitted": 6093
+        },
+        "frozen_local_sdm": {
+          "admitted": 83,
+          "correct_admitted": 82
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 203,
+          "correct_admitted": 197
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1515,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6832,
+          "correct_admitted": 6059
+        },
+        "frozen_local_sdm": {
+          "admitted": 1515,
+          "correct_admitted": 1512
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2380,
+          "correct_admitted": 2296
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 50.0,
+          "min_errors": 50,
+          "max_errors": 50
+        }
+      }
+    },
+    "motion_blur_s5": {
+      "standard_25": {
+        "score_eligible": 50,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6104,
+          "correct_admitted": 5145
+        },
+        "frozen_local_sdm": {
+          "admitted": 50,
+          "correct_admitted": 50
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 156,
+          "correct_admitted": 152
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 955,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6060,
+          "correct_admitted": 5120
+        },
+        "frozen_local_sdm": {
+          "admitted": 954,
+          "correct_admitted": 951
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1888,
+          "correct_admitted": 1791
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 48.0,
+          "min_errors": 48,
+          "max_errors": 48
+        }
+      }
+    },
+    "zoom_blur_s1": {
+      "standard_25": {
+        "score_eligible": 186,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7911,
+          "correct_admitted": 7385
+        },
+        "frozen_local_sdm": {
+          "admitted": 186,
+          "correct_admitted": 186
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 274,
+          "correct_admitted": 272
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2835,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7875,
+          "correct_admitted": 7359
+        },
+        "frozen_local_sdm": {
+          "admitted": 2829,
+          "correct_admitted": 2816
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3247,
+          "correct_admitted": 3186
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 54.0,
+          "min_errors": 54,
+          "max_errors": 54
+        }
+      }
+    },
+    "zoom_blur_s2": {
+      "standard_25": {
+        "score_eligible": 165,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7862,
+          "correct_admitted": 7259
+        },
+        "frozen_local_sdm": {
+          "admitted": 165,
+          "correct_admitted": 165
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 274,
+          "correct_admitted": 271
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2653,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7839,
+          "correct_admitted": 7248
+        },
+        "frozen_local_sdm": {
+          "admitted": 2648,
+          "correct_admitted": 2635
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3274,
+          "correct_admitted": 3214
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 51.0,
+          "min_errors": 51,
+          "max_errors": 51
+        }
+      }
+    },
+    "zoom_blur_s3": {
+      "standard_25": {
+        "score_eligible": 142,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7596,
+          "correct_admitted": 6933
+        },
+        "frozen_local_sdm": {
+          "admitted": 142,
+          "correct_admitted": 142
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 262,
+          "correct_admitted": 259
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2258,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7561,
+          "correct_admitted": 6905
+        },
+        "frozen_local_sdm": {
+          "admitted": 2256,
+          "correct_admitted": 2244
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3051,
+          "correct_admitted": 2978
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 56.0,
+          "min_errors": 56,
+          "max_errors": 56
+        }
+      }
+    },
+    "zoom_blur_s4": {
+      "standard_25": {
+        "score_eligible": 123,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7360,
+          "correct_admitted": 6622
+        },
+        "frozen_local_sdm": {
+          "admitted": 123,
+          "correct_admitted": 123
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 239,
+          "correct_admitted": 236
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1958,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7321,
+          "correct_admitted": 6599
+        },
+        "frozen_local_sdm": {
+          "admitted": 1956,
+          "correct_admitted": 1944
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2893,
+          "correct_admitted": 2800
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 62.0,
+          "min_errors": 62,
+          "max_errors": 62
+        }
+      }
+    },
+    "zoom_blur_s5": {
+      "standard_25": {
+        "score_eligible": 81,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6853,
+          "correct_admitted": 5994
+        },
+        "frozen_local_sdm": {
+          "admitted": 81,
+          "correct_admitted": 81
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 209,
+          "correct_admitted": 205
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1485,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6811,
+          "correct_admitted": 5968
+        },
+        "frozen_local_sdm": {
+          "admitted": 1485,
+          "correct_admitted": 1472
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2503,
+          "correct_admitted": 2378
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 84.0,
+          "min_errors": 84,
+          "max_errors": 84
+        }
+      }
+    },
+    "snow_s1": {
+      "standard_25": {
+        "score_eligible": 232,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7804,
+          "correct_admitted": 7297
+        },
+        "frozen_local_sdm": {
+          "admitted": 232,
+          "correct_admitted": 232
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 282,
+          "correct_admitted": 280
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2628,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7771,
+          "correct_admitted": 7278
+        },
+        "frozen_local_sdm": {
+          "admitted": 2625,
+          "correct_admitted": 2617
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3136,
+          "correct_admitted": 3076
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 50.0,
+          "min_errors": 50,
+          "max_errors": 50
+        }
+      }
+    },
+    "snow_s2": {
+      "standard_25": {
+        "score_eligible": 168,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6926,
+          "correct_admitted": 6162
+        },
+        "frozen_local_sdm": {
+          "admitted": 168,
+          "correct_admitted": 168
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 238,
+          "correct_admitted": 236
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1638,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6875,
+          "correct_admitted": 6134
+        },
+        "frozen_local_sdm": {
+          "admitted": 1637,
+          "correct_admitted": 1634
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2455,
+          "correct_admitted": 2369
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 58.0,
+          "min_errors": 58,
+          "max_errors": 58
+        }
+      }
+    },
+    "snow_s3": {
+      "standard_25": {
+        "score_eligible": 187,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7117,
+          "correct_admitted": 6416
+        },
+        "frozen_local_sdm": {
+          "admitted": 187,
+          "correct_admitted": 187
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 256,
+          "correct_admitted": 250
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1871,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7076,
+          "correct_admitted": 6383
+        },
+        "frozen_local_sdm": {
+          "admitted": 1869,
+          "correct_admitted": 1862
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2576,
+          "correct_admitted": 2492
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 66.0,
+          "min_errors": 66,
+          "max_errors": 66
+        }
+      }
+    },
+    "snow_s4": {
+      "standard_25": {
+        "score_eligible": 168,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6844,
+          "correct_admitted": 6062
+        },
+        "frozen_local_sdm": {
+          "admitted": 168,
+          "correct_admitted": 168
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 238,
+          "correct_admitted": 237
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1734,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6793,
+          "correct_admitted": 6028
+        },
+        "frozen_local_sdm": {
+          "admitted": 1732,
+          "correct_admitted": 1724
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2455,
+          "correct_admitted": 2382
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 47.0,
+          "min_errors": 47,
+          "max_errors": 47
+        }
+      }
+    },
+    "snow_s5": {
+      "standard_25": {
+        "score_eligible": 145,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6436,
+          "correct_admitted": 5585
+        },
+        "frozen_local_sdm": {
+          "admitted": 145,
+          "correct_admitted": 145
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 206,
+          "correct_admitted": 203
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1359,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6391,
+          "correct_admitted": 5559
+        },
+        "frozen_local_sdm": {
+          "admitted": 1357,
+          "correct_admitted": 1350
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2085,
+          "correct_admitted": 1991
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 61.0,
+          "min_errors": 61,
+          "max_errors": 61
+        }
+      }
+    },
+    "frost_s1": {
+      "standard_25": {
+        "score_eligible": 237,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7987,
+          "correct_admitted": 7465
+        },
+        "frozen_local_sdm": {
+          "admitted": 237,
+          "correct_admitted": 237
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 273,
+          "correct_admitted": 271
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2889,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7954,
+          "correct_admitted": 7440
+        },
+        "frozen_local_sdm": {
+          "admitted": 2885,
+          "correct_admitted": 2874
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3161,
+          "correct_admitted": 3113
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 41.0,
+          "min_errors": 41,
+          "max_errors": 41
+        }
+      }
+    },
+    "frost_s2": {
+      "standard_25": {
+        "score_eligible": 204,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7488,
+          "correct_admitted": 6803
+        },
+        "frozen_local_sdm": {
+          "admitted": 204,
+          "correct_admitted": 204
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 256,
+          "correct_admitted": 254
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2234,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7437,
+          "correct_admitted": 6784
+        },
+        "frozen_local_sdm": {
+          "admitted": 2232,
+          "correct_admitted": 2221
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2726,
+          "correct_admitted": 2642
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 64.0,
+          "min_errors": 64,
+          "max_errors": 64
+        }
+      }
+    },
+    "frost_s3": {
+      "standard_25": {
+        "score_eligible": 156,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6734,
+          "correct_admitted": 5863
+        },
+        "frozen_local_sdm": {
+          "admitted": 156,
+          "correct_admitted": 156
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 222,
+          "correct_admitted": 220
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1508,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6677,
+          "correct_admitted": 5829
+        },
+        "frozen_local_sdm": {
+          "admitted": 1506,
+          "correct_admitted": 1492
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2175,
+          "correct_admitted": 2062
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 74.0,
+          "min_errors": 74,
+          "max_errors": 74
+        }
+      }
+    },
+    "frost_s4": {
+      "standard_25": {
+        "score_eligible": 157,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6649,
+          "correct_admitted": 5726
+        },
+        "frozen_local_sdm": {
+          "admitted": 157,
+          "correct_admitted": 157
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 221,
+          "correct_admitted": 219
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1437,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6613,
+          "correct_admitted": 5706
+        },
+        "frozen_local_sdm": {
+          "admitted": 1436,
+          "correct_admitted": 1417
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2143,
+          "correct_admitted": 2019
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 88.0,
+          "min_errors": 88,
+          "max_errors": 88
+        }
+      }
+    },
+    "frost_s5": {
+      "standard_25": {
+        "score_eligible": 121,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6017,
+          "correct_admitted": 4842
+        },
+        "frozen_local_sdm": {
+          "admitted": 121,
+          "correct_admitted": 120
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 172,
+          "correct_admitted": 171
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1038,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5963,
+          "correct_admitted": 4818
+        },
+        "frozen_local_sdm": {
+          "admitted": 1037,
+          "correct_admitted": 1012
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1679,
+          "correct_admitted": 1540
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 85.0,
+          "min_errors": 85,
+          "max_errors": 85
+        }
+      }
+    },
+    "fog_s1": {
+      "standard_25": {
+        "score_eligible": 272,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8468,
+          "correct_admitted": 8036
+        },
+        "frozen_local_sdm": {
+          "admitted": 272,
+          "correct_admitted": 272
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 297,
+          "correct_admitted": 295
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3837,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8448,
+          "correct_admitted": 8025
+        },
+        "frozen_local_sdm": {
+          "admitted": 3824,
+          "correct_admitted": 3814
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3743,
+          "correct_admitted": 3693
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 48.0,
+          "min_errors": 48,
+          "max_errors": 48
+        }
+      }
+    },
+    "fog_s2": {
+      "standard_25": {
+        "score_eligible": 255,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8331,
+          "correct_admitted": 7899
+        },
+        "frozen_local_sdm": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 292,
+          "correct_admitted": 291
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3529,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8302,
+          "correct_admitted": 7876
+        },
+        "frozen_local_sdm": {
+          "admitted": 3519,
+          "correct_admitted": 3510
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3531,
+          "correct_admitted": 3488
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 39.0,
+          "min_errors": 39,
+          "max_errors": 39
+        }
+      }
+    },
+    "fog_s3": {
+      "standard_25": {
+        "score_eligible": 237,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8099,
+          "correct_admitted": 7615
+        },
+        "frozen_local_sdm": {
+          "admitted": 237,
+          "correct_admitted": 237
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 277,
+          "correct_admitted": 276
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3150,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8064,
+          "correct_admitted": 7593
+        },
+        "frozen_local_sdm": {
+          "admitted": 3144,
+          "correct_admitted": 3135
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3316,
+          "correct_admitted": 3270
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 40.0,
+          "min_errors": 40,
+          "max_errors": 40
+        }
+      }
+    },
+    "fog_s4": {
+      "standard_25": {
+        "score_eligible": 188,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7679,
+          "correct_admitted": 7065
+        },
+        "frozen_local_sdm": {
+          "admitted": 188,
+          "correct_admitted": 188
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 261,
+          "correct_admitted": 260
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2446,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7632,
+          "correct_admitted": 7035
+        },
+        "frozen_local_sdm": {
+          "admitted": 2443,
+          "correct_admitted": 2433
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2883,
+          "correct_admitted": 2825
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 48.0,
+          "min_errors": 48,
+          "max_errors": 48
+        }
+      }
+    },
+    "fog_s5": {
+      "standard_25": {
+        "score_eligible": 107,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6199,
+          "correct_admitted": 5210
+        },
+        "frozen_local_sdm": {
+          "admitted": 107,
+          "correct_admitted": 107
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 190,
+          "correct_admitted": 188
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1189,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6156,
+          "correct_admitted": 5186
+        },
+        "frozen_local_sdm": {
+          "admitted": 1187,
+          "correct_admitted": 1181
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1832,
+          "correct_admitted": 1764
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 39.0,
+          "min_errors": 39,
+          "max_errors": 39
+        }
+      }
+    },
+    "brightness_s1": {
+      "standard_25": {
+        "score_eligible": 274,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8494,
+          "correct_admitted": 8067
+        },
+        "frozen_local_sdm": {
+          "admitted": 274,
+          "correct_admitted": 274
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 299,
+          "correct_admitted": 296
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3895,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8470,
+          "correct_admitted": 8050
+        },
+        "frozen_local_sdm": {
+          "admitted": 3885,
+          "correct_admitted": 3875
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3808,
+          "correct_admitted": 3752
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 52.0,
+          "min_errors": 52,
+          "max_errors": 52
+        }
+      }
+    },
+    "brightness_s2": {
+      "standard_25": {
+        "score_eligible": 266,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8475,
+          "correct_admitted": 8024
+        },
+        "frozen_local_sdm": {
+          "admitted": 266,
+          "correct_admitted": 266
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 290,
+          "correct_admitted": 287
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3765,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8437,
+          "correct_admitted": 7996
+        },
+        "frozen_local_sdm": {
+          "admitted": 3753,
+          "correct_admitted": 3745
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3721,
+          "correct_admitted": 3664
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 56.0,
+          "min_errors": 56,
+          "max_errors": 56
+        }
+      }
+    },
+    "brightness_s3": {
+      "standard_25": {
+        "score_eligible": 254,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8395,
+          "correct_admitted": 7937
+        },
+        "frozen_local_sdm": {
+          "admitted": 254,
+          "correct_admitted": 254
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 282,
+          "correct_admitted": 277
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3568,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8371,
+          "correct_admitted": 7921
+        },
+        "frozen_local_sdm": {
+          "admitted": 3560,
+          "correct_admitted": 3549
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3626,
+          "correct_admitted": 3567
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 54.0,
+          "min_errors": 54,
+          "max_errors": 54
+        }
+      }
+    },
+    "brightness_s4": {
+      "standard_25": {
+        "score_eligible": 238,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8270,
+          "correct_admitted": 7777
+        },
+        "frozen_local_sdm": {
+          "admitted": 238,
+          "correct_admitted": 237
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 266,
+          "correct_admitted": 264
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3340,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8247,
+          "correct_admitted": 7761
+        },
+        "frozen_local_sdm": {
+          "admitted": 3335,
+          "correct_admitted": 3323
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3437,
+          "correct_admitted": 3384
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 55.0,
+          "min_errors": 55,
+          "max_errors": 55
+        }
+      }
+    },
+    "brightness_s5": {
+      "standard_25": {
+        "score_eligible": 193,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7896,
+          "correct_admitted": 7335
+        },
+        "frozen_local_sdm": {
+          "admitted": 193,
+          "correct_admitted": 192
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 224,
+          "correct_admitted": 222
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2746,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7856,
+          "correct_admitted": 7309
+        },
+        "frozen_local_sdm": {
+          "admitted": 2743,
+          "correct_admitted": 2733
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3014,
+          "correct_admitted": 2957
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 54.0,
+          "min_errors": 54,
+          "max_errors": 54
+        }
+      }
+    },
+    "contrast_s1": {
+      "standard_25": {
+        "score_eligible": 272,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8465,
+          "correct_admitted": 8055
+        },
+        "frozen_local_sdm": {
+          "admitted": 272,
+          "correct_admitted": 272
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 292,
+          "correct_admitted": 290
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3843,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8436,
+          "correct_admitted": 8039
+        },
+        "frozen_local_sdm": {
+          "admitted": 3831,
+          "correct_admitted": 3819
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3693,
+          "correct_admitted": 3648
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 48.0,
+          "min_errors": 48,
+          "max_errors": 48
+        }
+      }
+    },
+    "contrast_s2": {
+      "standard_25": {
+        "score_eligible": 255,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8328,
+          "correct_admitted": 7870
+        },
+        "frozen_local_sdm": {
+          "admitted": 255,
+          "correct_admitted": 255
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 281,
+          "correct_admitted": 279
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3522,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8298,
+          "correct_admitted": 7856
+        },
+        "frozen_local_sdm": {
+          "admitted": 3514,
+          "correct_admitted": 3501
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3492,
+          "correct_admitted": 3447
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 50.0,
+          "min_errors": 50,
+          "max_errors": 50
+        }
+      }
+    },
+    "contrast_s3": {
+      "standard_25": {
+        "score_eligible": 235,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8205,
+          "correct_admitted": 7699
+        },
+        "frozen_local_sdm": {
+          "admitted": 235,
+          "correct_admitted": 235
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 271,
+          "correct_admitted": 269
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3226,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8178,
+          "correct_admitted": 7682
+        },
+        "frozen_local_sdm": {
+          "admitted": 3218,
+          "correct_admitted": 3207
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3291,
+          "correct_admitted": 3245
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 46.0,
+          "min_errors": 46,
+          "max_errors": 46
+        }
+      }
+    },
+    "contrast_s4": {
+      "standard_25": {
+        "score_eligible": 213,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7872,
+          "correct_admitted": 7300
+        },
+        "frozen_local_sdm": {
+          "admitted": 213,
+          "correct_admitted": 213
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 269,
+          "correct_admitted": 265
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2725,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7842,
+          "correct_admitted": 7280
+        },
+        "frozen_local_sdm": {
+          "admitted": 2722,
+          "correct_admitted": 2712
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3009,
+          "correct_admitted": 2948
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 56.0,
+          "min_errors": 56,
+          "max_errors": 56
+        }
+      }
+    },
+    "contrast_s5": {
+      "standard_25": {
+        "score_eligible": 132,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6323,
+          "correct_admitted": 5326
+        },
+        "frozen_local_sdm": {
+          "admitted": 132,
+          "correct_admitted": 132
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 200,
+          "correct_admitted": 194
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1318,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6274,
+          "correct_admitted": 5300
+        },
+        "frozen_local_sdm": {
+          "admitted": 1317,
+          "correct_admitted": 1304
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1866,
+          "correct_admitted": 1769
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 67.0,
+          "min_errors": 67,
+          "max_errors": 67
+        }
+      }
+    },
+    "elastic_transform_s1": {
+      "standard_25": {
+        "score_eligible": 216,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8076,
+          "correct_admitted": 7566
+        },
+        "frozen_local_sdm": {
+          "admitted": 216,
+          "correct_admitted": 216
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 282,
+          "correct_admitted": 277
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3022,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8052,
+          "correct_admitted": 7549
+        },
+        "frozen_local_sdm": {
+          "admitted": 3019,
+          "correct_admitted": 3006
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3433,
+          "correct_admitted": 3361
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 61.0,
+          "min_errors": 61,
+          "max_errors": 61
+        }
+      }
+    },
+    "elastic_transform_s2": {
+      "standard_25": {
+        "score_eligible": 207,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8071,
+          "correct_admitted": 7546
+        },
+        "frozen_local_sdm": {
+          "admitted": 207,
+          "correct_admitted": 207
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 277,
+          "correct_admitted": 271
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 4.0,
+          "min_errors": 4,
+          "max_errors": 4
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 3055,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 8045,
+          "correct_admitted": 7527
+        },
+        "frozen_local_sdm": {
+          "admitted": 3051,
+          "correct_admitted": 3040
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3410,
+          "correct_admitted": 3345
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 60.0,
+          "min_errors": 60,
+          "max_errors": 60
+        }
+      }
+    },
+    "elastic_transform_s3": {
+      "standard_25": {
+        "score_eligible": 164,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7722,
+          "correct_admitted": 7124
+        },
+        "frozen_local_sdm": {
+          "admitted": 164,
+          "correct_admitted": 164
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 255,
+          "correct_admitted": 252
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 2.0,
+          "min_errors": 2,
+          "max_errors": 2
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2420,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7688,
+          "correct_admitted": 7104
+        },
+        "frozen_local_sdm": {
+          "admitted": 2416,
+          "correct_admitted": 2409
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3100,
+          "correct_admitted": 3033
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 54.0,
+          "min_errors": 54,
+          "max_errors": 54
+        }
+      }
+    },
+    "elastic_transform_s4": {
+      "standard_25": {
+        "score_eligible": 66,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6470,
+          "correct_admitted": 5654
+        },
+        "frozen_local_sdm": {
+          "admitted": 66,
+          "correct_admitted": 66
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 166,
+          "correct_admitted": 164
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1128,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6428,
+          "correct_admitted": 5622
+        },
+        "frozen_local_sdm": {
+          "admitted": 1127,
+          "correct_admitted": 1122
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1862,
+          "correct_admitted": 1797
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 41.0,
+          "min_errors": 41,
+          "max_errors": 41
+        }
+      }
+    },
+    "elastic_transform_s5": {
+      "standard_25": {
+        "score_eligible": 32,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5067,
+          "correct_admitted": 3965
+        },
+        "frozen_local_sdm": {
+          "admitted": 32,
+          "correct_admitted": 32
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 102,
+          "correct_admitted": 97
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 448,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5012,
+          "correct_admitted": 3938
+        },
+        "frozen_local_sdm": {
+          "admitted": 448,
+          "correct_admitted": 445
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1044,
+          "correct_admitted": 970
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 32.0,
+          "min_errors": 32,
+          "max_errors": 32
+        }
+      }
+    },
+    "pixelate_s1": {
+      "standard_25": {
+        "score_eligible": 226,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7994,
+          "correct_admitted": 7507
+        },
+        "frozen_local_sdm": {
+          "admitted": 226,
+          "correct_admitted": 226
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 265,
+          "correct_admitted": 265
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 2853,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 7965,
+          "correct_admitted": 7493
+        },
+        "frozen_local_sdm": {
+          "admitted": 2848,
+          "correct_admitted": 2837
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 3117,
+          "correct_admitted": 3067
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 38.0,
+          "min_errors": 38,
+          "max_errors": 38
+        }
+      }
+    },
+    "pixelate_s2": {
+      "standard_25": {
+        "score_eligible": 154,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6987,
+          "correct_admitted": 6292
+        },
+        "frozen_local_sdm": {
+          "admitted": 154,
+          "correct_admitted": 154
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 215,
+          "correct_admitted": 215
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1745,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6950,
+          "correct_admitted": 6272
+        },
+        "frozen_local_sdm": {
+          "admitted": 1743,
+          "correct_admitted": 1735
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2276,
+          "correct_admitted": 2215
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 44.0,
+          "min_errors": 44,
+          "max_errors": 44
+        }
+      }
+    },
+    "pixelate_s3": {
+      "standard_25": {
+        "score_eligible": 104,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6311,
+          "correct_admitted": 5470
+        },
+        "frozen_local_sdm": {
+          "admitted": 104,
+          "correct_admitted": 104
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 171,
+          "correct_admitted": 171
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1248,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6268,
+          "correct_admitted": 5450
+        },
+        "frozen_local_sdm": {
+          "admitted": 1248,
+          "correct_admitted": 1239
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1845,
+          "correct_admitted": 1765
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 56.0,
+          "min_errors": 56,
+          "max_errors": 56
+        }
+      }
+    },
+    "pixelate_s4": {
+      "standard_25": {
+        "score_eligible": 36,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4768,
+          "correct_admitted": 3166
+        },
+        "frozen_local_sdm": {
+          "admitted": 36,
+          "correct_admitted": 36
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 103,
+          "correct_admitted": 103
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 505,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4717,
+          "correct_admitted": 3145
+        },
+        "frozen_local_sdm": {
+          "admitted": 505,
+          "correct_admitted": 500
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1071,
+          "correct_admitted": 881
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 88.0,
+          "min_errors": 88,
+          "max_errors": 88
+        }
+      }
+    },
+    "pixelate_s5": {
+      "standard_25": {
+        "score_eligible": 2,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3608,
+          "correct_admitted": 1521
+        },
+        "frozen_local_sdm": {
+          "admitted": 2,
+          "correct_admitted": 2
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 30,
+          "correct_admitted": 30
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 171,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 3556,
+          "correct_admitted": 1509
+        },
+        "frozen_local_sdm": {
+          "admitted": 171,
+          "correct_admitted": 171
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 671,
+          "correct_admitted": 392
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 80.0,
+          "min_errors": 80,
+          "max_errors": 80
+        }
+      }
+    },
+    "jpeg_compression_s1": {
+      "standard_25": {
+        "score_eligible": 133,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6693,
+          "correct_admitted": 5827
+        },
+        "frozen_local_sdm": {
+          "admitted": 133,
+          "correct_admitted": 133
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 218,
+          "correct_admitted": 218
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 0.0,
+          "min_errors": 0,
+          "max_errors": 0
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 1410,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 6656,
+          "correct_admitted": 5811
+        },
+        "frozen_local_sdm": {
+          "admitted": 1410,
+          "correct_admitted": 1403
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 2331,
+          "correct_admitted": 2258
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 46.0,
+          "min_errors": 46,
+          "max_errors": 46
+        }
+      }
+    },
+    "jpeg_compression_s2": {
+      "standard_25": {
+        "score_eligible": 78,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5587,
+          "correct_admitted": 4582
+        },
+        "frozen_local_sdm": {
+          "admitted": 78,
+          "correct_admitted": 78
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 158,
+          "correct_admitted": 155
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 3.0,
+          "min_errors": 3,
+          "max_errors": 3
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 803,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5538,
+          "correct_admitted": 4551
+        },
+        "frozen_local_sdm": {
+          "admitted": 803,
+          "correct_admitted": 798
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1732,
+          "correct_admitted": 1631
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 41.0,
+          "min_errors": 41,
+          "max_errors": 41
+        }
+      }
+    },
+    "jpeg_compression_s3": {
+      "standard_25": {
+        "score_eligible": 67,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5294,
+          "correct_admitted": 4206
+        },
+        "frozen_local_sdm": {
+          "admitted": 67,
+          "correct_admitted": 67
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 140,
+          "correct_admitted": 138
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 661,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 5239,
+          "correct_admitted": 4173
+        },
+        "frozen_local_sdm": {
+          "admitted": 661,
+          "correct_admitted": 657
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1564,
+          "correct_admitted": 1458
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 42.0,
+          "min_errors": 42,
+          "max_errors": 42
+        }
+      }
+    },
+    "jpeg_compression_s4": {
+      "standard_25": {
+        "score_eligible": 53,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4891,
+          "correct_admitted": 3759
+        },
+        "frozen_local_sdm": {
+          "admitted": 53,
+          "correct_admitted": 53
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 131,
+          "correct_admitted": 129
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 501,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4838,
+          "correct_admitted": 3735
+        },
+        "frozen_local_sdm": {
+          "admitted": 501,
+          "correct_admitted": 496
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1400,
+          "correct_admitted": 1276
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 43.0,
+          "min_errors": 43,
+          "max_errors": 43
+        }
+      }
+    },
+    "jpeg_compression_s5": {
+      "standard_25": {
+        "score_eligible": 48,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4353,
+          "correct_admitted": 3170
+        },
+        "frozen_local_sdm": {
+          "admitted": 48,
+          "correct_admitted": 48
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 117,
+          "correct_admitted": 115
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 1.0,
+          "min_errors": 1,
+          "max_errors": 1
+        }
+      },
+      "enlarged_100": {
+        "score_eligible": 391,
+        "frozen_shared_sdm": {
+          "admitted": 0,
+          "correct_admitted": 0
+        },
+        "frozen_global_temperature": {
+          "admitted": 4304,
+          "correct_admitted": 3149
+        },
+        "frozen_local_sdm": {
+          "admitted": 391,
+          "correct_admitted": 389
+        },
+        "frozen_class_matched_temperature": {
+          "admitted": 1197,
+          "correct_admitted": 1077
+        },
+        "retrospective_exact_count_temperature": {
+          "expected_errors": 35.0,
+          "min_errors": 35,
+          "max_errors": 35
+        }
+      }
+    }
+  }
+}

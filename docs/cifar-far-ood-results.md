@@ -31,7 +31,8 @@ frozen SDM gates admitted nothing on either population. The learned
 ResNet SDM gates also admitted nothing, and their ranking AUROC was lower
 than temperature scaling for both label spaces. The two models use
 different ID references and SDM estimators, so these are within-backbone
-comparisons.
+comparisons. A [class-specific follow-up](cifar100-class-specific-svhn.md)
+measures false admissions after recovering nonzero clean CIFAR coverage.
 
 ## Ranking at the same clean coverage
 
