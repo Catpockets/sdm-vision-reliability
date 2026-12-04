@@ -694,6 +694,27 @@ temperature. This comparison measures admission outside the CIFAR-100
 label task on a dataset with related categories.
 [CIFAR-10 overlap-screened report](cifar100-class-specific-cifar10.md)
 
+The frozen 100-label policies can be compared on hypothetical mixtures of
+clean CIFAR-100 and one of the three OOD populations. The table gives the
+largest share of **incoming** OOD requests compatible with 95% precision
+among admitted predictions at the observed component rates.
+
+| Frozen policy | Clean correct / admitted | CIFAR-10 | SVHN | Fashion-MNIST |
+| --- | ---: | ---: | ---: | ---: |
+| Shared SDM | 0 / 0 | — | — | — |
+| Class-specific SDM | 3,878 / 3,889 | 41.07% | 94.02% | 96.50% |
+| Class-matched temperature | 3,807 / 3,858 | 11.64% | 34.66% | 34.79% |
+| Global temperature | 8,073 / 8,488 | 0.23% | 0.27% | 0.44% |
+
+For an OOD share `p`, let `C` and `A` be the clean correct-admission and
+total-admission rates, each per clean request, and `B` be the OOD admission
+rate per OOD request. Mixture precision is `(1−p)C / ((1−p)A + pB)`.
+Each OOD admission counts as an error. Shared SDM admits nothing across these
+populations, leaving its precision undefined. The ceilings use one checkpoint
+and fixed empirical rates, with no minimum coverage requirement. They describe
+the tested populations and carry no deployment guarantee. Reproduce the table
+with `python scripts/audit_cifar_ood_prevalence.py`.
+
 All five class-specific precision misses occurred under glass blur. Of 71
 admitted errors, 66 came from images the backbone classified correctly when
 clean and 67 were predicted as leopard. The 90%-retention logit-margin guard
