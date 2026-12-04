@@ -66,3 +66,53 @@ The timer includes raw-patch preprocessing, actual inference, routing,
 fallback inference, and queueing on the same host. Network and disk I/O are
 outside the timing boundary. Every prediction and fallback decision must
 match the stored batched results before the runner writes its report.
+
+## Bursty arrivals
+
+On the shared Mac, with batches capped at eight and the mean arrival rate at
+750 requests/s, temperature routing beat standard-only p95 in all three burst
+repeats and in zero periodic repeats. Compact-only was faster in all three
+burst repeats. Neither cascade beat both standalone paths in any of the 18
+burst comparisons across rates, batch settings, and repeats. Every cascade
+skipped the same 22 of 128 standard calls in every stream.
+
+Ranges below are the minimum and maximum per-repeat p95 in milliseconds with
+a batch cap of eight. The batch-cap-one runs are in the export.
+
+| Mean arrivals/s | Requests per burst | Compact only | Standard only | SDM cascade | Temperature cascade |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 60 | 1 | 20.22–227.60 | 23.63–82.09 | 38.37–2,317.32 | 32.24–35.91 |
+| 60 | 8 | 18.72–276.28 | 38.57–66.94 | 41.34–230.99 | 36.33–288.10 |
+| 240 | 1 | 18.24–948.37 | 167.95–1,208.80 | 43.05–1,270.69 | 432.43–1,086.72 |
+| 240 | 8 | 15.37–68.00 | 104.80–780.63 | 255.30–658.14 | 446.97–636.63 |
+| 750 | 1 | 66.75–168.29 | 87.88–612.26 | 368.32–1,383.27 | 301.36–1,597.32 |
+| 750 | 8 | 42.01–177.95 | 410.82–920.79 | 722.61–1,540.68 | 278.90–917.81 |
+
+At 240 requests/s, all four paths averaged eight requests per batch in each
+burst repeat. At 750 requests/s, measuring from the scheduled arrival instead
+of submission preserved the temperature-versus-standard result in all six
+cap-eight streams for each path. The smallest temperature win was about
+3 ms. The maximum producer slip was 50.60 ms, and wall-clock and
+performance-counter durations differed by at most 0.067 ms. Concurrent work
+on this host and large differences in service time across repeats limit what
+these results establish about batching alone. These timings describe a loaded
+host and use PyTorch 2.14.1, while the earlier controlled run above used
+PyTorch 2.15.0. [Per-stream summaries](assets/pathmnist/burst-fill-mps.json),
+[request timings](assets/pathmnist/burst-fill-mps.csv.gz)
+
+The follow-up interleaves periodic streams and bursts of eight requests at
+each mean arrival rate. Both profiles submit requests one at a time. Within
+a burst the arrival rate is four times the mean, with a quiet interval before
+the next burst. Each eight-request cycle has the same scheduled duration in
+both profiles. The 8 ms deadline is unchanged, so a burst can fill a batch
+early only if its arrivals and the worker's availability permit it.
+
+```bash
+caffeinate -i python scripts/benchmark_pathmnist_arrivals.py \
+  --data /path/to/pathmnist.npz --runs /path/to/run-root \
+  --device mps --patches 128 --repeats 3 --rates 60 240 750 \
+  --burst-sizes 1 8 --output /path/to/fresh-output
+```
+
+The repeat order is randomized across both profiles, with the same 128
+patches, checkpoint pair and frozen route decisions in every stream.

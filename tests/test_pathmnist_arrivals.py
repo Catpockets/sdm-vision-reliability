@@ -6,10 +6,20 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from benchmark_pathmnist_arrivals import collect_batch, play_stream, summarize
+from benchmark_pathmnist_arrivals import arrival_offsets, collect_batch, play_stream, summarize
 
 
 class PathMNISTArrivalTests(unittest.TestCase):
+    def test_burst_and_periodic_schedules_have_equal_cycle_lengths(self):
+        periodic = arrival_offsets(24, 200, 1)
+        bursts = arrival_offsets(24, 200, 8)
+        np.testing.assert_array_equal(periodic, np.arange(24) * 5_000_000)
+        np.testing.assert_array_equal(bursts[::8], periodic[::8])
+        np.testing.assert_array_equal(np.diff(bursts[:8]), np.full(7, 1_250_000))
+        self.assertEqual(bursts[8] - bursts[7], 31_250_000)
+        np.testing.assert_array_equal(arrival_offsets(128, 750, 1),
+                                      np.rint(np.arange(128) * (1e9 / 750)).astype(np.int64))
+
     def test_expired_batch_drains_queued_work_within_cap(self):
         pending = Queue()
         first = (0, 0, 0)
