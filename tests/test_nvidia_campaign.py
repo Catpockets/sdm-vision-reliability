@@ -10,11 +10,62 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import torch
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from run_dataset_notebook import check_resume
 from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, check_held_out_inputs, main, prepare, run_jobs
 
 
 class NvidiaCampaignTests(unittest.TestCase):
+    def test_resume_check_requires_cuda_and_fresh_output(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory) / 'run'
+            args = SimpleNamespace(dataset='mnist', data_root=None, output_root=root)
+            with patch.object(torch.version, 'cuda', None):
+                with self.assertRaisesRegex(SystemExit, 'needs NVIDIA CUDA'):
+                    check_resume(args)
+            self.assertFalse(root.exists())
+            root.mkdir()
+            with patch.object(torch.version, 'cuda', '12'), patch.object(torch.cuda, 'is_available', return_value=True):
+                with self.assertRaisesRegex(SystemExit, 'Already exists'):
+                    check_resume(args)
+
+    def test_resume_check_requires_restore_log_and_completed_cuda_checkpoint(self):
+        with TemporaryDirectory() as directory:
+            for case in ('skipped_restore', 'cpu_checkpoint', 'verified'):
+                with self.subTest(case=case):
+                    root = Path(directory) / case
+                    args = SimpleNamespace(dataset='mnist', data_root=None, output_root=root)
+
+                    def child(command, *, env, stdout, stderr):
+                        self.assertEqual(env['SDM_SMOKE_EPOCHS'], '2')
+                        self.assertEqual(env['SDM_FORCE_RETRAIN'], '0')
+                        if '--pause-after-epoch' in command:
+                            stdout.write('Paused after durable epoch 1/2\n')
+                        else:
+                            self.assertTrue((root / 'pause.log').exists())
+                            if case != 'skipped_restore':
+                                stdout.write('Resuming after durable epoch 1/2\n')
+                            stdout.write('Epoch 02/2: ...\nCompleted smoke run: ...\n')
+                            run = root / 'mnist' / 'model' / 'seed_42' / 'experiment' / 'smoke'
+                            run.mkdir(parents=True)
+                            device = 'cpu' if case == 'cpu_checkpoint' else 'cuda'
+                            torch.save({'config': {'device': device, 'run_mode': 'smoke'},
+                                        'training_complete': True, 'completed_epochs': 2,
+                                        'history': [{'epoch': 1}, {'epoch': 2}]}, run / 'best_checkpoint.pt')
+                        return SimpleNamespace(returncode=0)
+
+                    with patch.object(torch.version, 'cuda', '12'), patch.object(torch.cuda, 'is_available', return_value=True), \
+                         patch('run_dataset_notebook.subprocess.run', side_effect=child), redirect_stdout(StringIO()) as output:
+                        if case == 'verified':
+                            check_resume(args)
+                            self.assertIn('CUDA checkpoint resume verified for mnist', output.getvalue())
+                        else:
+                            message = 'resume stage failed' if case == 'skipped_restore' else 'Expected a completed two-epoch CUDA'
+                            with self.assertRaisesRegex(SystemExit, message):
+                                check_resume(args)
+
     def test_preflight_checks_svhn_test_archive_and_weight_checksum(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

@@ -37,6 +37,22 @@ python scripts/run_nvidia_campaign.py --data-root /path/to/cache
 Repeat `--dataset` to select a subset. Planning prints readiness to stdout and
 leaves the output directory untouched.
 
+## Verify CUDA checkpoint resume
+
+On the NVIDIA host, run this offline check before starting the full campaign.
+Give it a fresh output directory so an earlier checkpoint cannot satisfy the check.
+
+```bash
+python scripts/run_dataset_notebook.py --dataset mnist --check-cuda-resume \
+  --data-root /path/to/cache --output-root /path/outside/git/mnist-cuda-resume
+```
+
+The first process trains one short epoch and stops after saving both checkpoints.
+A second process restores epoch 1, trains epoch 2 and finishes the smoke evaluation.
+The driver checks both logs and the final checkpoint for a completed two-epoch CUDA
+run. Keep `pause.log`, `resume.log` and the checkpoint from that directory as evidence.
+The smoke uses small subsets and produces no campaign retention decision.
+
 ## Execute and monitor
 
 ```bash
