@@ -103,8 +103,8 @@ def run_count(count, trials=range(1,6), display=print):
     return failed
 
 
-def verified_precision(folder, trial, classes, mode):
-    """Reconcile the precision summary with the saved test population and masks."""
+def verified_precision(folder, trial, classes, mode, *, exclude_test_indices=()):
+    """Reconcile saved results, optionally appending metrics on a screened cohort."""
     import pandas as pd
 
     table = pd.read_csv(folder / 'precision_summary.csv')
@@ -152,6 +152,16 @@ def verified_precision(folder, trial, classes, mode):
         observed = by_method.loc[method, list(expected)].to_numpy(dtype=float)
         if not np.allclose(observed, list(expected.values()), rtol=1e-12, atol=1e-12, equal_nan=True):
             raise ValueError(f'Precision summary disagrees with per-image decisions for {method}: {folder}')
+    if len(exclude_test_indices):
+        keep = ~np.isin(indices, exclude_test_indices)
+        if not np.isin(exclude_test_indices, indices).all() or not keep.any():
+            raise ValueError(f'Screening indices do not define a nonempty saved test cohort: {folder}')
+        screened = pd.DataFrame([
+            {'method': method, **{f'screened_{key}': value for key, value in
+                                  precision_record(labels[keep], predictions[keep], mask[keep]).items()}}
+            for method, mask in masks.items()
+        ])
+        return table.merge(screened, on='method', validate='one_to_one')
     return table
 
 

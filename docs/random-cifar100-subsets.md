@@ -200,3 +200,9 @@ The audit compares exact RGB bytes from the official test cohort.
 python scripts/audit_class_count_overlap.py --data-root /path/to/cifar100 \
   --output /path/to/class-count-overlap.json
 ```
+
+Add `--campaign-root /path/to/class-count-runs` to calculate precision,
+coverage and admission counts before and after excluding matched images.
+The replay uses the saved predictions and frozen admissions. It records
+the source hashes for each complete trial and flags missing or failed trials.
+Precision is `null` for a policy with zero admissions after screening.
