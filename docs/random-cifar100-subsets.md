@@ -147,7 +147,11 @@ outputs have separate K/trial/mode directories. The class-count manifest freezes
 all 30 class sets before training. A changed manifest is rejected.
 
 The summary validates class IDs, mode, protocol, and common training settings
-before combining results. Each of `admission_alpha95_cal25.png` and
+before combining results. It checks the per-image records against the saved
+test prediction arrays and recomputes each reported precision, coverage, and
+admission count from the saved decisions. Keep each trial's `test_outputs.npz`
+and per-image CSV alongside its precision summary and completion receipt.
+Each of `admission_alpha95_cal25.png` and
 `admission_alpha95_cal100.png` shows:
 
 - X: number of classes, at 2, 3, 4, 5, 10, 25.

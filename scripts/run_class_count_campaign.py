@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'notebooks'))
-from random_subset_experiments import selected_classes, SELECTION_SEEDS, METHODS
+from random_subset_experiments import selected_classes, SELECTION_SEEDS, METHODS, precision_record
 from class_count_reporting import CLASS_COUNTS, plot_class_count
 from build_random_subset_notebooks import build
 
@@ -103,6 +103,58 @@ def run_count(count, trials=range(1,6), display=print):
     return failed
 
 
+def verified_precision(folder, trial, classes, mode):
+    """Reconcile the precision summary with the saved test population and masks."""
+    import pandas as pd
+
+    table = pd.read_csv(folder / 'precision_summary.csv')
+    if len(table) != len(METHODS) or set(table.method) != set(METHODS) or not (table.trial == trial).all():
+        raise ValueError(f'Invalid summary methods or trial: {folder}')
+
+    suffix = 'smoke' if mode == 'smoke' else 'full'
+    pairs = (('test_index', 'dataset_indices'), ('true_class_id', 'targets'),
+             ('predicted_class_id', 'predictions'))
+    mask_columns = {
+        'temperature_25_target95': 'standard_25_temperature_target95_admitted',
+        'temperature_100_target95': 'enlarged_100_temperature_target95_admitted',
+        'sdm_25_hr': 'standard_25_hr_admitted',
+        'sdm_100_hr': 'enlarged_100_hr_admitted',
+    }
+    individual = pd.read_csv(folder / f'test_individual_results_{suffix}.csv.gz', usecols=[
+        *(column for column, _ in pairs), 'original_true_class_id', 'original_predicted_class_id',
+        *mask_columns.values(),
+    ])
+    with np.load(folder / 'test_outputs.npz', allow_pickle=False) as saved:
+        if any(not np.issubdtype(saved[key].dtype, np.integer)
+               or not np.array_equal(individual[column].to_numpy(), saved[key]) for column, key in pairs):
+            raise ValueError(f'Per-image results disagree with saved test outputs: {folder}')
+        indices, labels, predictions = (saved[key] for _, key in pairs)
+
+    per_class = 2 if mode == 'smoke' else 100
+    if (len(indices) != len(classes) * per_class or len(np.unique(indices)) != len(indices)
+            or (indices < 0).any() or (indices >= 10_000).any()
+            or (labels < 0).any() or (labels >= len(classes)).any()
+            or (predictions < 0).any() or (predictions >= len(classes)).any()
+            or not np.all(np.bincount(labels, minlength=len(classes)) == per_class)
+            or not np.array_equal(classes[labels], individual.original_true_class_id)
+            or not np.array_equal(classes[predictions], individual.original_predicted_class_id)):
+        raise ValueError(f'Invalid selected-class test cohort: {folder}')
+
+    masks = {'softmax_full': np.ones(len(labels), dtype=bool)}
+    for method, column in mask_columns.items():
+        mask = individual[column].to_numpy()
+        if mask.dtype != bool:
+            raise ValueError(f'Invalid admission mask for {method}: {folder}')
+        masks[method] = mask
+    by_method = table.set_index('method')
+    for method, mask in masks.items():
+        expected = precision_record(labels, predictions, mask)
+        observed = by_method.loc[method, list(expected)].to_numpy(dtype=float)
+        if not np.allclose(observed, list(expected.values()), rtol=1e-12, atol=1e-12, equal_nan=True):
+            raise ValueError(f'Precision summary disagrees with per-image decisions for {method}: {folder}')
+    return table
+
+
 def collect_counts():
     import pandas as pd
     sweep,ten=roots()
@@ -117,7 +169,8 @@ def collect_counts():
                 status.append({'class_count':k,'trial':t,'status':'failed' if (folder/'failure.json').exists() else 'missing/incomplete'})
                 continue
             meta=json.loads(path.read_text())
-            if meta['class_ids'] != class_ids(t,k).tolist() or meta['config']['run_mode'] != mode:
+            classes = class_ids(t, k)
+            if meta['class_ids'] != classes.tolist() or meta['config']['run_mode'] != mode:
                 raise ValueError(f'Class selections or mode differ for {path}')
             if meta['protocol'] != ('random10_v1' if k==10 else 'nested_class_count_v1'):
                 raise ValueError(f'Incompatible SDM protocol: {path}')
@@ -126,9 +179,7 @@ def collect_counts():
             identities.append(config)
             if any(c != identities[0] for c in identities):
                 raise ValueError('Training settings differ across class counts/trials')
-            table=pd.read_csv(folder/'precision_summary.csv')
-            if len(table)!=5 or set(table.method)!=set(METHODS) or not (table.trial==t).all():
-                raise ValueError(f'Invalid summary: {folder}')
+            table = verified_precision(folder, t, classes, mode)
             table['class_count']=k
             table['source_metadata']=str(path)
             frames.append(table)
