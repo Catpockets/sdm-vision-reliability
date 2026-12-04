@@ -5,6 +5,7 @@ from collections import defaultdict
 import csv
 import gzip
 from hashlib import file_digest
+from itertools import product
 import json
 from pathlib import Path
 
@@ -12,6 +13,7 @@ import numpy as np
 
 ASSETS = Path(__file__).resolve().parents[1] / "docs" / "assets" / "pathmnist"
 MODES = ("compact_only", "standard_only", "sdm", "temperature")
+BURST_DEADLINES_MS = (50, 100)
 
 
 def read_rows(path):
@@ -125,34 +127,60 @@ def single_request(raw, receipt):
 
 def queued(raw, receipt):
     fields = ("rate", "batch_cap", "mode", "repeat")
+    dimensions = (receipt["rates"], (1, 8), MODES, range(1, receipt["repeats"] + 1))
+    bursty = "burst_sizes" in receipt
+    if bursty:
+        require(receipt["burst_peak_multiplier"] >= 1 and all(
+            size > 0 and receipt["n_patches"] % size == 0 for size in receipt["burst_sizes"]
+        ), "Invalid burst geometry")
+        fields += ("burst_size",)
+        dimensions += (receipt["burst_sizes"],)
     index(raw, *fields, "position")
     streams = {tuple(str(row[field]) for field in fields): row for row in receipt["streams"]}
     require(len(streams) == len(receipt["streams"]), "Repeated queued stream")
+    require(set(streams) == {tuple(map(str, key)) for key in product(*dimensions)},
+            "Incomplete queued stream matrix")
     groups = defaultdict(list)
     for row in raw:
         groups[tuple(row[field] for field in fields)].append(row)
     require(set(groups) == streams.keys(), "Queued populations differ")
     same_mode_outcomes = {}
     cohort = None
+    verified = []
     for key, members in groups.items():
         positions = [int(r["position"]) for r in members]
         require(positions == list(range(receipt["n_patches"])), f"Queue order changed for {key}")
         ids = [r["dataset_index"] for r in members]
         cohort = ids if cohort is None else cohort
         require(ids == cohort, f"Patch order changed for {key}")
-        arrival, start, end, busy, fill = (np.array([int(r[field]) for r in members]) for field in
-                                           ("arrival_ns", "start_ns", "done_ns", "busy_ns", "fill_ns"))
-        require((arrival <= start).all() and (start <= end).all()
+        planned, arrival, start, end, busy, fill = (
+            np.array([int(r[field]) for r in members])
+            for field in ("planned_ns", "arrival_ns", "start_ns", "done_ns", "busy_ns", "fill_ns")
+        )
+        require((planned >= 0).all() and (planned <= arrival).all() and (arrival <= start).all()
+                and (start <= end).all() and (busy >= 0).all() and (fill >= 0).all()
                 and (start - arrival == busy + fill).all(), f"Invalid queue timing for {key}")
         outcomes = [(r["prediction"], r["standard_called"]) for r in members]
         require(outcomes == same_mode_outcomes.setdefault(key[2], outcomes), f"Route or prediction changed for {key}")
+        if bursty:
+            burst_size = int(key[-1])
+            cycles, within = np.divmod(positions, burst_size)
+            expected = np.rint((cycles * burst_size + within / receipt["burst_peak_multiplier"]) * (1e9 / int(key[0])))
+            require(np.array_equal(planned, expected), f"Unexpected planned burst schedule for {key}")
         compare_with_receipt(streams[key], {
             "p95_ms": np.quantile(end - arrival, .95) / 1e6,
+            "p95_from_planned_ms": np.quantile(end - planned, .95) / 1e6,
             "p95_fill_ms": np.quantile(fill, .95) / 1e6, "p95_busy_ms": np.quantile(busy, .95) / 1e6,
             "standard_calls": sum(r["standard_called"] == "True" for r in members),
         })
-    return [{key: row[key] for key in (*fields, "p95_ms", "p95_fill_ms", "p95_busy_ms", "standard_calls")}
-            for row in sorted(receipt["streams"], key=lambda r: tuple(r[field] for field in fields))]
+        summary = {field: streams[key][field] for field in (*fields, "p95_ms", "p95_fill_ms", "p95_busy_ms", "standard_calls")}
+        if bursty:
+            summary["completed_by_ms"] = {
+                str(deadline): int(np.count_nonzero(end - planned <= deadline * 1_000_000))
+                for deadline in BURST_DEADLINES_MS
+            }
+        verified.append(summary)
+    return sorted(verified, key=lambda row: tuple(row[field] for field in fields))
 
 
 def collect(root):
@@ -167,7 +195,7 @@ def collect(root):
     def read_json(path):
         return json.loads(path.read_text())
 
-    return {
+    evidence = {
         "calibration": calibration(take("backbone-sensitivity.csv", read_rows)),
         "cascade": cascades(take("compact-cascade.csv", read_rows)),
         "single_request": {
@@ -176,8 +204,14 @@ def collect(root):
             for device in ("mps", "cpu")
         },
         "batch_fill": queued(take("batch-fill-mps.csv.gz", read_rows), take("batch-fill-mps.json", read_json)),
-        "sources": sources,
     }
+    burst_csv, burst_json = "burst-fill-mps.csv.gz", "burst-fill-mps.json"
+    if (root / burst_csv).exists() or (root / burst_json).exists():
+        burst_receipt = take(burst_json, read_json)
+        evidence["burst_fill"] = {"n_patches": burst_receipt["n_patches"],
+                                  "streams": queued(take(burst_csv, read_rows), burst_receipt)}
+    evidence["sources"] = sources
+    return evidence
 
 
 def plot(data, output):
