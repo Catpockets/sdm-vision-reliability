@@ -150,4 +150,44 @@ class ClassCountCampaignTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'disagree with saved test outputs'):
                 self.campaign.verified_precision(run, 1, classes, 'smoke')
 
+    def test_overlap_replay_recounts_admissions_and_reports_unavailable_trials(self):
+        from audit_class_count_overlap import replay_sensitivity
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            run = root / 'K_25' / 'trial_01' / 'benchmark'
+            receipt = self.write_trial(run, 25, 1, 'benchmark')
+            meta = json.loads(receipt.read_text())
+            receipt.write_text(json.dumps({**meta, 'status': 'complete_benchmark', 'trial': 1}))
+
+            individuals = run / 'test_individual_results_full.csv.gz'
+            table = pd.read_csv(individuals)
+            table['standard_25_hr_admitted'] = table.test_index == 0
+            table.to_csv(individuals, index=False)
+            summary_path = run / 'precision_summary.csv'
+            summary = pd.read_csv(summary_path).set_index('method')
+            scores = self.campaign.precision_record(table.true_class_id, table.predicted_class_id,
+                                                    table.standard_25_hr_admitted)
+            summary.loc['sdm_25_hr', list(scores)] = list(scores.values())
+            summary.to_csv(summary_path)
+
+            failed = root / 'K_25' / 'trial_04' / 'benchmark'
+            failed.mkdir(parents=True)
+            (failed / 'failure.json').write_text('{}')
+            affected = [{'class_count': 25, 'trial': trial, 'test_examples': 2500,
+                         'test_indices_with_development_copy': [0]} for trial in (1, 2, 4)]
+            results = replay_sensitivity(root, affected)
+            self.assertEqual([row['status'] for row in results], ['complete', 'missing/incomplete', 'failed'])
+            methods = results[0]['methods']
+            self.assertEqual(methods['softmax_full']['screened_test']['test_examples'], 2499)
+            self.assertEqual(methods['sdm_25_hr']['full_test']['admitted'], 1)
+            self.assertEqual(methods['sdm_25_hr']['screened_test'], {
+                'test_examples': 2499, 'admitted': 0, 'correct_admitted': 0, 'coverage': 0.0, 'precision': None,
+            })
+            self.assertEqual(len(results[0]['artifact_sha256']), 4)
+            json.dumps(results, allow_nan=False)
+            affected[0]['test_indices_with_development_copy'] = [9900]
+            with self.assertRaisesRegex(ValueError, 'Screening indices'):
+                replay_sensitivity(root, affected)
+
 if __name__=='__main__': unittest.main()
