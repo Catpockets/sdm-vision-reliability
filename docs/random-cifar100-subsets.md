@@ -193,7 +193,7 @@ In these trials the matching development copies fall in training/reference,
 and each pair has different fine labels across the two files. Removing at
 most two test examples could move coverage by at most 0.08 percentage points.
 The effect on precision depends on which of those images each policy admitted.
-This audit compares exact bytes and keeps the benchmark cohort unchanged.
+The audit compares exact RGB bytes from the official test cohort.
 [Audit evidence](assets/cifar100-convnext-class-count-overlap.json)
 
 ```bash
