@@ -13,10 +13,16 @@ class EpochPause(Exception):
     """Stop the driver after the epoch and best checkpoint have been saved."""
 
 
+def cuda_available():
+    import torch
+
+    return torch.version.cuda is not None and torch.cuda.is_available()
+
+
 def check_resume(args):
     import torch
 
-    if not torch.version.cuda or not torch.cuda.is_available():
+    if not cuda_available():
         raise SystemExit('Checkpoint acceptance needs NVIDIA CUDA with CUDA-enabled PyTorch.')
     output_root = args.output_root.expanduser().resolve()
     try:
@@ -24,7 +30,7 @@ def check_resume(args):
     except FileExistsError:
         raise SystemExit(f'Choose a new output directory. Already exists: {output_root}') from None
     command = [sys.executable, '-u', str(Path(__file__).resolve()), '--dataset', args.dataset,
-               '--mode', 'smoke', '--offline', '--output-root', str(output_root)]
+               '--mode', 'smoke', '--offline', '--require-cuda', '--output-root', str(output_root)]
     if args.data_root:
         command.extend(['--data-root', str(args.data_root.expanduser().resolve())])
     env = dict(os.environ, SDM_SMOKE_EPOCHS='2', SDM_FORCE_RETRAIN='0')
@@ -79,6 +85,8 @@ def main():
     parser.add_argument('--output-root', type=Path)
     parser.add_argument('--data-root', type=Path)
     parser.add_argument('--offline', action='store_true', help='Require cached data and pretrained weights; do not download.')
+    parser.add_argument('--require-cuda', action='store_true',
+                        help='Fail before running any notebook cells unless NVIDIA CUDA is available.')
     parser.add_argument('--progress-batches', type=int, default=100,
                         help='Print a completed training-batch count at this interval (0 disables it).')
     resume_options = parser.add_mutually_exclusive_group()
@@ -96,6 +104,8 @@ def main():
         return
     if args.pause_after_epoch is not None and args.pause_after_epoch < 1:
         parser.error('Pause epoch must be positive.')
+    if args.require_cuda and not cuda_available():
+        parser.error('This notebook run needs NVIDIA CUDA with CUDA-enabled PyTorch.')
     os.environ['SDM_RUN_MODE'] = args.mode
     if args.output_root: os.environ['SDM_RUN_DIR'] = str(args.output_root.expanduser().resolve())
     if args.data_root: os.environ['SDM_DATA_DIR'] = str(args.data_root.expanduser().resolve())
@@ -108,6 +118,8 @@ def main():
     path = ROOT / f'notebooks/{number}_{args.dataset}_sdm_calibration_comparison.ipynb'
     notebook = json.loads(path.read_text())
     namespace = {'display': lambda *args: None, '__name__': '__main__'}
+    if args.require_cuda:
+        namespace['required_device'] = 'cuda'
     if args.pause_after_epoch is not None:
         def on_epoch_saved(epoch, epochs):
             if epoch == args.pause_after_epoch:

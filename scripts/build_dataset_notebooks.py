@@ -106,6 +106,9 @@ RUN_DIR = RUN_ROOT / DATASET_KEY / MODEL_NAME / f"seed_{SEED}" / EXPERIMENT_NAME
     text = text.replace('BATCH_SIZE = 8 if SMOKE else 128', 'BATCH_SIZE = 8 if SMOKE else int(os.environ.get("SDM_BATCH_SIZE", "128"))')
     text = text.replace('EPOCHS = 1 if SMOKE else 20', 'EPOCHS = int(os.environ.get("SDM_SMOKE_EPOCHS", "1") if SMOKE else os.environ.get("SDM_EPOCHS", "20"))\nif BATCH_SIZE < 1 or EPOCHS < 1:\n    raise ValueError("Batch size and epochs must be positive.")')
     text = text.replace('NUM_WORKERS = 0 if platform.system()', 'NUM_WORKERS = 0 if SMOKE or platform.system()')
+    text = text.replace('if torch.cuda.is_available():', '''if (device_override := globals().get("required_device")) is not None:
+    DEVICE = torch.device(device_override)
+elif torch.cuda.is_available():''')
     text = text.replace('    "run_mode": RUN_MODE,', '    "dataset": DATASET_KEY,\n    "number_of_classes": NUM_CLASSES,\n    "source_notebook": "04_cifar100_sdm_calibration_comparison.ipynb",\n    "protocol_issue": 28,\n    "run_mode": RUN_MODE,')
     text = text.replace('    "calibration_images_per_class": [25, 100],', '    "calibration_images_per_class": [1, 2] if SMOKE else [25, 100],\n    "validation_images_per_class": 1 if SMOKE else 25,\n    "preprocessing_version": "dataset_specific_v1",')
     put('7c87267e', text)

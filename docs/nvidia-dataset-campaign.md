@@ -52,6 +52,7 @@ A second process restores epoch 1, trains epoch 2 and finishes the smoke evaluat
 The driver checks both logs and the final checkpoint for a completed two-epoch CUDA
 run. Keep `pause.log`, `resume.log` and the checkpoint from that directory as evidence.
 The smoke uses small subsets and produces no campaign retention decision.
+Both smoke processes require NVIDIA CUDA before executing any notebook code.
 
 ## Execute and monitor
 
@@ -81,6 +82,10 @@ results outside Git. Accuracy decides which completed outputs are retained for
 this campaign and is never used to choose a checkpoint, fit a temperature, or
 select a decision threshold. Missing data, failed jobs and absent CUDA have
 separate statuses or exit errors.
+
+For notebooks 14–19, the campaign also requires CUDA inside each notebook
+process. If CUDA is unavailable when a worker starts, it exits before loading
+data or writing a checkpoint.
 
 CIFAR-100 writes its own driver receipt and separate standard and enlarged
 calibration archives. The campaign verifies the receipt's notebook and driver

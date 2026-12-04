@@ -22,6 +22,19 @@ from run_nvidia_campaign import (
 
 
 class NvidiaCampaignTests(unittest.TestCase):
+    def test_cuda_worker_rejects_unavailable_device_before_writing(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            script = Path(__file__).resolve().parents[1] / 'scripts' / 'run_dataset_notebook.py'
+            result = subprocess.run(
+                [sys.executable, str(script), '--dataset', 'mnist', '--mode', 'smoke', '--offline', '--require-cuda',
+                 '--data-root', str(root / 'data'), '--output-root', str(root / 'run')],
+                env={**os.environ, 'CUDA_VISIBLE_DEVICES': '-1'}, capture_output=True, text=True, timeout=45,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('needs NVIDIA CUDA', result.stderr)
+            self.assertEqual(list(root.iterdir()), [])
+
     @unittest.skipUnless(os.name == 'posix', 'Descriptor-inherited campaign locks use POSIX flock')
     def test_worker_keeps_campaign_locked_after_launcher_releases_it(self):
         with TemporaryDirectory() as directory:
@@ -76,6 +89,7 @@ class NvidiaCampaignTests(unittest.TestCase):
                     def child(command, *, env, stdout, stderr):
                         self.assertEqual(env['SDM_SMOKE_EPOCHS'], '2')
                         self.assertEqual(env['SDM_FORCE_RETRAIN'], '0')
+                        self.assertIn('--require-cuda', command)
                         if '--pause-after-epoch' in command:
                             stdout.write('Paused after durable epoch 1/2\n')
                         else:
@@ -186,6 +200,7 @@ class NvidiaCampaignTests(unittest.TestCase):
                 self.assertIn("--offline", command)
                 self.assertEqual(kwargs['pass_fds'], (9,))
                 if dataset == "mnist":
+                    self.assertIn('--require-cuda', command)
                     raise subprocess.CalledProcessError(1, command)
                 self.assertEqual(saved["jobs"][0]["status"], "failed")
                 self.assertEqual(command[command.index("--device") + 1], "cuda")

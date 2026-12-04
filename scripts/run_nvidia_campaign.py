@@ -19,6 +19,7 @@ from torchvision.models import ConvNeXt_Tiny_Weights
 from audit_id_one_epoch import audit, checkpoint_policy, read_csv, verify_close, verify_splits
 from benchmark_datasets import DATASETS, load_dataset
 from build_dataset_notebooks import ROOT
+from run_dataset_notebook import cuda_available
 from shift_metrics import fingerprint
 
 EPOCHS = 20
@@ -27,10 +28,6 @@ MIN_TOP1_PERCENT = 90
 RUN_SUFFIX = Path("convnext_tiny_imagenet1k_v1/seed_42/calibration_25_vs_100/benchmark")
 CIFAR100_RUN_SUFFIX = Path("cifar100_convnext/seed_42/benchmark")
 CAMPAIGN_DATASETS = ("cifar100", *DATASETS)
-
-
-def cuda_available():
-    return torch.version.cuda is not None and torch.cuda.is_available()
 
 
 def open_development(name, data_root):
@@ -210,7 +207,7 @@ def run_jobs(report, data_root, output_root, lock_fds=()):
             driver = [str(ROOT / "scripts/run_cifar_notebook.py"), "cifar100", "--device", "cuda"]
         else:
             run_dir = output_root / dataset / RUN_SUFFIX
-            driver = [str(ROOT / "scripts/run_dataset_notebook.py"), "--dataset", dataset]
+            driver = [str(ROOT / "scripts/run_dataset_notebook.py"), "--dataset", dataset, "--require-cuda"]
         command = [sys.executable, "-u", *driver, "--mode", "benchmark", "--offline",
                    "--data-root", str(data_root), "--output-root", str(output_root)]
         job.update(status="running", log=str(log), run_directory=str(run_dir))
