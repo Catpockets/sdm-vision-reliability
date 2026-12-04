@@ -175,3 +175,28 @@ These ConvNeXt results use all selected official test images and disjoint image
 indices. Unlike the separately merged ResNet subset analysis, this protocol does
 not exclude exact duplicate pixels across official splits. Do not mix their
 denominators or present these as the screened ResNet results.
+
+### Exact pixel overlap in the class-count trials
+
+The official CIFAR-100 development and test splits contain ten exact RGB
+matches. A pair affects a trial only when it selects both the development
+label and the test label. Three of the 30 prespecified trials contain a test
+image with a matching development copy. All affected trials use 25 classes.
+
+| Trial | Matched test examples | Official test indices, zero-based |
+| ---: | ---: | --- |
+| 1 | 1 of 2,500 | 1357 |
+| 2 | 1 of 2,500 | 1357 |
+| 4 | 2 of 2,500 | 2996, 5564 |
+
+In these trials the matching development copies fall in training/reference,
+and each pair has different fine labels across the two files. Removing at
+most two test examples could move coverage by at most 0.08 percentage points.
+The effect on precision depends on which of those images each policy admitted.
+This audit compares exact bytes and keeps the benchmark cohort unchanged.
+[Audit evidence](assets/cifar100-convnext-class-count-overlap.json)
+
+```bash
+python scripts/audit_class_count_overlap.py --data-root /path/to/cifar100 \
+  --output /path/to/class-count-overlap.json
+```
