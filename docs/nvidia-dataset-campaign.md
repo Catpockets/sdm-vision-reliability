@@ -68,6 +68,11 @@ status file preserves other datasets' recorded outcomes and marks a previous
 running job as interrupted after the new invocation acquires the writer lock.
 The printed report and exit code cover the selected datasets.
 
+On Linux and macOS, a running notebook keeps the output directory locked
+even if the launcher exits abruptly. A retry with the same output directory
+can start after the notebook process exits. The launcher also honors the
+SQLite lock used by older versions of the runner.
+
 Every successful notebook job is audited against its full official test
 population and completed CUDA checkpoint. The report labels it `retained`
 when at least 90% of test predictions are correct and `below_target` otherwise.

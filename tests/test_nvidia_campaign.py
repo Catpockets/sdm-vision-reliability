@@ -2,7 +2,9 @@ from contextlib import redirect_stdout
 from hashlib import md5
 from io import StringIO
 import json
+import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -14,10 +16,43 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from run_dataset_notebook import check_resume
-from run_nvidia_campaign import CIFAR100_RUN_SUFFIX, audit_result, check_held_out_inputs, main, prepare, run_jobs
+from run_nvidia_campaign import (
+    CIFAR100_RUN_SUFFIX, audit_result, campaign_lock, check_held_out_inputs, main, prepare, run_jobs,
+)
 
 
 class NvidiaCampaignTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == 'posix', 'Descriptor-inherited campaign locks use POSIX flock')
+    def test_worker_keeps_campaign_locked_after_launcher_releases_it(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            with campaign_lock(root) as lock_fds:
+                self.assertEqual(len(lock_fds), 1)
+                child = subprocess.Popen([sys.executable, '-c', 'import sys; sys.stdin.buffer.read()'],
+                                         stdin=subprocess.PIPE, pass_fds=lock_fds)
+            try:
+                self.assertIsNone(child.poll())
+                with self.assertRaises(BlockingIOError):
+                    with campaign_lock(root):
+                        self.fail('A live notebook worker must exclude a retry')
+            finally:
+                child.communicate(timeout=10)
+            self.assertEqual(child.returncode, 0)
+            with campaign_lock(root):
+                pass
+
+    def test_existing_sqlite_lock_still_excludes_a_new_launcher(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            previous = sqlite3.connect(root / '.campaign-lock.sqlite3', timeout=0)
+            try:
+                previous.execute('BEGIN IMMEDIATE')
+                with self.assertRaises(sqlite3.OperationalError):
+                    with campaign_lock(root):
+                        self.fail('A previous launcher must exclude a retry')
+            finally:
+                previous.close()
+
     def test_resume_check_requires_cuda_and_fresh_output(self):
         with TemporaryDirectory() as directory:
             root = Path(directory) / 'run'
@@ -149,6 +184,7 @@ class NvidiaCampaignTests(unittest.TestCase):
                 current = next(job for job in saved["jobs"] if job["dataset"] == dataset)
                 self.assertEqual(current["status"], "running")
                 self.assertIn("--offline", command)
+                self.assertEqual(kwargs['pass_fds'], (9,))
                 if dataset == "mnist":
                     raise subprocess.CalledProcessError(1, command)
                 self.assertEqual(saved["jobs"][0]["status"], "failed")
@@ -157,7 +193,7 @@ class NvidiaCampaignTests(unittest.TestCase):
 
             with patch("run_nvidia_campaign.subprocess.run", side_effect=child) as run, \
                     patch("run_nvidia_campaign.audit_result", return_value={"status": "retained"}) as audit:
-                run_jobs(report, root, root)
+                run_jobs(report, root, root, lock_fds=(9,))
             self.assertEqual(run.call_count, 2)
             self.assertEqual(audit.call_args.args[0], "cifar100")
             saved = json.loads(status_file.read_text())

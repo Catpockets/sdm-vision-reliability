@@ -1,7 +1,7 @@
 """Prepare and run the CIFAR-100 and notebook 14–19 benchmarks on NVIDIA CUDA."""
 
 import argparse
-from contextlib import closing
+from contextlib import ExitStack, closing, contextmanager
 import json
 import os
 from pathlib import Path
@@ -99,6 +99,24 @@ def write_status(path, report):
         temporary.unlink(missing_ok=True)
 
 
+@contextmanager
+def campaign_lock(output_root):
+    # Keep honoring the SQLite lock so existing launchers exclude a new run.
+    with closing(sqlite3.connect(output_root / '.campaign-lock.sqlite3', timeout=0)) as legacy_lock:
+        legacy_lock.execute('BEGIN IMMEDIATE')
+        if os.name != 'posix':
+            yield ()
+            return
+
+        import fcntl
+
+        # Closing the launcher descriptor leaves the lock held by the notebook child.
+        # Avoid explicitly unlocking the shared file description or unlinking its path.
+        with (output_root / '.campaign.lock').open('ab') as lease:
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            yield (lease.fileno(),)
+
+
 def audit_cifar100_exports(run_dir, data_root):
     train = np.asarray(open_development("cifar100", data_root).targets)
     labels = np.asarray(CIFAR100(data_root / "cifar100", train=False, download=False).targets)
@@ -166,7 +184,7 @@ def audit_result(dataset, run_dir, data_root):
             "artifacts_sha256": result["artifacts"]}
 
 
-def run_jobs(report, data_root, output_root):
+def run_jobs(report, data_root, output_root, lock_fds=()):
     """Use the existing notebook checkpoint and audit paths for each dataset."""
     status_file = output_root / "campaign-status.json"
     try:
@@ -201,7 +219,7 @@ def run_jobs(report, data_root, output_root):
         try:
             with log.open("ab") as stream:
                 subprocess.run(command, cwd=ROOT, env=environment, stdin=subprocess.DEVNULL,
-                               stdout=stream, stderr=subprocess.STDOUT, check=True)
+                               stdout=stream, stderr=subprocess.STDOUT, check=True, pass_fds=lock_fds)
             job.update(audit_result(dataset, run_dir, data_root))
         except (OSError, RuntimeError, ValueError, KeyError, subprocess.CalledProcessError) as error:
             job.update(status="failed", reason=str(error))
@@ -224,13 +242,12 @@ def main():
     if args.execute:
         output_root = args.output_root.expanduser().resolve()
         output_root.mkdir(parents=True, exist_ok=True)
-        # SQLite releases the writer lock if execution stops abruptly, so the same root can resume.
-        with closing(sqlite3.connect(output_root / ".campaign-lock.sqlite3", timeout=0)) as lock:
+        with ExitStack() as stack:
             try:
-                lock.execute("BEGIN IMMEDIATE")
-            except sqlite3.OperationalError as error:
+                lock_fds = stack.enter_context(campaign_lock(output_root))
+            except (OSError, sqlite3.OperationalError) as error:
                 parser.error(f"Could not lock campaign output root: {error}")
-            run_jobs(report, data_root, output_root)
+            run_jobs(report, data_root, output_root, lock_fds)
     print(json.dumps(report, indent=2, allow_nan=False))
     if args.execute and any(job["status"] not in {"retained", "below_target"} for job in report["jobs"]):
         return 1
