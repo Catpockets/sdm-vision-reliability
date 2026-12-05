@@ -373,3 +373,14 @@ Randell, Yiwen, and Karim. Original team annotations and presentation placeholde
 ## Acknowledgments
 
 This project builds on research into the **Similarity-Distance-Magnitude (SDM)** framework and broader work in uncertainty estimation, selective prediction, model calibration, and out-of-distribution detection.
+
+## Random ten-class CIFAR-100 experiments
+
+[Five trial notebooks and an aggregate precision plot](notebooks/random_cifar100_10class/)
+train fresh classifiers on five seeded random selections of ten classes. All
+outcomes remain visible, including zero SDM coverage. See the
+[protocol and run commands](docs/random-cifar100-subsets.md).
+
+The [class-count notebooks](notebooks/random_cifar100_class_count/) extend the same
+five trials to 2, 3, 4, 5, 10, and 25 nested classes and plot SDM admission at
+alpha 0.95 against class count, with individual trials and mean ± one standard deviation.
