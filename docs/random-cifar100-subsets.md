@@ -137,7 +137,18 @@ python scripts/run_class_count_campaign.py --mode benchmark --summary-only
 Use `--counts 2 3 4 5 25` to train only the 25 additional models while including
 existing ten-class results in the final report. Default full execution covers all
 30 tasks and reuses compatible checkpoints. Each K notebook executes its five
-trials. `07_admission_by_class_count.ipynb` only reads/plots saved results.
+trials. `07_admission_by_class_count.ipynb` reads and plots saved results.
+
+To verify the completed campaign and rebuild its plots from saved results:
+
+```bash
+python scripts/run_class_count_campaign.py --mode benchmark --summary-only \
+  --require-complete --output-root /path/to/class-count-runs \
+  --ten-class-root /path/to/ten-class-runs
+```
+
+This checks full 20-epoch checkpoints and test exports. It exits with an
+error if any of the 30 benchmark trials are missing, failed, or invalid.
 
 `SDM_CLASS_COUNT_ROOT` / `--output-root` defaults to
 `~/.cache/sdm-vision-reliability/runs/random_cifar100_class_count_v1`.

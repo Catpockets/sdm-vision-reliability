@@ -165,7 +165,24 @@ def verified_precision(folder, trial, classes, mode, *, exclude_test_indices=())
     return table
 
 
-def collect_counts():
+def verify_benchmark_checkpoint(folder, metadata):
+    """Require the saved full training run before accepting a finished trial."""
+    import torch
+
+    path = folder / 'best_checkpoint.pt'
+    config = metadata['config']
+    checkpoint = torch.load(path, map_location='cpu', weights_only=True, mmap=True)
+    if (metadata.get('status') != 'complete_benchmark'
+            or config.get('epochs') != 20 or config.get('seed') != 42
+            or config.get('model_name') != 'convnext_tiny_imagenet1k_v1'
+            or checkpoint.get('config') != config or not checkpoint.get('training_complete')
+            or not checkpoint.get('model_state_dict')
+            or checkpoint.get('completed_epochs') != 20
+            or [row['epoch'] for row in checkpoint.get('history', [])] != list(range(1, 21))):
+        raise ValueError(f'Expected the complete seed-42 ConvNeXt benchmark checkpoint: {path}')
+
+
+def collect_counts(*, verify_full_training=False):
     import pandas as pd
     sweep,ten=roots()
     freeze_class_count_manifest(sweep)
@@ -190,6 +207,8 @@ def collect_counts():
             if any(c != identities[0] for c in identities):
                 raise ValueError('Training settings differ across class counts/trials')
             table = verified_precision(folder, t, classes, mode)
+            if verify_full_training:
+                verify_benchmark_checkpoint(folder, meta)
             table['class_count']=k
             table['source_metadata']=str(path)
             frames.append(table)
@@ -197,12 +216,12 @@ def collect_counts():
     return (pd.concat(frames,ignore_index=True) if frames else pd.DataFrame(),pd.DataFrame(status))
 
 
-def report():
+def report(*, verify_full_training=False):
     import matplotlib.pyplot as plt
     from random_subset_experiments import plot_precision
     sweep,_=roots()
     mode=os.environ.get('SDM_RUN_MODE','benchmark')
-    records,status=collect_counts()
+    records,status=collect_counts(verify_full_training=verify_full_training)
     print(status.to_string(index=False))
     out=sweep/mode;out.mkdir(parents=True,exist_ok=True)
     status.to_csv(out/'run_status.csv',index=False)
@@ -238,7 +257,12 @@ def main():
     parser.add_argument('--output-root',type=Path)
     parser.add_argument('--ten-class-root',type=Path)
     parser.add_argument('--summary-only',action='store_true')
-    args=parser.parse_args();os.chdir(ROOT)
+    parser.add_argument('--require-complete', action='store_true',
+                        help='Require verified full training and test outputs for every benchmark trial.')
+    args=parser.parse_args()
+    if args.require_complete and args.mode != 'benchmark':
+        parser.error('--require-complete requires benchmark mode.')
+    os.chdir(ROOT)
     os.environ['SDM_RUN_MODE']=args.mode
     if args.offline:os.environ['SDM_DOWNLOAD']='0'
     if args.output_root:os.environ['SDM_CLASS_COUNT_ROOT']=str(args.output_root.expanduser().resolve())
@@ -250,8 +274,13 @@ def main():
     failed=[]
     if not args.summary_only:
         for count in args.counts:failed.extend(run_count(count,args.trials,display=lambda *args:None))
-    report()
+    _, status = report(verify_full_training=args.require_complete)
     if failed:raise SystemExit(f'Failed runs retained: {failed}')
+    if args.require_complete:
+        completed = int(status['status'].eq('complete').sum())
+        if completed != len(status):
+            raise SystemExit(f'Verified {completed} of {len(status)} benchmark trials. See run_status.csv.')
+        print(f'Verified all {completed} benchmark trials.')
 
 
 if __name__=='__main__':main()

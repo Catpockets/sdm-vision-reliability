@@ -4,6 +4,7 @@ import unittest
 import json
 import tempfile
 import os
+import subprocess
 from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
@@ -189,5 +190,38 @@ class ClassCountCampaignTests(unittest.TestCase):
             affected[0]['test_indices_with_development_copy'] = [9900]
             with self.assertRaisesRegex(ValueError, 'Screening indices'):
                 replay_sensitivity(root, affected)
+
+    def test_strict_summary_fails_with_no_completed_trials(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = self.campaign.ROOT / 'scripts/run_class_count_campaign.py'
+            result = subprocess.run(
+                [sys.executable, str(script), '--summary-only', '--require-complete',
+                 '--output-root', str(root / 'sweep'), '--ten-class-root', str(root / 'ten')],
+                text=True, capture_output=True, timeout=60,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('Verified 0 of 30 benchmark trials', result.stderr)
+            status = pd.read_csv(root / 'sweep/benchmark/run_status.csv')
+            self.assertEqual(len(status), 30)
+            self.assertTrue(status.status.eq('missing/incomplete').all())
+
+    def test_strict_receipt_requires_full_checkpoint_history(self):
+        import torch
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = {'seed': 42, 'epochs': 20, 'model_name': 'convnext_tiny_imagenet1k_v1'}
+            receipt = {'status': 'complete_benchmark', 'config': config}
+            checkpoint = {'config': config, 'training_complete': True, 'completed_epochs': 20,
+                          'model_state_dict': {'weight': torch.ones(1)},
+                          'history': [{'epoch': epoch} for epoch in range(1, 21)]}
+            path = root / 'best_checkpoint.pt'
+            torch.save(checkpoint, path)
+            self.campaign.verify_benchmark_checkpoint(root, receipt)
+            checkpoint['history'].pop(1)
+            torch.save(checkpoint, path)
+            with self.assertRaisesRegex(ValueError, 'complete seed-42 ConvNeXt benchmark checkpoint'):
+                self.campaign.verify_benchmark_checkpoint(root, receipt)
 
 if __name__=='__main__': unittest.main()
