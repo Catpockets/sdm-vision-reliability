@@ -1,6 +1,6 @@
-# SDM vision reliability research write-up draft
+# SDM vision reliability research write-up
 
-**Preliminary analysis, December 3, 2026.** The original six-classifier
+**Final analysis, December 10, 2026.** The original six-classifier
 analysis is documented in the [October 20 snapshot](assets/clean-results-2026-10-20.json)
 and [October 29 verification](assets/clean-results-2026-10-29.json). Section 3.7
 adds five randomized CIFAR-100 class-subset experiments and tests whether selective
@@ -195,7 +195,7 @@ of up to eight at a 10 or 30 ms deadline. This timing also includes batch-fill
 and worker-backlog wait. The streaming SDM path caches the exact reference
 calculations and preserves the verified routing decisions.
 
-## 3. Preliminary results
+## 3. Results
 
 ### 3.1 Temperature scaling improves ECE and NLL without changing accuracy
 
