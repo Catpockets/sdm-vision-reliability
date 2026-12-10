@@ -3,6 +3,8 @@ from pathlib import Path
 
 import numpy as np
 
+from random_subset_experiments import SELECTION_SEEDS
+
 CLASS_COUNTS = (2, 3, 4, 5, 10, 25)
 
 
@@ -34,10 +36,10 @@ def plot_class_count(records, output, *, protocol_label):
     summary = class_count_summary(records)
     fig, ax = plt.subplots(figsize=(9, 6), layout='constrained')
     colors = plt.get_cmap('tab10').colors
-    for trial in range(1, 6):
+    for trial, seed in enumerate(SELECTION_SEEDS, start=1):
         group = records.loc[records.trial == trial].sort_values('class_count')
         ax.scatter(group.class_count, group.coverage, color=colors[trial-1], alpha=.6,
-                   s=35, label=f'Trial {trial}', zorder=2)
+                   s=35, label=f'CIFAR-100 subset (seed {seed})', zorder=2)
     means = summary.mean_coverage.to_numpy()
     sd = summary.sd_coverage.to_numpy()
     ax.errorbar(summary.class_count, means,
